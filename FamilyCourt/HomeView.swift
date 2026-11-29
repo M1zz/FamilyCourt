@@ -230,7 +230,7 @@ struct SummonsView: View {
             if store.openCases.isEmpty {
                 EmptyNotice(emoji: "🕊️", text: String(localized: "재판을 기다리는 사건이 없어요.\n평화로운 우리 집!"))
             } else {
-                Section(footer: Text("소환된 가족은 모두 모여 재판을 열어 주세요!")) {
+                Section {
                     ForEach(store.openCases) { c in
                         NavigationLink(value: HomeDest.caseDetail(c.id)) {
                             CaseRow(courtCase: c)
@@ -253,7 +253,7 @@ struct ArchiveView: View {
             if store.doneCases.isEmpty {
                 EmptyNotice(emoji: "📚", text: String(localized: "아직 끝난 사건이 없어요."))
             } else {
-                Section(footer: Text("기록이 쌓이면 우리 집 판례가 됩니다!")) {
+                Section {
                     ForEach(store.doneCases) { c in
                         NavigationLink(value: HomeDest.caseDetail(c.id)) {
                             CaseRow(courtCase: c)

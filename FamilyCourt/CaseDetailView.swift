@@ -209,17 +209,10 @@ struct CaseDetailView: View {
                     get: { v.penaltyDone },
                     set: { done in store.update(caseId) { $0.verdict?.penaltyDone = done } }
                 )) {
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text(verbatim: "\(store.vocab.penaltyShort(c.type)): \(v.penalty)")
-                            .scaledFont(14, relativeTo: .subheadline)
-                            .strikethrough(v.penaltyDone)
-                            .foregroundColor(v.penaltyDone ? .secondary : .primary)
-                        if v.penaltyDone {
-                            Text("다 지켰어요! 🎉")
-                                .font(.caption)
-                                .foregroundColor(.green)
-                        }
-                    }
+                    Text(verbatim: "\(store.vocab.penaltyShort(c.type)): \(v.penalty)")
+                        .scaledFont(14, relativeTo: .subheadline)
+                        .strikethrough(v.penaltyDone)
+                        .foregroundColor(v.penaltyDone ? .secondary : .primary)
                 }
                 .tint(.green)
             }
