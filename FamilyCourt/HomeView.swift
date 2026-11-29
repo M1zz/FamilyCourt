@@ -8,7 +8,6 @@ enum HomeDest: Hashable {
     case summons
     case archive
     case learn
-    case laws
 }
 
 extension HomeDest {
@@ -20,7 +19,6 @@ extension HomeDest {
         case .summons: SummonsView()
         case .archive: ArchiveView()
         case .learn: LearnView()
-        case .laws: LawsView()
         }
     }
 }
@@ -104,23 +102,17 @@ struct HomeView: View {
             row {
                 NavigationLink(value: HomeDest.summons) {
                     ActionTile(emoji: "📨", title: store.vocab.summonsTileTitle,
-                               subtitle: store.vocab.summonsTileSub(store.openCases.count),
-                               badge: store.openCases.count)
+                               subtitle: store.vocab.summonsTileSub(store.openCases.count))
                 }
                 NavigationLink(value: HomeDest.archive) {
                     ActionTile(emoji: "📚", title: store.vocab.archiveTileTitle,
                                subtitle: store.vocab.archiveTileSub(store.doneCases.count))
                 }
             }
-            row {
-                NavigationLink(value: HomeDest.learn) {
-                    ActionTile(emoji: "🎓", title: String(localized: "법원 공부하기"),
-                               subtitle: String(localized: "역할과 재판 순서 배우기"))
-                }
-                NavigationLink(value: HomeDest.laws) {
-                    ActionTile(emoji: "📜", title: store.vocab.lawsTileTitle,
-                               subtitle: store.vocab.lawsTileSub)
-                }
+            // 셋째 줄은 타일 하나 — 줄 너비를 다 쓴다 (법전은 아래 탭에 있다)
+            NavigationLink(value: HomeDest.learn) {
+                ActionTile(emoji: "🎓", title: String(localized: "법원 공부하기"),
+                           subtitle: String(localized: "역할과 재판 순서 배우기"))
             }
         }
         .padding(16)
@@ -134,7 +126,6 @@ struct ActionTile: View {
     let title: String
     let subtitle: String
     var gradient: [Color]? = nil
-    var badge: Int = 0
     @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.colorSchemeContrast) private var contrast
 
@@ -168,18 +159,6 @@ struct ActionTile: View {
             }
         )
         .cornerRadius(16)
-        .overlay(alignment: .topTrailing) {
-            if badge > 0 {
-                Text(verbatim: "\(badge)")
-                    .scaledFont(13, weight: .bold, relativeTo: .footnote)
-                    .foregroundColor(.white)
-                    .padding(.horizontal, 7)
-                    .frame(minWidth: 22, minHeight: 22)
-                    .background(Color.red)
-                    .clipShape(Capsule())
-                    .padding(10)
-            }
-        }
         .accessibilityElement(children: .combine)
         // 음성 명령은 타일 제목만 말해도 누를 수 있게
         .accessibilityInputLabels([Text(verbatim: title)])

@@ -143,8 +143,6 @@ struct Vocab {
         n == 0 ? pick("끝난 재판 이야기", "끝난 사건과 판결 기록", "종결 사건 기록")
         : pick("끝난 재판 \(n)개", "끝난 사건 \(n)건의 기록", "종결 사건 \(n)건")
     }
-    var lawsTileTitle: String { pick("우리 집 약속", "우리 집 법전", "우리 집 법전") }
-    var lawsTileSub: String { pick("우리가 정한 약속 보기", "우리가 함께 정한 법 보기", "우리가 함께 정한 법 보기") }
 
     // MARK: 소송 접수
 
