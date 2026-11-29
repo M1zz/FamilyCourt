@@ -111,11 +111,10 @@ struct CaseDetailView: View {
         Section {
             VStack(alignment: .leading, spacing: 10) {
                 HStack(spacing: 6) {
-                    Text(verbatim: "\(c.caseNo) · \(c.createdAt)")
+                    Text(verbatim: c.createdAt)
                         .font(.caption)
                         .foregroundColor(.secondary)
                     TypeBadge(type: c.type)
-                    StatusBadge(courtCase: c)
                 }
                 Text(c.title)
                     .font(.title3.bold())

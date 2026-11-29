@@ -146,8 +146,7 @@ struct FamilyView: View {
 
     var body: some View {
         List {
-            Section(header: Text("우리 가족 등록부"),
-                    footer: Text("재판에 참여할 가족을 모두 등록해 주세요. 누구든 사건에 따라 원고도, 검사도, 판사도 될 수 있어요!")) {
+            Section(footer: Text("재판에 참여할 가족을 모두 등록해 주세요. 누구든 사건에 따라 원고도, 검사도, 판사도 될 수 있어요!")) {
                 if store.data.members.isEmpty {
                     EmptyNotice(emoji: "🪑", text: String(localized: "아직 등록된 가족이 없어요.\n아래에서 가족을 추가해 주세요!"))
                 }
@@ -221,14 +220,6 @@ struct SettingsView: View {
     @State private var importMessage: String?
     @State private var showOnboarding = false
 
-    /// 메일 문의 주소 — 제목에 앱 이름과 버전을 붙여 어느 앱 문의인지 바로 알 수 있게 한다.
-    private static var contactMailURL: URL? {
-        let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? ""
-        let subject = String(localized: "[\(FamilyCourtSpec.displayName) \(version)] 문의", comment: "Mail subject: app name, version")
-            .addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? ""
-        return URL(string: "mailto:\(FamilyCourtSpec.developerEmail)?subject=\(subject)")
-    }
-
     var body: some View {
         Form {
             Section("법원 이름") {
@@ -285,11 +276,6 @@ struct SettingsView: View {
                 }
             }
 
-            Section("우리 법원은 이렇게 움직여요") {
-                Text("이 법원에는 정해진 대장(마스터)이 없어요.\n① 억울한 사람이 직접 소송을 접수하면서 → ② 누구를 고소할지, 누가 판사를 볼지 스스로 정해요.\n③ 접수하는 순간 소송이 시작되고 → ④ 재판을 열어 공정하게 해결해요.\n재판이 끝나면 꼭 서로 안아주고 화해해요. 🤗")
-                    .scaledFont(15, relativeTo: .subheadline)
-            }
-
             Section {
                 Button {
                     showOnboarding = true
@@ -308,18 +294,6 @@ struct SettingsView: View {
                 LeeoSupportSection<FamilyCourtSpec>()
             } header: {
                 Text("지원")
-            }
-
-            Section(header: Text("개발자에게 직접 묻기"),
-                    footer: Text("답장이 필요한 문의는 메일로, 가벼운 이야기는 인스타그램 DM으로 보내 주세요.")) {
-                if let mail = Self.contactMailURL {
-                    Link(destination: mail) {
-                        Label("메일로 문의하기 (\(FamilyCourtSpec.developerEmail))", systemImage: "envelope.fill")
-                    }
-                }
-                Link(destination: URL(string: "https://instagram.com/lee25_ios")!) {
-                    Label("인스타그램 DM (@lee25_ios)", systemImage: "paperplane.fill")
-                }
             }
         }
         .navigationTitle("설정")

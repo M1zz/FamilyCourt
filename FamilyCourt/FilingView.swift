@@ -94,6 +94,8 @@ struct FilingView: View {
                             .font(.headline)
                             .frame(maxWidth: .infinity)
                     }
+                    // 가족이 모자라면 맨 위 안내가 이유를 말한다
+                    .disabled(store.data.members.count < 3)
                 }
             }
             .navigationTitle(type.badgeEmoji + " " + store.vocab.fileTitle(type))
@@ -143,10 +145,6 @@ struct FilingView: View {
     private func submit() {
         let v = store.vocab
         let trimmedTitle = title.trimmingCharacters(in: .whitespaces)
-        if store.data.members.count < 3 {
-            alertMessage = String(localized: "먼저 [가족] 탭에서 가족을 3명 이상 등록해 주세요 (\(v.judge)도 필요해요!)")
-            return
-        }
         if trimmedTitle.isEmpty { alertMessage = String(localized: "사건 제목을 써 주세요"); return }
         if accuser.isEmpty || accused.isEmpty {
             alertMessage = String(localized: "\(v.wa(v.accuser(type))) \(v.eul(v.accused(type))) 골라 주세요"); return

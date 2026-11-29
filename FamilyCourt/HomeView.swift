@@ -33,6 +33,8 @@ struct HomeView: View {
     @Environment(\.dynamicTypeSize) private var typeSize
     /// 넓은 아이패드의 왼쪽 판은 아이폰보다 훨씬 길다 — 타일이 끝까지 늘어나지 않게 아이폰 한 화면 높이로 묶는다
     @Environment(\.isWidePadPanes) private var widePad
+    /// 두 쪽으로 서면 소환 요청 목록이 옆 판에 늘 서 있다 — 같은 목록을 여는 타일은 그리지 않는다
+    @Environment(\.foldLayout) private var fold
     @EnvironmentObject private var pro: LeeoStore
     @State private var lock: ProLock?
     /// 무료로 단축어를 한 번 써 봤는가. 처음 한 번은 그대로 열고, 다음 실행부터 Pro 를 안내한다.
@@ -100,9 +102,11 @@ struct HomeView: View {
                 }
             }
             row {
-                NavigationLink(value: HomeDest.summons) {
-                    ActionTile(emoji: "📨", title: store.vocab.summonsTileTitle,
-                               subtitle: store.vocab.summonsTileSub(store.openCases.count))
+                if !fold.isUnfolded {
+                    NavigationLink(value: HomeDest.summons) {
+                        ActionTile(emoji: "📨", title: store.vocab.summonsTileTitle,
+                                   subtitle: store.vocab.summonsTileSub(store.openCases.count))
+                    }
                 }
                 NavigationLink(value: HomeDest.archive) {
                     ActionTile(emoji: "📚", title: store.vocab.archiveTileTitle,
