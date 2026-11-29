@@ -229,7 +229,7 @@ struct TrialRunView: View {
         .navigationTitle(courtCase.caseNo)
         .navigationBarTitleDisplayMode(.inline)
         .onAppear { resetTimer() }
-        .onChange(of: stepIdx) { _ in resetTimer() }
+        .onChange(of: stepIdx) { resetTimer() }
         .onReceive(ticker) { _ in
             guard timerOn, remaining > 0 else { return }
             remaining -= 1

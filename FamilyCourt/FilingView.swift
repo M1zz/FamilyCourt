@@ -116,8 +116,8 @@ struct FilingView: View {
                 if let law = ScreenshotScene.arg("FCLaw") { pickedLaws = [law] }
             }
             #endif
-            .onChange(of: accuser) { _ in clearJudgeIfInvalid() }
-            .onChange(of: accused) { _ in clearJudgeIfInvalid() }
+            .onChange(of: accuser) { clearJudgeIfInvalid() }
+            .onChange(of: accused) { clearJudgeIfInvalid() }
             .alert("잠깐만요!", isPresented: Binding(
                 get: { alertMessage != nil },
                 set: { if !$0 { alertMessage = nil } }
