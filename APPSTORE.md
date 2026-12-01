@@ -16,7 +16,7 @@ https://m1zz.github.io/FamilyCourt/
 
 ### 이름
 
-억울해요
+억울해요 - 우리 집 가정법원
 
 ### 부제
 
@@ -24,7 +24,7 @@ https://m1zz.github.io/FamilyCourt/
 
 ### 키워드
 
-우리집법원,모의재판,가족회의,고소장,형제싸움,남매,가정교육,다툼,인성교육,훈육,사회공부,판결,배심원,형제자매,갈등해결,중재,토론,법정놀이,역할놀이,자매싸움,화해,가족놀이
+우리집법원,모의재판,가족회의,고소장,형제싸움,남매,가정교육,다툼,인성교육,훈육,사회공부,판결,배심원,형제자매,갈등해결,중재,토론,법정놀이,역할놀이,자매싸움,화해,가족놀이,약속
 
 ### 프로모션 텍스트
 
@@ -354,7 +354,7 @@ https://m1zz.github.io/FamilyCourt/zh-Hant/
 
 ### 키워드
 
-孩子,親子,遊戲,模擬法庭,法官,律師,檢察官,判決,兄弟姊妹,吵架,規矩,家規,法律,公平,家教,家庭會議,小學生,啟蒙,處罰,承諾,法典,角色扮演,公民教育
+孩子,親子,遊戲,模擬法庭,法官,律師,檢察官,判決,兄弟姊妹,吵架,規矩,家規,法律,公平,家教,家庭會議,小學生,啟蒙,處罰,承諾,法典,公民教育,兄弟吵架,辯論,EQ,品格教育,和好,爭執
 
 ### 프로모션 텍스트
 
@@ -486,7 +486,7 @@ Juicios de rol en familia
 
 ### 키워드
 
-niños,juez,abogado,justicia,hermanos,normas,tareas,crianza,mazo,veredicto,ley,fiscal,educación
+niños,juez,abogado,justicia,hermanos,normas,tareas,crianza,mazo,veredicto,ley,fiscal,educación,pelea
 
 ### 프로모션 텍스트
 
@@ -552,7 +552,7 @@ Gerichtsspiel für die Familie
 
 ### 키워드
 
-Kinder,Richter,Anwalt,Fairness,Geschwister,Streit,Regeln,Erziehung,Hammer,Urteil,Recht,Gesetz
+Kinder,Richter,Anwalt,Fairness,Geschwister,Streit,Regeln,Erziehung,Hammer,Urteil,Recht,Gesetz,Kläger
 
 ### 프로모션 텍스트
 
@@ -676,7 +676,7 @@ https://m1zz.github.io/FamilyCourt/it/
 
 ### 이름
 
-Tribunale di Famiglia
+Tribunale di Famiglia: in casa
 
 ### 부제
 
@@ -742,7 +742,7 @@ https://m1zz.github.io/FamilyCourt/pt-BR/
 
 ### 이름
 
-Tribunal da Família
+Tribunal da Família: em Casa
 
 ### 부제
 
@@ -750,7 +750,7 @@ Brincadeira de julgamento
 
 ### 키워드
 
-crianças,juiz,advogado,justiça,irmãos,regras,tarefas,educação,martelo,veredito,lei,promotor
+crianças,juiz,advogado,justiça,irmãos,regras,tarefas,educação,martelo,veredito,lei,promotor,briga
 
 ### 프로모션 텍스트
 
@@ -882,7 +882,7 @@ Tòa Án Gia Đình: Xử án
 
 ### 키워드
 
-trẻ em,thẩm phán,luật sư,công bằng,anh chị em,nội quy,dạy con,búa,phán quyết,luật,công tố
+trẻ em,thẩm phán,luật sư,công bằng,anh chị em,nội quy,dạy con,búa,phán quyết,luật,công tố,cãi nhau
 
 ### 프로모션 텍스트
 
@@ -1476,7 +1476,7 @@ Rättegångsspel för familjen
 
 ### 키워드
 
-barn,domare,advokat,rättvisa,syskon,regler,uppfostran,klubba,dom,lag,åklagare,käranden,spel
+barn,domare,advokat,rättvisa,syskon,regler,uppfostran,klubba,dom,lag,åklagare,käranden,spel,bråk
 
 ### 프로모션 텍스트
 
@@ -1542,7 +1542,7 @@ Aileyle rol yapma davaları
 
 ### 키워드
 
-çocuk,hakim,avukat,adalet,kardeş,kurallar,eğitim,tokmak,karar,hukuk,savcı,davacı,oyun
+çocuk,hakim,avukat,adalet,kardeş,kurallar,eğitim,tokmak,karar,hukuk,savcı,davacı,oyun,tartışma,ceza
 
 ### 프로모션 텍스트
 
