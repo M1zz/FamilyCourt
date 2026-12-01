@@ -222,6 +222,8 @@ struct SettingsView: View {
 
     var body: some View {
         Form {
+            ProSettingsSection(lock: $lock)
+
             Section("법원 이름") {
                 TextField("예: 김씨네 가정법원", text: $courtName)
                 Button("이름 바꾸기") {
@@ -235,8 +237,6 @@ struct SettingsView: View {
                 }
                 .disabled(courtName.trimmingCharacters(in: .whitespaces).isEmpty)
             }
-
-            ProSettingsSection(lock: $lock)
 
             Section(header: Text("어휘 난이도"),
                     footer: Text(store.data.vocabLevel.caption)) {
