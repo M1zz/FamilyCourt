@@ -25,7 +25,12 @@ struct UnlockSheet: View {
 
     @EnvironmentObject private var pro: LeeoStore
     @Environment(\.dismiss) private var dismiss
+    #if DEBUG
+    /// 스크린샷 촬영(-FCScene paywall)에서는 어른 확인을 건너뛴다.
+    @State private var grownUp = ScreenshotScene.current == .paywall
+    #else
     @State private var grownUp = false
+    #endif
 
     var body: some View {
         Group {
@@ -40,12 +45,13 @@ struct UnlockSheet: View {
                 ProPaywallView(reason: reason)
             }
         }
+        .background(Color.paper.ignoresSafeArea())
         .overlay(alignment: .topTrailing) {
             Button { dismiss() } label: {
                 Image(systemName: "xmark.circle.fill")
                     .font(.title)
                     .symbolRenderingMode(.hierarchical)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.subInk)
                     .padding(16)
             }
             .accessibilityLabel(Text("닫기"))
@@ -77,14 +83,14 @@ struct ParentGateView: View {
                 ZStack(alignment: .bottomTrailing) {
                     Image(systemName: icon)
                         .font(.system(size: 56))
-                        .foregroundStyle(.blue)
+                        .foregroundStyle(.ink)
                         .frame(width: 112, height: 112)
-                        .background(Circle().fill(Color.blue.opacity(0.12)))
+                        .background(Circle().fill(Color.chip))
                     Image(systemName: "lock.fill")
                         .font(.title2)
-                        .foregroundStyle(.white)
+                        .foregroundStyle(.paper)
                         .padding(10)
-                        .background(Circle().fill(Color.gray))
+                        .background(Circle().fill(Color.ink))
                 }
                 .accessibilityHidden(true)
                 .padding(.top, 48)
@@ -94,7 +100,7 @@ struct ParentGateView: View {
                         .font(.title2.bold())
                         .accessibilityAddTraits(.isHeader)
                     Text("보호자 확인: 아래 문제의 답을 눌러 주세요.")
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.subInk)
                         .multilineTextAlignment(.center)
                 }
 
@@ -102,7 +108,7 @@ struct ParentGateView: View {
                     Text(verbatim: AppText.ltr("\(a) × \(b) ="))
                     Text(verbatim: answer.isEmpty ? "?" : answer)
                         .frame(minWidth: 72)
-                        .foregroundStyle(answer.isEmpty ? .secondary : .primary)
+                        .foregroundStyle(answer.isEmpty ? .subInk : .ink)
                 }
                 .font(.system(.largeTitle, design: .rounded).weight(.bold).monospacedDigit())
                 .modifier(Shake(animatableData: CGFloat(shake)))
@@ -135,7 +141,7 @@ struct ParentGateView: View {
                             .frame(maxWidth: 96, minHeight: 56)
                         }
                         .buttonStyle(.bordered)
-                        .tint(key == "✓" ? .green : .primary)
+                        .tint(key == "✓" ? Color.accentColor : .ink)
                     }
                 }
             }
@@ -203,7 +209,7 @@ private struct ProPaywallView: View {
             .frame(maxWidth: 560)
             .frame(maxWidth: .infinity)
         }
-        .background(Color(.systemGroupedBackground).ignoresSafeArea())
+        .background(Color.paper.ignoresSafeArea())
         .task {
             LeeoAnalyticsCenter.track(.paywallShown(reason: reason.rawValue))
             await pro.loadProducts()
@@ -222,7 +228,7 @@ private struct ProPaywallView: View {
         VStack(spacing: 10) {
             Image(systemName: "crown.fill")
                 .font(.system(size: 44))
-                .foregroundStyle(.orange)
+                .foregroundStyle(.gavel)
                 .accessibilityHidden(true)
             Text("억울해요 Pro")
                 .font(.largeTitle.bold())
@@ -234,7 +240,7 @@ private struct ProPaywallView: View {
                     .multilineTextAlignment(.center)
             }
             Text("재판은 언제나 무료예요. 식구가 많고 법이 많은 집을 위한 Pro를 연 구독이나 평생으로 고르세요.")
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.subInk)
                 .multilineTextAlignment(.center)
         }
         .fixedSize(horizontal: false, vertical: true)
@@ -253,7 +259,7 @@ private struct ProPaywallView: View {
                     ProgressView()
                 } else {
                     Text(pro.lastError ?? String(localized: "상품을 불러오지 못했어요."))
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.subInk)
                         .multilineTextAlignment(.center)
                     Button("다시 시도") { Task { await pro.loadProducts() } }
                 }
@@ -274,14 +280,14 @@ private struct ProPaywallView: View {
                 if let note {
                     Text(note)
                         .font(.body)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.subInk)
                         .frame(maxWidth: .infinity, alignment: .leading)
                 }
                 buyButton
                 if product(plan)?.isFamilyShareable == true {
                     Label("가족 공유로 온 가족이 함께 써요", systemImage: "person.3.fill")
                         .font(.body)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.subInk)
                 }
                 if let error = pro.lastError {
                     Text(error)
@@ -299,7 +305,7 @@ private struct ProPaywallView: View {
             HStack(spacing: 12) {
                 Image(systemName: selected ? "checkmark.circle.fill" : "circle")
                     .font(.title3)
-                    .foregroundStyle(selected ? Color.accentColor : .secondary)
+                    .foregroundStyle(selected ? Color.accentColor : .subInk)
                     .accessibilityHidden(true)
                 Text(value.title)
                     .font(.headline)
@@ -308,9 +314,9 @@ private struct ProPaywallView: View {
                     .monospacedDigit()
                     .multilineTextAlignment(.trailing)
             }
-            .foregroundStyle(.primary)
+            .foregroundStyle(.ink)
             .padding(16)
-            .background(RoundedRectangle(cornerRadius: 14, style: .continuous).fill(Color(.secondarySystemGroupedBackground)))
+            .background(RoundedRectangle(cornerRadius: 14, style: .continuous).fill(Color.card))
             .overlay(
                 RoundedRectangle(cornerRadius: 14, style: .continuous)
                     .strokeBorder(selected ? Color.accentColor : .clear, lineWidth: 2)
@@ -344,14 +350,14 @@ private struct ProPaywallView: View {
         } label: {
             Group {
                 if pro.purchasingProductID != nil {
-                    ProgressView().tint(.white)
+                    ProgressView().tint(.onGavel)
                 } else {
                     Text("Pro 열기").font(.title3.bold())
                 }
             }
             .frame(maxWidth: .infinity, minHeight: 56)
-            .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(Color.accentColor))
-            .foregroundStyle(.white)
+            .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(Color.gavel))
+            .foregroundStyle(.onGavel)
         }
         .buttonStyle(.plain)
         .disabled(product(plan) == nil || pro.purchasingProductID != nil)
@@ -374,13 +380,13 @@ private struct ProPaywallView: View {
             if restoredNothing {
                 Text("이 Apple 계정에서 구매한 기록을 찾지 못했어요.")
                     .font(.body)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.subInk)
                     .multilineTextAlignment(.center)
             }
 
             Text("구독은 기간이 끝나기 24시간 전까지 해지하지 않으면 같은 값으로 자동 갱신돼요. 결제는 Apple 계정으로 청구되고, 기기의 Apple 계정 설정에서 언제든 해지할 수 있어요. 평생은 한 번만 결제해요.")
                 .font(.body)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.subInk)
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
 
@@ -456,11 +462,11 @@ private struct ComparisonTable: View {
                 Color.clear.gridCellUnsizedAxes([.horizontal, .vertical])
                 Text("무료", comment: "Paywall table column: free")
                     .font(.headline)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.subInk)
                     .gridColumnAlignment(.center)
                 Text(verbatim: "Pro")
                     .font(.headline)
-                    .foregroundStyle(.orange)
+                    .foregroundStyle(Color.accentColor)
                     .gridColumnAlignment(.center)
             }
             .accessibilityHidden(true)
@@ -477,16 +483,16 @@ private struct ComparisonTable: View {
             }
         }
         .padding(16)
-        .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(Color(.secondarySystemGroupedBackground)))
+        .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(Color.card))
     }
 
     @ViewBuilder
     private func cell(_ cell: Cell) -> some View {
         switch cell {
         case .yes:
-            Image(systemName: "checkmark").font(.body.weight(.bold)).foregroundStyle(.green)
+            Image(systemName: "checkmark").font(.body.weight(.heavy)).foregroundStyle(Color.accentColor)
         case .no:
-            Image(systemName: "minus").foregroundStyle(.secondary)
+            Image(systemName: "minus").foregroundStyle(.subInk)
         case .text(let s):
             Text(s).font(.body.weight(.semibold)).multilineTextAlignment(.center)
         }
@@ -518,7 +524,7 @@ struct ProSettingsSection: View {
                 Label("Pro를 쓰고 있어요", systemImage: "crown.fill")
                 if pro.isGrandfathered, pro.purchasedProductIDs.isDisjoint(with: Pro.productIDs) {
                     Text("먼저 써 주신 가족이라 Pro가 평생 열려 있어요.")
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.subInk)
                 }
                 if subscription != nil {
                     Button("구독 관리") { showsManage = true }
@@ -543,7 +549,7 @@ struct ProSettingsSection: View {
             .disabled(pro.isRestoring)
             if restoredNothing {
                 Text("이 Apple 계정에서 구매한 기록을 찾지 못했어요.")
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.subInk)
             }
         } header: {
             Text("억울해요 Pro")

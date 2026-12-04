@@ -72,6 +72,17 @@ final class Store: ObservableObject {
         data.cases.first { $0.id == id }
     }
 
+    /// 이 사건의 명패들: 판사 · 원고(검사) · 피고, 그리고 정해졌으면 변호인 · 서기.
+    func plates(for c: CourtCase) -> [RolePlate] {
+        let v = vocab
+        var plates = [RolePlate(role: v.judge, name: memName(c.roles.judge)),
+                      RolePlate(role: v.accuser(c.type), name: memName(c.roles.accuser)),
+                      RolePlate(role: v.accused(c.type), name: memName(c.roles.accused))]
+        if !c.roles.lawyer.isEmpty { plates.append(RolePlate(role: v.lawyer, name: memName(c.roles.lawyer))) }
+        if !c.roles.clerk.isEmpty { plates.append(RolePlate(role: v.clerk, name: memName(c.roles.clerk))) }
+        return plates
+    }
+
     var openCases: [CourtCase] { data.cases.filter { $0.status != .decided } }
     var doneCases: [CourtCase] { data.cases.filter { $0.status == .decided } }
 
@@ -169,12 +180,11 @@ final class Store: ObservableObject {
         let judgeWord = v.judge
         let accuserWord = v.accuser(t)
         let accusedWord = v.accused(t)
-        let judgeTag = "👨‍⚖️ \(judgeWord) · \(memName(r.judge))"
-        let accuserTag = "\(t.accuserEmoji) \(accuserWord) · \(memName(r.accuser))"
-        let accusedTag = "\(t.accusedEmoji) \(accusedWord) · \(memName(r.accused))"
-        let defenseTag = r.lawyer.isEmpty
-            ? "🛡️ \(accusedWord) · \(memName(r.accused))"
-            : "🛡️ \(v.lawyer) · \(memName(r.lawyer))"
+        let judgeTag = RolePlate(role: judgeWord, name: memName(r.judge))
+        let accuserTag = RolePlate(role: accuserWord, name: memName(r.accuser))
+        let accusedTag = RolePlate(role: accusedWord, name: memName(r.accused))
+        let defenseTag = r.lawyer.isEmpty ? accusedTag : RolePlate(role: v.lawyer, name: memName(r.lawyer))
+        let clerkTag = r.clerk.isEmpty ? judgeTag : RolePlate(role: v.clerk, name: memName(r.clerk))
         let defenseIntro = r.lawyer.isEmpty
             ? String(localized: "\(v.ga(v.lawyer)) 없으니 \(v.ga(accusedWord)) 스스로 자기편 이야기를 해요")
             : String(localized: "\(v.ga(v.lawyer)) \(v.eul(accusedWord)) 도와서 말해요")
@@ -184,54 +194,54 @@ final class Store: ObservableObject {
 
         if t == .criminal {
             return [
-                TrialStep(title: v.openingTitle, role: judgeTag,
+                TrialStep(title: v.openingTitle, speakers: [judgeTag],
                           script: String(localized: "\(v.ga(judgeWord)) 큰 소리로 말해요:\n\n\"지금부터 \(data.courtName) \(v.typeName(t)) 재판을 시작하겠습니다.\n사건번호 \(c.caseNo), 「\(c.title)」 사건입니다.\n모두 바르게 앉아 주세요!\""),
                           gavel: true),
-                TrialStep(title: v.indictmentTitle, role: accuserTag,
+                TrialStep(title: v.indictmentTitle, speakers: [accuserTag],
                           script: String(localized: "\(v.ga(accuserWord)) \(v.ga(accusedWord)) 무엇을 잘못했는지 읽어요:\n\n\"\(accusedWord) \(v.neun(memName(r.accused))) 다음과 같이 우리 집 법을 어겼습니다.\"\n\n📄 사건 내용: \(descText)\n📜 어긴 법: \(laws)")),
-                TrialStep(title: String(localized: "\(accusedWord)의 이야기"), role: accusedTag,
+                TrialStep(title: String(localized: "\(accusedWord)의 이야기"), speakers: [accusedTag],
                           script: String(localized: "\(v.ga(accusedWord)) 이야기해요:\n\n• 정말 그런 일이 있었나요? 맞나요, 아닌가요?\n• 왜 그렇게 했나요? 내 생각을 이야기해요.\n\n⭐ 규칙: 솔직하게 말하기, 소리 지르지 않기!"),
                           timer: 120),
-                TrialStep(title: v.questioningTitle, role: accuserTag,
+                TrialStep(title: v.questioningTitle, speakers: [accuserTag],
                           script: String(localized: "\(v.ga(accuserWord)) \(v.eul(accusedWord))에게 궁금한 것을 질문해요:\n\n\"○○한 것이 사실입니까?\"\n\"왜 그렇게 했습니까?\"\n\n\(v.neun(accusedWord)) 솔직하게 대답해요."),
                           timer: 90),
-                TrialStep(title: v.defenseTitle, role: defenseTag,
+                TrialStep(title: v.defenseTitle, speakers: [defenseTag],
                           script: String(localized: "\(defenseIntro):\n\n\"\(accusedWord)에게도 이런 사정이 있었습니다...\"\n\"\(v.neun(accusedWord)) 이렇게 반성하고 있습니다...\"\n\n\(v.eul(accusedWord)) 지켜 주는 좋은 이유를 찾아보세요!"),
                           timer: 90),
-                TrialStep(title: v.demandTitle, role: accuserTag,
+                TrialStep(title: v.demandTitle, speakers: [accuserTag],
                           script: String(localized: "\(v.ga(accuserWord)) 어떤 벌칙이 좋을지 말해요:\n\n\"\(accusedWord)에게 다음 벌칙을 내려 주시기 바랍니다.\n\(wantText)\"\n\n⭐ 벌칙은 너무 무겁지 않게, 지킬 수 있는 것으로!")),
-                TrialStep(title: String(localized: "\(accusedWord)의 \(v.lastWordTitle)"), role: accusedTag,
+                TrialStep(title: String(localized: "\(accusedWord)의 \(v.lastWordTitle)"), speakers: [accusedTag],
                           script: String(localized: "\(v.ga(accusedWord)) 마지막으로 하고 싶은 말을 해요:\n\n\"저는 ○○해서 죄송합니다.\"\n\"앞으로는 ○○하겠습니다.\"\n\n진심을 담아서 이야기해요."),
                           timer: 60),
-                TrialStep(title: v.verdictPrepTitle, role: judgeTag,
+                TrialStep(title: v.verdictPrepTitle, speakers: [judgeTag],
                           script: String(localized: "\(v.neun(judgeWord)) 눈을 감고 10초 동안 곰곰이 생각해요. 🤔\n\n• 정말 법을 어겼을까?\n• 반성하고 있을까?\n• 어떤 벌칙이면 다시 안 그럴까? 아니면 용서해 줄까?\n\n준비가 되면 [다음]을 눌러요!"),
                           gavel: true)
             ]
         }
 
         return [
-            TrialStep(title: v.openingTitle, role: judgeTag,
+            TrialStep(title: v.openingTitle, speakers: [judgeTag],
                       script: String(localized: "\(v.ga(judgeWord)) 큰 소리로 말해요:\n\n\"지금부터 \(data.courtName) \(v.typeName(t)) 재판을 시작하겠습니다.\n사건번호 \(c.caseNo), 「\(c.title)」 사건입니다.\n모두 바르게 앉아 주세요!\""),
                       gavel: true),
             TrialStep(title: v.caseIntroTitle,
-                      role: r.clerk.isEmpty ? judgeTag : "✍️ \(v.clerk) · \(memName(r.clerk))",
+                      speakers: [clerkTag],
                       script: String(localized: "\(v.ga(r.clerk.isEmpty ? judgeWord : v.clerk)) 사건을 읽어 줘요:\n\n\"이 사건은 \(accuserWord) \(memName(r.accuser)) 님이 \(accusedWord) \(memName(r.accused)) 님과 있었던 일을 재판해 달라고 낸 사건입니다.\"\n\n📄 사건 내용: \(descText)\n📜 어긴 법: \(laws)")),
-            TrialStep(title: String(localized: "\(accuserWord)의 이야기"), role: accuserTag,
+            TrialStep(title: String(localized: "\(accuserWord)의 이야기"), speakers: [accuserTag],
                       script: String(localized: "\(v.ga(accuserWord)) 이야기해요:\n\n• 언제, 어디서, 무슨 일이 있었나요?\n• 어떤 기분이 들었나요?\n• 무엇을 바라나요? \(wantQuote)\n\n⭐ 규칙: 소리 지르지 않기, 사실만 말하기!"),
                       timer: 120),
-            TrialStep(title: String(localized: "\(accusedWord)의 이야기"), role: accusedTag,
+            TrialStep(title: String(localized: "\(accusedWord)의 이야기"), speakers: [accusedTag],
                       script: String(localized: "이번엔 \(accusedWord) 차례예요:\n\n• 정말 그런 일이 있었나요?\n• 왜 그렇게 했나요? 내 생각을 이야기해요.\n\n⭐ 규칙: 끝까지 듣고, 끼어들지 않기!"),
                       timer: 120),
-            TrialStep(title: String(localized: "서로 묻고 답하기"), role: "\(accuserTag) ↔ \(accusedTag)",
+            TrialStep(title: String(localized: "서로 묻고 답하기"), speakers: [accuserTag, accusedTag],
                       script: String(localized: "\(v.wa(accuserWord)) \(v.ga(accusedWord)) 서로 궁금한 것을 물어봐요:\n\n\"그때 왜 그랬어?\"\n\"내가 어떻게 해 줬으면 좋겠어?\"\n\n⭐ 규칙: 한 사람씩 차례대로, 화내지 않고!"),
                       timer: 90),
-            TrialStep(title: v.defenseTitle, role: defenseTag,
+            TrialStep(title: v.defenseTitle, speakers: [defenseTag],
                       script: String(localized: "\(defenseIntro):\n\n\"\(accusedWord)에게도 이런 사정이 있었습니다...\"\n\"\(v.neun(accusedWord)) 이렇게 반성하고 있습니다...\"\n\n\(v.eul(accusedWord)) 지켜 주는 좋은 이유를 찾아보세요!"),
                       timer: 90),
-            TrialStep(title: v.lastWordTitle, role: "\(accuserTag) \(AppText.arrow) \(accusedTag)",
+            TrialStep(title: v.lastWordTitle, speakers: [accuserTag, accusedTag],
                       script: String(localized: "\(v.wa(accuserWord)) \(v.ga(accusedWord)) 한 사람씩 마지막으로 하고 싶은 말을 해요.\n\n\(accuserWord): \"저는 ○○을 바랍니다.\"\n\(accusedWord): \"저는 ○○하겠습니다.\"\n\n한 사람당 30초씩!"),
                       timer: 60),
-            TrialStep(title: v.verdictPrepTitle, role: judgeTag,
+            TrialStep(title: v.verdictPrepTitle, speakers: [judgeTag],
                       script: String(localized: "\(v.neun(judgeWord)) 눈을 감고 10초 동안 곰곰이 생각해요. 🤔\n\n• 누구 말이 맞을까?\n• 우리 집 법으로 보면 어떨까?\n• 어떤 약속을 하면 다시 사이좋게 지낼 수 있을까?\n\n준비가 되면 [다음]을 눌러요!"),
                       gavel: true)
         ]

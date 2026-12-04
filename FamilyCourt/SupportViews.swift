@@ -14,13 +14,13 @@ struct LawsView: View {
     private let swipeTip = LawSwipeTip()
 
     var body: some View {
-        List {
+        CourtList {
             if !store.data.laws.isEmpty {
                 TipView(swipeTip)
                     .listRowBackground(Color.clear)
                     .listRowInsets(EdgeInsets())
             }
-            Section(footer: Text("가족 모두가 함께 정한 우리 집의 법이에요. 형사 소송은 이 법전의 법을 어겼을 때 열 수 있어요. 가족회의에서 모두 동의하면 법을 만들거나 고칠 수 있어요.")) {
+            Section(footer: Text("가족 모두가 함께 정한 우리 집의 법이에요. 형사 소송은 이 법전의 법을 어겼을 때 열 수 있어요. 가족회의에서 모두 동의하면 법을 만들거나 고칠 수 있어요.").foregroundStyle(.subInk)) {
                 if store.data.laws.isEmpty {
                     EmptyNotice(emoji: "📜", text: String(localized: "법전이 비어 있어요."))
                 }
@@ -30,7 +30,7 @@ struct LawsView: View {
                             .scaledFont(15, weight: .bold, relativeTo: .subheadline)
                         Text(law.text)
                             .scaledFont(15, relativeTo: .subheadline)
-                            .foregroundColor(.secondary)
+                            .foregroundStyle(.subInk)
                     }
                     .padding(.vertical, 2)
                     .accessibilityElement(children: .combine)
@@ -47,7 +47,7 @@ struct LawsView: View {
                         } label: {
                             Label("고치기", systemImage: "pencil")
                         }
-                        .tint(.blue)
+                        .tint(.gray)
                     }
                 }
             }
@@ -82,7 +82,7 @@ struct LawFormView: View {
 
     var body: some View {
         NavigationStack {
-            Form {
+            CourtForm {
                 Section("법 이름") {
                     TextField("예: 존중, 정리정돈, 게임 시간", text: $title)
                 }
@@ -145,8 +145,8 @@ struct FamilyView: View {
     @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
-        List {
-            Section(footer: Text("재판에 참여할 가족을 모두 등록해 주세요. 누구든 사건에 따라 원고도, 검사도, 판사도 될 수 있어요!")) {
+        CourtList {
+            Section(footer: Text("재판에 참여할 가족을 모두 등록해 주세요. 누구든 사건에 따라 원고도, 검사도, 판사도 될 수 있어요!").foregroundStyle(.subInk)) {
                 if store.data.members.isEmpty {
                     EmptyNotice(emoji: "🪑", text: String(localized: "아직 등록된 가족이 없어요.\n아래에서 가족을 추가해 주세요!"))
                 }
@@ -172,11 +172,11 @@ struct FamilyView: View {
                             Text(e)
                                 .scaledFont(24, relativeTo: .title2)
                                 .frame(maxWidth: .infinity, minHeight: 40)
-                                .background(pickedEmoji == e ? Color.blue.opacity(0.15) : Color(.tertiarySystemFill))
+                                .background(Color.chip)
                                 .cornerRadius(10)
                                 .overlay(
                                     RoundedRectangle(cornerRadius: 10)
-                                        .stroke(pickedEmoji == e ? Color.blue : Color.clear, lineWidth: 2)
+                                        .strokeBorder(pickedEmoji == e ? Color.gavel : Color.clear, lineWidth: 3)
                                 )
                         }
                         .buttonStyle(.plain)
@@ -221,7 +221,7 @@ struct SettingsView: View {
     @State private var showOnboarding = false
 
     var body: some View {
-        Form {
+        CourtForm {
             ProSettingsSection(lock: $lock)
 
             Section("법원 이름") {
@@ -239,7 +239,7 @@ struct SettingsView: View {
             }
 
             Section(header: Text("어휘 난이도"),
-                    footer: Text(store.data.vocabLevel.caption)) {
+                    footer: Text(store.data.vocabLevel.caption).foregroundStyle(.subInk)) {
                 Picker("어휘 난이도", selection: Binding(
                     get: { store.data.vocabLevel },
                     set: {
@@ -255,7 +255,7 @@ struct SettingsView: View {
                 VStack(alignment: .leading, spacing: 4) {
                     Text("미리보기")
                         .font(.caption)
-                        .foregroundColor(.secondary)
+                        .foregroundStyle(.subInk)
                     Text(verbatim: "\(store.vocab.judge) · \(store.vocab.accuser(.civil)) · \(store.vocab.accused(.civil)) · \(store.vocab.accuser(.criminal)) · \(store.vocab.lawyer)")
                         .scaledFont(15, weight: .semibold, relativeTo: .subheadline)
                 }
@@ -263,7 +263,7 @@ struct SettingsView: View {
             }
 
             Section(header: Text("기록 보관소 (백업)"),
-                    footer: Text("앱의 모든 기록(가족, 법전, 소송, 판결)을 파일로 저장해두거나 다시 불러올 수 있어요. 기기를 바꿀 때 사용하세요.")) {
+                    footer: Text("앱의 모든 기록(가족, 법전, 소송, 판결)을 파일로 저장해두거나 다시 불러올 수 있어요. 기기를 바꿀 때 사용하세요.").foregroundStyle(.subInk)) {
                 if let url = store.writeBackupFile() {
                     ShareLink(item: url) {
                         Label("기록 저장", systemImage: "square.and.arrow.up")
@@ -380,7 +380,7 @@ struct LearnView: View {
     private let vocabTip = VocabLevelTip()
 
     var body: some View {
-        List {
+        CourtList {
             TipView(vocabTip)
                 .listRowBackground(Color.clear)
                 .listRowInsets(EdgeInsets())
@@ -390,7 +390,7 @@ struct LearnView: View {
                         Text(role).scaledFont(15, weight: .bold, relativeTo: .subheadline)
                         Text(description)
                             .scaledFont(14, relativeTo: .subheadline)
-                            .foregroundColor(.secondary)
+                            .foregroundStyle(.subInk)
                     }
                     .padding(.vertical, 2)
                     .accessibilityElement(children: .combine)
@@ -408,15 +408,15 @@ struct LearnView: View {
     }
 
     private func stepsSection(title: LocalizedStringKey, footer: LocalizedStringKey?, steps: [String]) -> some View {
-        Section(header: Text(title), footer: footer.map { Text($0) }) {
+        Section(header: Text(title), footer: footer.map { Text($0).foregroundStyle(.subInk) }) {
             ForEach(Array(steps.enumerated()), id: \.offset) { index, step in
                 HStack(alignment: .top, spacing: 10) {
                     Text(verbatim: "\(index + 1)")
                         .scaledFont(13, weight: .bold, relativeTo: .footnote)
-                        .foregroundColor(.white)
+                        .foregroundStyle(.paper)
                         .padding(4)
                         .frame(minWidth: 22, minHeight: 22)
-                        .background(Color.blue)
+                        .background(Color.ink)
                         .clipShape(Circle())
                     Text(step).scaledFont(15, relativeTo: .subheadline)
                 }

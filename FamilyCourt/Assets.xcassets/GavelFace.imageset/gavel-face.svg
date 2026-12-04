@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="700" viewBox="0 0 700 700">
+<!-- 앱 아이콘(scripts/make_app_icon.py)의 의사봉 캐릭터를 화면용으로 옮긴 그림. 그라데이션 · 그림자 · 기울임 없이 평평하게. -->
+<clipPath id="hc"><rect x="50" y="30" width="600" height="290" rx="92"/></clipPath>
+<rect x="302" y="250" width="96" height="420" rx="48" fill="#A85A17"/>
+<rect x="50" y="30" width="600" height="290" rx="92" fill="#E39A52"/>
+<g clip-path="url(#hc)">
+<rect x="50" y="30" width="92" height="290" fill="#A85A17"/>
+<rect x="558" y="30" width="92" height="290" fill="#A85A17"/>
+<rect x="142" y="30" width="22" height="290" fill="#FFD27A"/>
+<rect x="536" y="30" width="22" height="290" fill="#FFD27A"/>
+</g>
+<ellipse cx="236" cy="216" rx="36" ry="24" fill="#F58B6E"/>
+<ellipse cx="464" cy="216" rx="36" ry="24" fill="#F58B6E"/>
+<ellipse cx="278" cy="168" rx="30" ry="34" fill="#2A1A0E"/>
+<ellipse cx="422" cy="168" rx="30" ry="34" fill="#2A1A0E"/>
+<circle cx="290" cy="154" r="11" fill="#FFFFFF"/><circle cx="434" cy="154" r="11" fill="#FFFFFF"/>
+<path d="M312 218 Q350 258 388 218" stroke="#2A1A0E" stroke-width="16" stroke-linecap="round" fill="none"/>
+</svg>

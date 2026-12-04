@@ -32,7 +32,7 @@ struct CaseDetailView: View {
     var body: some View {
         if let c = store.courtCase(caseId) {
             ScrollViewReader { proxy in
-            List {
+            CourtList {
                 headerSection(c)
                 rolesSection(c)
                 contentSection(c)
@@ -78,7 +78,7 @@ struct CaseDetailView: View {
             }
         } else {
             Text("사건을 찾을 수 없어요")
-                .foregroundColor(.secondary)
+                .foregroundStyle(.subInk)
         }
     }
 
@@ -113,7 +113,7 @@ struct CaseDetailView: View {
                 HStack(spacing: 6) {
                     Text(verbatim: c.createdAt)
                         .font(.caption)
-                        .foregroundColor(.secondary)
+                        .foregroundStyle(.subInk)
                     TypeBadge(type: c.type)
                 }
                 Text(c.title)
@@ -121,11 +121,10 @@ struct CaseDetailView: View {
                 StepTrack(current: progress(c))
                 Text(nextTodo(c))
                     .font(.footnote.weight(.semibold))
-                    .foregroundColor(.blue)
+                    .foregroundStyle(.ink)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(10)
-                    .background(Color.blue.opacity(0.12))
-                    .cornerRadius(10)
+                    .background(.chip, in: RoundedRectangle(cornerRadius: 10))
             }
             .padding(.vertical, 4)
         }
@@ -158,15 +157,8 @@ struct CaseDetailView: View {
     private func rolesSection(_ c: CourtCase) -> some View {
         let v = store.vocab
         return Section(header: Text("이 사건의 역할 — \(v.ga(v.accuser(c.type))) 정했어요")) {
-            RoleRow(role: "👨‍⚖️ \(v.judge)", name: store.memName(c.roles.judge))
-            RoleRow(role: "\(c.type.accuserEmoji) \(v.accuser(c.type))", name: store.memName(c.roles.accuser))
-            RoleRow(role: "\(c.type.accusedEmoji) \(v.accused(c.type))", name: store.memName(c.roles.accused))
-            if !c.roles.lawyer.isEmpty {
-                RoleRow(role: "🛡️ \(v.lawyer)", name: store.memName(c.roles.lawyer))
-            }
-            if !c.roles.clerk.isEmpty {
-                RoleRow(role: "✍️ \(v.clerk)", name: store.memName(c.roles.clerk))
-            }
+            PlateRow(plates: store.plates(for: c))
+                .padding(.vertical, 4)
         }
     }
 
@@ -192,15 +184,14 @@ struct CaseDetailView: View {
                 HStack(spacing: 6) {
                     Text("판결일 \(v.decidedAt) · \(store.vocab.judge) \(store.memName(v.judge))")
                         .font(.caption)
-                        .foregroundColor(.secondary)
+                        .foregroundStyle(.subInk)
                     VerdictBadge(courtCase: c)
                 }
                 Text(verbatim: "📜 \(v.text)")
                     .scaledFont(15, relativeTo: .subheadline)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(10)
-                    .background(Color(.tertiarySystemFill))
-                    .cornerRadius(10)
+                    .background(.chip, in: RoundedRectangle(cornerRadius: 10))
             }
             .padding(.vertical, 4)
 
@@ -212,27 +203,29 @@ struct CaseDetailView: View {
                     Text(verbatim: "\(store.vocab.penaltyShort(c.type)): \(v.penalty)")
                         .scaledFont(14, relativeTo: .subheadline)
                         .strikethrough(v.penaltyDone)
-                        .foregroundColor(v.penaltyDone ? .secondary : .primary)
+                        .foregroundStyle(v.penaltyDone ? .subInk : .ink)
                 }
-                .tint(.green)
+                .tint(.gavel)
             }
         }
     }
 
     // MARK: - 행동
 
+    @ViewBuilder
     private func actionSection(_ c: CourtCase) -> some View {
-        Section {
-            if c.status != .decided {
+        if c.status != .decided {
+            Section {
                 Button {
                     showTrial = true
                 } label: {
                     Label(c.status == .inTrial ? store.vocab.trialButtonResume : store.vocab.trialButtonOpen,
                           systemImage: "hammer.fill")
-                        .font(.headline)
-                        .frame(maxWidth: .infinity)
                 }
+                .gavelRow()
             }
+        }
+        Section {
             Button(role: .destructive) {
                 confirmDelete = true
             } label: {
@@ -277,28 +270,6 @@ extension View {
     }
 }
 
-struct RoleRow: View {
-    let role: String
-    let name: String
-    @Environment(\.dynamicTypeSize) private var typeSize
-
-    var body: some View {
-        // 아주 큰 글씨에서는 역할을 이름 위에 얹는다 (좁은 칸에서 한 글자씩 꺾이지 않게)
-        let layout = typeSize.isAccessibilitySize
-            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 2))
-            : AnyLayout(HStackLayout())
-        layout {
-            Text(role)
-                .scaledFont(13, weight: .bold, relativeTo: .footnote)
-                .foregroundColor(.secondary)
-                .frame(width: typeSize.isAccessibilitySize ? nil : 96, alignment: .leading)
-            Text(name)
-                .scaledFont(16, weight: .semibold, relativeTo: .callout)
-        }
-        .accessibilityElement(children: .combine)
-    }
-}
-
 struct InfoRow: View {
     let icon: String
     let text: String
@@ -309,7 +280,7 @@ struct InfoRow: View {
                 .accessibilityHidden(true)
             Text(text)
                 .scaledFont(14, relativeTo: .subheadline)
-                .foregroundColor(.secondary)
+                .foregroundStyle(.subInk)
         }
     }
 }
@@ -319,37 +290,17 @@ struct TypeBadge: View {
     let type: CaseType
 
     var body: some View {
-        Text(verbatim: "\(type.badgeEmoji) \(store.vocab.typeName(type))")
-            .scaledFont(12, weight: .semibold, relativeTo: .caption)
-            .foregroundColor(type == .criminal ? .red : .blue)
-            .padding(.horizontal, 9)
-            .padding(.vertical, 3)
-            .background((type == .criminal ? Color.red : Color.blue).opacity(0.14))
-            .clipShape(Capsule())
+        InkBadge(text: "\(type.badgeEmoji) \(store.vocab.typeName(type))")
     }
 }
 
+/// 판결 결과 — 색으로 가르지 않고 그림 글자와 글로 말한다 (⚡ 유죄 · 🕊️ 무죄 · 🤗 선처).
 struct VerdictBadge: View {
     @EnvironmentObject var store: Store
     let courtCase: CourtCase
 
     var body: some View {
-        let result = courtCase.verdict?.result ?? ""
-        let color: Color = {
-            switch result {
-            case "유죄": return .red
-            case "무죄", "피고 승소": return .green
-            case "원고 승소": return .blue
-            default: return .orange
-            }
-        }()
-        Text(store.vocab.verdictBadge(result))
-            .scaledFont(12, weight: .semibold, relativeTo: .caption)
-            .foregroundColor(color)
-            .padding(.horizontal, 9)
-            .padding(.vertical, 3)
-            .background(color.opacity(0.14))
-            .clipShape(Capsule())
+        InkBadge(text: store.vocab.verdictBadge(courtCase.verdict?.result ?? ""))
     }
 }
 
@@ -386,19 +337,23 @@ struct StepTrack: View {
         VStack(spacing: 5) {
             ZStack {
                 Circle()
-                    .fill(dotColor(i))
+                    .fill(i < current ? Color.gavel : Color.chip)
                     .frame(width: 28, height: 28)
+                if i == current {
+                    // 지금 단계는 색을 채우지 않고 나무색 테로 두른다
+                    Circle().strokeBorder(.gavel, lineWidth: 2.5).frame(width: 28, height: 28)
+                }
                 if i < current {
                     Image(systemName: "checkmark")
                         .scaledFont(12, weight: .bold, relativeTo: .caption)
-                        .foregroundColor(.white)
+                        .foregroundStyle(.onGavel)
                 } else {
                     Text(steps[i].emoji).scaledFont(13, relativeTo: .footnote)
                 }
             }
             Text(steps[i].label)
                 .scaledFont(11, weight: i == current ? .bold : .medium, relativeTo: .caption2)
-                .foregroundColor(labelColor(i))
+                .foregroundStyle(i == current ? .ink : .subInk)
                 .lineLimit(1)
                 .fixedSize()   // 긴 말(독일어 등)이 "…" 로 잘리지 않게 — 잇는 선이 대신 줄어든다
         }
@@ -408,21 +363,7 @@ struct StepTrack: View {
         .accessibilityValue(i < current ? Text("끝남") : (i == current ? Text("지금 단계") : Text("아직")))
     }
 
-    private func dotColor(_ i: Int) -> Color {
-        if i < current { return .green }
-        if i == current { return .blue }
-        return Color(.systemFill)
-    }
-
     private func lineColor(_ i: Int) -> Color {
-        if i < current { return .green }
-        if i == current { return .blue }
-        return Color(.systemFill)
-    }
-
-    private func labelColor(_ i: Int) -> Color {
-        if i < current { return .green }
-        if i == current { return .blue }
-        return .secondary
+        i <= current ? .gavel : .chip
     }
 }

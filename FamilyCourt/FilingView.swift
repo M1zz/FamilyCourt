@@ -23,22 +23,22 @@ struct FilingView: View {
 
     var body: some View {
         NavigationStack {
-            Form {
+            CourtForm {
                 if store.data.members.count < 3 {
                     Section {
                         Label("재판을 열려면 가족이 3명 이상 필요해요 (판사도 필요해요!). [가족] 탭에서 먼저 등록해 주세요.",
                               systemImage: "exclamationmark.triangle.fill")
                             .font(.footnote)
-                            .foregroundColor(.orange)
+                            .foregroundStyle(.ink)
                     }
                 }
 
-                Section(header: Text("사건 제목"), footer: Text(store.vocab.fileHint(type))) {
+                Section(header: Text("사건 제목"), footer: Text(store.vocab.fileHint(type)).foregroundStyle(.subInk)) {
                     TextField("예: 내 과자를 몰래 먹은 사건", text: $title)
                 }
 
                 Section(header: Text("참여자 정하기"),
-                        footer: Text(store.vocab.judgeFieldFooter)) {
+                        footer: Text(store.vocab.judgeFieldFooter).foregroundStyle(.subInk)) {
                     memberPicker(store.vocab.accuserFieldLabel(type), selection: $accuser)
                     memberPicker(store.vocab.accusedFieldLabel(type), selection: $accused)
                     Picker(store.vocab.judgeFieldLabel, selection: $judge) {
@@ -64,17 +64,17 @@ struct FilingView: View {
                 }
 
                 Section(header: Text("어긴 법 고르기"),
-                        footer: type == .criminal ? Text("형사 소송은 어긴 법을 꼭 골라야 해요.") : nil) {
+                        footer: type == .criminal ? Text("형사 소송은 어긴 법을 꼭 골라야 해요.").foregroundStyle(.subInk) : nil) {
                     ForEach(Array(store.data.laws.enumerated()), id: \.element.id) { index, law in
                         Button {
                             if pickedLaws.contains(law.id) { pickedLaws.remove(law.id) }
                             else { pickedLaws.insert(law.id) }
                         } label: {
                             HStack {
-                                Text("제\(index + 1)조 \(law.title)").foregroundColor(.primary)
+                                Text("제\(index + 1)조 \(law.title)").foregroundStyle(.ink)
                                 Spacer()
                                 if pickedLaws.contains(law.id) {
-                                    Image(systemName: "checkmark").foregroundColor(.blue)
+                                    Image(systemName: "checkmark").fontWeight(.bold).foregroundStyle(Color.accentColor)
                                 }
                             }
                         }
@@ -91,9 +91,8 @@ struct FilingView: View {
                         submit()
                     } label: {
                         Text("📩 접수하고 소송 시작!")
-                            .font(.headline)
-                            .frame(maxWidth: .infinity)
                     }
+                    .gavelRow()
                     // 가족이 모자라면 맨 위 안내가 이유를 말한다
                     .disabled(store.data.members.count < 3)
                 }

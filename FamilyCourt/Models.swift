@@ -125,11 +125,11 @@ struct Vocab {
 
     // MARK: 홈 액션 타일
 
-    var civilTileTitle: String { pick("억울해요!", "억울함 호소하기", "민사 소송 제기") }
+    var civilTileTitle: String { pick("억울해요!", "억울해요", "민사 소송 제기") }
     var civilTileSub: String {
         pick("내가 직접 재판을\n신청해요", "내가 원고가 되어\n직접 고소해요 (민사)", "원고가 되어 고소장을\n접수해요 (민사)")
     }
-    var criminalTileTitle: String { pick("약속을 어겼어요!", "법 위반 신고하기", "형사 공소 제기") }
+    var criminalTileTitle: String { pick("약속을 어겼어요!", "법을 어겼어요", "형사 공소 제기") }
     var criminalTileSub: String {
         pick("약속 어긴 사람을\n재판에 데려가요", "내가 검사가 되어\n재판에 넘겨요 (형사)", "검사가 되어 공소장을\n접수해요 (형사)")
     }
@@ -431,7 +431,8 @@ extension AppState {
 
 struct TrialStep {
     let title: String
-    let role: String
+    /// 이 단계에서 말할 사람들 (명패로 보인다)
+    let speakers: [RolePlate]
     let script: String
     var timer: Int? = nil
     var gavel: Bool = false

@@ -57,7 +57,7 @@ struct FamilyCourtOnboardingView: View {
                             .accessibilityAddTraits(.isHeader)
                         Text(pages[i].body)
                             .scaledFont(17, relativeTo: .body)
-                            .foregroundColor(.secondary)
+                            .foregroundStyle(.subInk)
                             .multilineTextAlignment(.center)
                             .lineSpacing(4)
                         Spacer()
@@ -80,14 +80,12 @@ struct FamilyCourtOnboardingView: View {
             } label: {
                 Group { if page < pages.count - 1 { Text("다음") } else { Text("재판 시작하기") } }
                     .font(.headline)
-                    .frame(maxWidth: .infinity)
-                    .padding(.vertical, 6)
             }
-            .buttonStyle(.borderedProminent)
+            .buttonStyle(GavelButtonStyle())
             .padding(.horizontal, 24)
             .padding(.bottom, 24)
         }
-        .background(Color(.systemGroupedBackground).ignoresSafeArea())
+        .background(Color.paper.ignoresSafeArea())
     }
 
     /// 설정에서 다시 연 안내는 세지 않는다 — 처음 한 번만 허브로 보낸다.

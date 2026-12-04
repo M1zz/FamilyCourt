@@ -28,7 +28,14 @@ struct ContentView: View {
                 if action != nil { tab = 0 }
             }
             #if DEBUG
-            .onAppear { if ScreenshotScene.current == .laws { tab = 1 } }
+            .onAppear {
+                switch ScreenshotScene.current {
+                case .laws: tab = 1
+                case .family: tab = 2
+                case .settings: tab = 3
+                default: break
+                }
+            }
             #endif
             .task { await offerGraduationIfDue() }
             // 할인 기간이면 앱을 연 뒤 한 번 할인 배너를 띄운다. 단추는 어른 확인을 거쳐 요금제를 연다 (LeeoKit).
@@ -181,7 +188,7 @@ struct HomeTab: View {
 /// 스토어 스크린샷 촬영용 — 실행 인자 `-FCScene <장면>` 으로 바로 그 화면을 연다 (디버그 빌드 전용).
 /// 기록은 촬영 스크립트가 Documents/familycourt.json 에 미리 넣어 둔다.
 enum ScreenshotScene: String {
-    case home, filing, trial, verdict, caseTop, laws, learn
+    case home, filing, trial, verdict, caseTop, laws, learn, family, settings, paywall
 
     static var current: ScreenshotScene? {
         UserDefaults.standard.string(forKey: "FCScene").flatMap(ScreenshotScene.init(rawValue:))

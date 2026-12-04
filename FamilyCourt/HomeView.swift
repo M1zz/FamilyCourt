@@ -23,32 +23,86 @@ extension HomeDest {
     }
 }
 
-// MARK: - 홈 (액션 런처)
+// MARK: - 홈 (기다리는 사건 · 새로 접수하기 · 판례 · 공부)
+
+/// 홈에서 바로 여는 재판 한 건.
+private struct TrialTarget: Identifiable {
+    let id: String
+}
 
 struct HomeView: View {
     @EnvironmentObject var store: Store
     @Binding var path: NavigationPath
     @State private var filingType: CaseType?
+    /// "재판 열기" 로 여는 재판. 끝나서 판결이 났으면 그 사건 화면으로 간다.
+    @State private var trial: TrialTarget?
+    @State private var lastTrialId: String?
     @ObservedObject private var router = ShortcutRouter.shared
     @Environment(\.dynamicTypeSize) private var typeSize
-    /// 넓은 아이패드의 왼쪽 판은 아이폰보다 훨씬 길다 — 타일이 끝까지 늘어나지 않게 아이폰 한 화면 높이로 묶는다
-    @Environment(\.isWidePadPanes) private var widePad
-    /// 두 쪽으로 서면 소환 요청 목록이 옆 판에 늘 서 있다 — 같은 목록을 여는 타일은 그리지 않는다
+    /// 두 쪽으로 서면 소환 요청 목록이 옆 판에 늘 서 있다 — 같은 목록으로 가는 길은 그리지 않는다
     @Environment(\.foldLayout) private var fold
     @EnvironmentObject private var pro: LeeoStore
     @State private var lock: ProLock?
     /// 무료로 단축어를 한 번 써 봤는가. 처음 한 번은 그대로 열고, 다음 실행부터 Pro 를 안내한다.
     @AppStorage("pro.triedShortcut") private var triedShortcut = false
 
-    /// 타일 두 개씩 한 줄 — 아주 큰 글씨에서는 한 줄에 하나씩, 화면을 넘치면 스크롤
+    /// 접수 두 칸은 나란히 — 아주 큰 글씨에서는 한 줄에 하나씩
     private var row: AnyLayout {
         typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(spacing: 12)) : AnyLayout(HStackLayout(spacing: 12))
     }
 
+    /// 가장 먼저 열 사건: 하다 멈춘 재판이 있으면 그것, 없으면 목록 맨 위.
+    private var nextCase: CourtCase? {
+        store.openCases.first { $0.status == .inTrial } ?? store.openCases.first
+    }
+
     var body: some View {
-        tiles
-        .scrollIfNeeded()
-        .background(Color(.systemGroupedBackground))
+        ScrollView {
+            VStack(alignment: .leading, spacing: 12) {
+                Text(verbatim: store.data.courtName)
+                    .scaledFont(24, weight: .bold, relativeTo: .title2)
+                    .foregroundStyle(.ink)
+                    .accessibilityAddTraits(.isHeader)
+                    .padding(.horizontal, 4)
+                    .padding(.top, 4)
+                docket
+                Text("새로 접수하기")
+                    .scaledFont(14, weight: .bold, relativeTo: .subheadline)
+                    .foregroundStyle(.subInk)
+                    .accessibilityAddTraits(.isHeader)
+                    .padding(.horizontal, 4)
+                    .padding(.top, 8)
+                row {
+                    Button { filingType = .civil } label: {
+                        ActionTile(emoji: "😤", title: store.vocab.civilTileTitle,
+                                   subtitle: store.vocab.civilTileSub)
+                    }
+                    Button { filingType = .criminal } label: {
+                        ActionTile(emoji: "🚨", title: store.vocab.criminalTileTitle,
+                                   subtitle: store.vocab.criminalTileSub)
+                    }
+                }
+                .buttonStyle(.plain)
+                VStack(spacing: 0) {
+                    NavigationLink(value: HomeDest.archive) {
+                        HomeRow(emoji: "📚", title: store.vocab.archiveTileTitle,
+                                subtitle: store.vocab.archiveTileSub(store.doneCases.count))
+                    }
+                    Rectangle().fill(.chip).frame(height: 1).padding(.horizontal, 16)
+                    NavigationLink(value: HomeDest.learn) {
+                        HomeRow(emoji: "🎓", title: String(localized: "법원 공부하기"),
+                                subtitle: String(localized: "역할과 재판 순서 배우기"))
+                    }
+                }
+                .buttonStyle(.plain)
+                .background(.card, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                .padding(.top, 8)
+            }
+            .padding(16)
+            .frame(maxWidth: 640)
+            .frame(maxWidth: .infinity)
+        }
+        .background(Color.paper.ignoresSafeArea())
         .toolbar(.hidden, for: .navigationBar)
         .onReceive(router.$pending) { action in
             guard let action else { return }
@@ -77,94 +131,157 @@ struct HomeView: View {
             }
         }
         #if DEBUG
-        .onAppear { if ScreenshotScene.current == .filing { filingType = .civil } }
+        .onAppear {
+            switch ScreenshotScene.current {
+            case .filing: filingType = .civil
+            case .paywall: lock = .browse
+            default: break
+            }
+        }
         #endif
         .sheet(item: $filingType) { type in
             FilingView(type: type) { newId in
                 path.append(HomeDest.caseDetail(newId))
             }
         }
+        .fullScreenCover(item: $trial, onDismiss: showVerdictIfDecided) { target in
+            TrialFlowView(caseId: target.id)
+                .coverConfined()
+        }
         .unlockSheet($lock)
     }
 
-    private var tiles: some View {
-        VStack(spacing: 12) {
-            row {
-                Button { filingType = .civil } label: {
-                    ActionTile(emoji: "😤", title: store.vocab.civilTileTitle,
-                               subtitle: store.vocab.civilTileSub,
-                               gradient: [Color(red: 0, green: 0.48, blue: 1), Color(red: 0.35, green: 0.34, blue: 0.84)])
+    /// 방금 닫은 재판이 판결까지 갔으면 그 사건 화면(판결 · 약속 체크)을 보여 준다.
+    private func showVerdictIfDecided() {
+        guard let id = lastTrialId, store.courtCase(id)?.status == .decided else { return }
+        path.append(HomeDest.caseDetail(id))
+    }
+
+    // MARK: 재판을 기다리는 사건
+
+    @ViewBuilder
+    private var docket: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            if let next = nextCase {
+                docketHeader
+                Text(verbatim: next.title)
+                    .scaledFont(20, weight: .bold, relativeTo: .title3)
+                    .foregroundStyle(.ink)
+                    .fixedSize(horizontal: false, vertical: true)
+                PlateRow(plates: store.plates(for: next))
+                Button {
+                    lastTrialId = next.id
+                    trial = TrialTarget(id: next.id)
+                } label: {
+                    Label(next.status == .inTrial ? store.vocab.trialButtonResume : store.vocab.trialButtonOpen,
+                          systemImage: "hammer.fill")
                 }
-                Button { filingType = .criminal } label: {
-                    ActionTile(emoji: "🚨", title: store.vocab.criminalTileTitle,
-                               subtitle: store.vocab.criminalTileSub,
-                               gradient: [Color(red: 1, green: 0.23, blue: 0.19), Color(red: 1, green: 0.58, blue: 0)])
-                }
-            }
-            row {
-                if !fold.isUnfolded {
-                    NavigationLink(value: HomeDest.summons) {
-                        ActionTile(emoji: "📨", title: store.vocab.summonsTileTitle,
-                                   subtitle: store.vocab.summonsTileSub(store.openCases.count))
-                    }
-                }
-                NavigationLink(value: HomeDest.archive) {
-                    ActionTile(emoji: "📚", title: store.vocab.archiveTileTitle,
-                               subtitle: store.vocab.archiveTileSub(store.doneCases.count))
-                }
-            }
-            // 셋째 줄은 타일 하나 — 줄 너비를 다 쓴다 (법전은 아래 탭에 있다)
-            NavigationLink(value: HomeDest.learn) {
-                ActionTile(emoji: "🎓", title: String(localized: "법원 공부하기"),
-                           subtitle: String(localized: "역할과 재판 순서 배우기"))
+                .buttonStyle(GavelButtonStyle())
+                .padding(.top, 2)
+            } else {
+                Text("지금은 조용해요 🕊️")
+                    .scaledFont(18, weight: .bold, relativeTo: .headline)
+                    .foregroundStyle(.ink)
+                Text("억울한 일이 생기면 아래에서 접수해요.")
+                    .scaledFont(15, relativeTo: .subheadline)
+                    .foregroundStyle(.subInk)
+                    .fixedSize(horizontal: false, vertical: true)
             }
         }
         .padding(16)
-        .frame(maxHeight: widePad ? 760 : .infinity)
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(.card, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+    }
+
+    /// 카드 머리: 기다리는 사건 수. 누르면 전체 목록(소환 요청 보기)으로 간다.
+    @ViewBuilder
+    private var docketHeader: some View {
+        let count = Text(store.vocab.summonsTileSub(store.openCases.count))
+            .scaledFont(14, weight: .heavy, relativeTo: .subheadline)
+            .foregroundStyle(Color.accentColor)
+        if fold.isUnfolded {
+            count
+        } else {
+            NavigationLink(value: HomeDest.summons) {
+                HStack(spacing: 6) {
+                    count
+                    Spacer(minLength: 8)
+                    Image(systemName: "chevron.forward")
+                        .font(.footnote.weight(.bold))
+                        .foregroundStyle(.subInk)
+                        .accessibilityHidden(true)
+                }
+                .frame(minHeight: 44)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .padding(.vertical, -8)
+            .accessibilityHint(Text(verbatim: store.vocab.summonsTileTitle))
+        }
     }
 }
 
+/// 새로 접수하기의 한 칸.
 struct ActionTile: View {
     let emoji: String
     let title: String
     let subtitle: String
-    var gradient: [Color]? = nil
-    @Environment(\.dynamicTypeSize) private var typeSize
-    @Environment(\.colorSchemeContrast) private var contrast
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 3) {
-            Text(emoji).scaledFont(30, relativeTo: .largeTitle)
+        VStack(alignment: .leading, spacing: 4) {
+            Text(emoji).scaledFont(28, relativeTo: .largeTitle)
                 .accessibilityHidden(true)
-            Spacer(minLength: 4)
             Text(title)
-                .scaledFont(16, weight: .bold, relativeTo: .callout)
-                .foregroundColor(gradient == nil ? .primary : .white)
-                .minimumScaleFactor(0.8)
-                .lineLimit(typeSize.isAccessibilitySize ? nil : 1)
+                .scaledFont(17, weight: .bold, relativeTo: .callout)
+                .foregroundStyle(.ink)
+                .fixedSize(horizontal: false, vertical: true)
             Text(subtitle)
-                .scaledFont(12, relativeTo: .caption)
-                .foregroundColor(gradient == nil ? .secondary : .white.opacity(0.88))
+                .scaledFont(13, relativeTo: .caption)
+                .foregroundStyle(.subInk)
                 .multilineTextAlignment(.leading)
-                .minimumScaleFactor(0.8)
+                .fixedSize(horizontal: false, vertical: true)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         .padding(14)
-        .background(
-            Group {
-                if let g = gradient {
-                    LinearGradient(colors: g, startPoint: .topLeading, endPoint: .bottomTrailing)
-                        // '대비 증가'에서는 흰 글씨가 또렷하도록 바탕을 한 톤 눌러 준다
-                        .overlay(Color.black.opacity(contrast == .increased ? 0.3 : 0))
-                } else {
-                    Color(.secondarySystemGroupedBackground)
-                }
-            }
-        )
-        .cornerRadius(16)
+        .background(.card, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .contentShape(Rectangle())
         .accessibilityElement(children: .combine)
-        // 음성 명령은 타일 제목만 말해도 누를 수 있게
+        .accessibilityAddTraits(.isButton)
+        // 음성 명령은 제목만 말해도 누를 수 있게
+        .accessibilityInputLabels([Text(verbatim: title)])
+    }
+}
+
+/// 홈 아래쪽의 한 줄 (판례 보기 · 법원 공부하기).
+struct HomeRow: View {
+    let emoji: String
+    let title: String
+    let subtitle: String
+
+    var body: some View {
+        HStack(spacing: 12) {
+            Text(emoji).scaledFont(24, relativeTo: .title2)
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(title)
+                    .scaledFont(16, weight: .bold, relativeTo: .callout)
+                    .foregroundStyle(.ink)
+                Text(subtitle)
+                    .scaledFont(13, relativeTo: .caption)
+                    .foregroundStyle(.subInk)
+                    .multilineTextAlignment(.leading)
+            }
+            Spacer(minLength: 8)
+            Image(systemName: "chevron.forward")
+                .font(.footnote.weight(.bold))
+                .foregroundStyle(.subInk)
+                .accessibilityHidden(true)
+        }
+        .padding(.horizontal, 16)
+        .padding(.vertical, 12)
+        .frame(maxWidth: .infinity, minHeight: 60, alignment: .leading)
+        .contentShape(Rectangle())
+        .accessibilityElement(children: .combine)
         .accessibilityInputLabels([Text(verbatim: title)])
     }
 }
@@ -185,7 +302,7 @@ struct CaseRow: View {
                     .lineLimit(1)
                 Text(String(localized: "\(courtCase.caseNo) · \(store.memName(courtCase.roles.accuser)) vs \(store.memName(courtCase.roles.accused))", comment: "Case row: case number, plaintiff vs defendant"))
                     .scaledFont(13, relativeTo: .footnote)
-                    .foregroundColor(.secondary)
+                    .foregroundStyle(.subInk)
                     .lineLimit(1)
             }
             Spacer()
@@ -201,22 +318,7 @@ struct StatusBadge: View {
     let courtCase: CourtCase
 
     var body: some View {
-        let color: Color = {
-            switch courtCase.status {
-            case .decided:
-                if let v = courtCase.verdict, !v.penalty.isEmpty, !v.penaltyDone { return .orange }
-                return .green
-            case .inTrial: return .orange
-            case .waiting: return .blue
-            }
-        }()
-        Text(store.vocab.statusText(courtCase))
-            .scaledFont(12, weight: .semibold, relativeTo: .caption)
-            .foregroundColor(color)
-            .padding(.horizontal, 9)
-            .padding(.vertical, 3)
-            .background(color.opacity(0.14))
-            .clipShape(Capsule())
+        InkBadge(text: store.vocab.statusText(courtCase))
     }
 }
 
@@ -226,7 +328,7 @@ struct SummonsView: View {
     @EnvironmentObject var store: Store
 
     var body: some View {
-        List {
+        CourtList {
             if store.openCases.isEmpty {
                 EmptyNotice(emoji: "🕊️", text: String(localized: "재판을 기다리는 사건이 없어요.\n평화로운 우리 집!"))
             } else {
@@ -249,7 +351,7 @@ struct ArchiveView: View {
     @EnvironmentObject var store: Store
 
     var body: some View {
-        List {
+        CourtList {
             if store.doneCases.isEmpty {
                 EmptyNotice(emoji: "📚", text: String(localized: "아직 끝난 사건이 없어요."))
             } else {
@@ -276,7 +378,7 @@ struct EmptyNotice: View {
                 .accessibilityHidden(true)
             Text(text)
                 .scaledFont(15, relativeTo: .subheadline)
-                .foregroundColor(.secondary)
+                .foregroundStyle(.subInk)
                 .multilineTextAlignment(.center)
         }
         .frame(maxWidth: .infinity)

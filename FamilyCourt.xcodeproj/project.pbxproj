@@ -20,6 +20,7 @@
 		AB0000000000000000000006 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF0000000000000000000006 /* Models.swift */; };
 		AB0000000000000000000007 /* Store.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF0000000000000000000007 /* Store.swift */; };
 		AB0000000000000000000008 /* Sound.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF0000000000000000000008 /* Sound.swift */; };
+		AB00000000000000000000C1 /* CourtStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF00000000000000000000C1 /* CourtStyle.swift */; };
 		AB0000000000000000000009 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF0000000000000000000009 /* HomeView.swift */; };
 		AB0000000000000000000010 /* FilingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF0000000000000000000010 /* FilingView.swift */; };
 		AB0000000000000000000011 /* CaseDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF0000000000000000000011 /* CaseDetailView.swift */; };
@@ -56,6 +57,7 @@
 		AF0000000000000000000006 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
 		AF0000000000000000000007 /* Store.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Store.swift; sourceTree = "<group>"; };
 		AF0000000000000000000008 /* Sound.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sound.swift; sourceTree = "<group>"; };
+		AF00000000000000000000C1 /* CourtStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CourtStyle.swift; sourceTree = "<group>"; };
 		AF0000000000000000000009 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
 		AF0000000000000000000010 /* FilingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FilingView.swift; sourceTree = "<group>"; };
 		AF0000000000000000000011 /* CaseDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaseDetailView.swift; sourceTree = "<group>"; };
@@ -108,6 +110,7 @@
 				AF0000000000000000000006 /* Models.swift */,
 				AF0000000000000000000007 /* Store.swift */,
 				AF0000000000000000000008 /* Sound.swift */,
+				AF00000000000000000000C1 /* CourtStyle.swift */,
 				AF0000000000000000000009 /* HomeView.swift */,
 				AF0000000000000000000010 /* FilingView.swift */,
 				AF0000000000000000000011 /* CaseDetailView.swift */,
@@ -276,6 +279,7 @@
 				AB0000000000000000000006 /* Models.swift in Sources */,
 				AB0000000000000000000007 /* Store.swift in Sources */,
 				AB0000000000000000000008 /* Sound.swift in Sources */,
+				AB00000000000000000000C1 /* CourtStyle.swift in Sources */,
 				AB0000000000000000000009 /* HomeView.swift in Sources */,
 				AB0000000000000000000010 /* FilingView.swift in Sources */,
 				AB0000000000000000000011 /* CaseDetailView.swift in Sources */,
@@ -494,7 +498,7 @@
 			repositoryURL = "https://github.com/M1zz/LeeoKit.git";
 			requirement = {
 				kind = upToNextMajorVersion;
-				minimumVersion = 3.60.0;
+				minimumVersion = 3.63.1;
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */

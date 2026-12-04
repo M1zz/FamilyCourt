@@ -38,7 +38,7 @@ struct TrialFlowView: View {
                     }
                 }
             } else {
-                Text("사건을 찾을 수 없어요").foregroundColor(.secondary)
+                Text("사건을 찾을 수 없어요").foregroundStyle(.subInk)
             }
         }
         .interactiveDismissDisabled()
@@ -66,14 +66,11 @@ struct TrialPrepView: View {
     }
 
     var body: some View {
-        Form {
+        CourtForm {
             Section(header: Text("이 사건의 역할"),
-                    footer: Text("역할은 재판을 신청한 사람이 이미 정했어요. 재판에 넘겨지는 사람은 자기를 도와줄 \(store.vocab.eul(store.vocab.lawyer)) 고를 수 있어요!")) {
-                RoleRow(role: "👨‍⚖️ \(store.vocab.judge)", name: store.memName(courtCase.roles.judge))
-                RoleRow(role: "\(courtCase.type.accuserEmoji) \(store.vocab.accuser(courtCase.type))",
-                        name: store.memName(courtCase.roles.accuser))
-                RoleRow(role: "\(courtCase.type.accusedEmoji) \(store.vocab.accused(courtCase.type))",
-                        name: store.memName(courtCase.roles.accused))
+                    footer: Text("역할은 재판을 신청한 사람이 이미 정했어요. 재판에 넘겨지는 사람은 자기를 도와줄 \(store.vocab.eul(store.vocab.lawyer)) 고를 수 있어요!").foregroundStyle(.subInk)) {
+                PlateRow(plates: Array(store.plates(for: courtCase).prefix(3)))
+                    .padding(.vertical, 4)
             }
 
             Section("도와주는 역할 (없어도 돼요)") {
@@ -104,9 +101,8 @@ struct TrialPrepView: View {
                     onStart()
                 } label: {
                     Label("재판 시작!", systemImage: "hammer.fill")
-                        .font(.headline)
-                        .frame(maxWidth: .infinity)
                 }
+                .gavelRow()
             }
         }
         .navigationTitle("🎭 역할 확인")
@@ -127,6 +123,7 @@ struct TrialPrepView: View {
 
 struct TrialRunView: View {
     @EnvironmentObject var store: Store
+    @Environment(\.accessibilityVoiceOverEnabled) private var voiceOver
 
     let courtCase: CourtCase
     var onFinish: () -> Void
@@ -135,101 +132,100 @@ struct TrialRunView: View {
     @State private var stepIdx = 0
     @State private var remaining = 0
     @State private var timerOn = false
+    /// 이 단계에서 의사봉을 두드린 횟수. 세 번이면 다음 단계로 넘어간다.
+    @State private var knocks = 0
+    @State private var confirmPause = false
 
     private let ticker = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
+    private static let knocksToAdvance = 3
 
     private var steps: [TrialStep] { store.trialSteps(for: courtCase) }
 
     var body: some View {
         let step = steps[min(stepIdx, steps.count - 1)]
 
-        VStack(spacing: 14) {
-            // 진행 점
-            HStack(spacing: 8) {
-                ForEach(0..<steps.count, id: \.self) { i in
-                    Circle()
-                        .fill(i < stepIdx ? Color.green : (i == stepIdx ? Color.blue : Color(.systemFill)))
-                        .frame(width: 8, height: 8)
-                        .scaleEffect(i == stepIdx ? 1.3 : 1)
-                }
-            }
-            .padding(.top, 6)
-            // 점 색 대신 "몇 번째 단계"로 읽어 준다
-            .accessibilityElement()
-            .accessibilityLabel(Text("진행"))
-            .accessibilityValue(Text(verbatim: "\(stepIdx + 1)/\(steps.count)"))
-
-            // 지금 말할 사람
-            Text(step.role)
-                .scaledFont(14, weight: .bold, relativeTo: .subheadline)
-                .foregroundColor(.blue)
-                .padding(.horizontal, 14)
-                .padding(.vertical, 6)
-                .background(Color.blue.opacity(0.14))
-                .clipShape(Capsule())
-
-            Text(verbatim: "\(stepIdx + 1). \(step.title)")
-                .font(.headline)
-                .accessibilityAddTraits(.isHeader)
+        VStack(spacing: 0) {
+            topBar
+            progress(step)
 
             ScrollView {
-                Text(step.script)
-                    .scaledFont(16, relativeTo: .callout)
-                    .lineSpacing(5)
-                    .frame(maxWidth: .infinity, alignment: .leading)
+                VStack(spacing: 20) {
+                    // 대사 카드: 누가 말할 차례인지 명패로, 대사는 크게
+                    VStack(alignment: .leading, spacing: 14) {
+                        PlateRow(plates: step.speakers)
+                        Text(step.script)
+                            .scaledFont(19, weight: .medium, relativeTo: .title3)
+                            .lineSpacing(6)
+                            .foregroundStyle(.ink)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                    }
                     .padding(16)
-                    .background(Color(.secondarySystemGroupedBackground))
-                    .cornerRadius(12)
-                    .padding(.horizontal, 16)
+                    .background(.card, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
 
-                if step.timer != nil {
-                    timerView
+                    if step.timer != nil {
+                        timerView
+                    }
+
+                    if step.gavel {
+                        gavelView
+                    }
+                }
+                .padding(16)
+                .frame(maxWidth: 640)
+                .frame(maxWidth: .infinity)
+            }
+
+            // 이전 / 다음. 의사봉이 나오는 단계는 의사봉이 "다음"이라, 두드리지 않고 넘어가는 길만 작게 둔다.
+            HStack(spacing: 10) {
+                if stepIdx > 0 {
+                    Button {
+                        move(-1)
+                    } label: {
+                        Text("← 이전")
+                    }
+                    .buttonStyle(ChipButtonStyle(wide: !step.gavel))
+                    .accessibilityLabel(Text("이전"))
                 }
 
                 if step.gavel {
-                    gavelView
-                }
-            }
-
-            // 이전 / 다음
-            HStack(spacing: 10) {
-                Button {
-                    move(-1)
-                } label: {
-                    Text("← 이전").frame(maxWidth: .infinity)
-                }
-                .buttonStyle(.bordered)
-                .opacity(stepIdx == 0 ? 0 : 1)
-                .disabled(stepIdx == 0)
-                .accessibilityHidden(stepIdx == 0)
-                .accessibilityLabel(Text("이전"))
-
-                Button {
-                    move(1)
-                } label: {
-                    Group {
+                    Button {
+                        move(1)
+                    } label: {
+                        Text("두드리지 않고 다음으로")
+                    }
+                    .buttonStyle(ChipButtonStyle())
+                } else {
+                    Button {
+                        move(1)
+                    } label: {
                         if stepIdx == steps.count - 1 { Text("판결 내리러 가기 📜") } else { Text("다음 →") }
                     }
-                    .frame(maxWidth: .infinity)
+                    .buttonStyle(GavelButtonStyle())
+                    .accessibilityLabel(stepIdx == steps.count - 1 ? Text("판결 내리러 가기 📜") : Text("다음"))
                 }
-                .buttonStyle(.borderedProminent)
-                .accessibilityLabel(stepIdx == steps.count - 1 ? Text("판결 내리러 가기 📜") : Text("다음"))
             }
             .padding(.horizontal, 16)
-
-            Button(role: .destructive) {
-                onPause()
-            } label: {
-                Text("재판 잠시 멈추기")
-                    .font(.footnote)
-            }
-            .padding(.bottom, 8)
+            .padding(.vertical, 10)
+            .frame(maxWidth: 640)
         }
-        .background(Color(.systemGroupedBackground))
+        .background(Color.paper.ignoresSafeArea())
         .navigationTitle(courtCase.caseNo)
-        .navigationBarTitleDisplayMode(.inline)
-        .onAppear { resetTimer() }
-        .onChange(of: stepIdx) { resetTimer() }
+        .toolbar(.hidden, for: .navigationBar)
+        .confirmationDialog("재판을 잠시 멈출까요?", isPresented: $confirmPause, titleVisibility: .visible) {
+            Button("재판 잠시 멈추기") { onPause() }
+        }
+        .onAppear {
+            #if DEBUG
+            if let start = ScreenshotScene.arg("FCStep").flatMap(Int.init) {
+                stepIdx = min(max(start, 0), steps.count - 1)
+            }
+            #endif
+            resetTimer()
+        }
+        .onChange(of: stepIdx) {
+            knocks = 0
+            resetTimer()
+        }
         .onReceive(ticker) { _ in
             guard timerOn, remaining > 0 else { return }
             remaining -= 1
@@ -240,12 +236,79 @@ struct TrialRunView: View {
         }
     }
 
+    /// 위쪽 줄: 왼쪽에 멈추기, 가운데 사건번호.
+    /// 멈추기는 실수로 누르지 않게 위쪽 구석에 두고, 누르면 한 번 더 묻는다.
+    private var topBar: some View {
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: 8) {
+                pauseButton
+                Spacer(minLength: 0)
+                caseNumber
+                Spacer(minLength: 0)
+                // 사건번호가 한가운데 오도록 오른쪽에 같은 너비를 비워 둔다
+                pauseButton.hidden().accessibilityHidden(true)
+            }
+            // 아주 큰 글씨에서는 겹치지 않게 두 줄로
+            VStack(alignment: .leading, spacing: 6) {
+                pauseButton
+                caseNumber
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
+        .padding(.horizontal, 16)
+        .padding(.top, 8)
+        .frame(maxWidth: 640)
+    }
+
+    private var caseNumber: some View {
+        Text(verbatim: courtCase.caseNo)
+            .scaledFont(17, weight: .bold, relativeTo: .headline)
+            .foregroundStyle(.ink)
+            .lineLimit(1)
+            .fixedSize()
+    }
+
+    private var pauseButton: some View {
+        Button { confirmPause = true } label: {
+            Label("멈추기", systemImage: "pause.fill")
+        }
+        .buttonStyle(ChipButtonStyle(wide: false))
+        .scaledFont(15, weight: .semibold, relativeTo: .subheadline)
+        .accessibilityLabel(Text("재판 잠시 멈추기"))
+        .accessibilityInputLabels([Text("멈추기")])
+    }
+
+    /// 진행 막대: 단계 수만큼 칸, 지난 만큼 나무색. 아래에 "1/8 · 개정 선언".
+    private func progress(_ step: TrialStep) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack(spacing: 4) {
+                ForEach(0..<steps.count, id: \.self) { i in
+                    Capsule()
+                        .fill(i <= stepIdx ? Color.gavel : Color.chip)
+                        .frame(height: 6)
+                }
+            }
+            Text(verbatim: "\(stepIdx + 1)/\(steps.count) · \(step.title)")
+                .scaledFont(15, weight: .bold, relativeTo: .subheadline)
+                .foregroundStyle(.ink)
+        }
+        .padding(.horizontal, 16)
+        .padding(.top, 10)
+        .padding(.bottom, 4)
+        .frame(maxWidth: 640, alignment: .leading)
+        // 막대 색 대신 "몇 번째 단계, 무슨 단계"로 읽어 준다
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text("진행"))
+        .accessibilityValue(Text(verbatim: "\(stepIdx + 1)/\(steps.count), \(step.title)"))
+        .accessibilityAddTraits(.isHeader)
+    }
+
     private var timerView: some View {
         VStack(spacing: 8) {
             Text(timeText)
                 .scaledFont(56, weight: .bold, design: .rounded, relativeTo: .largeTitle)
                 .monospacedDigit()
-                .foregroundColor(remaining <= 10 && remaining > 0 && timerOn ? .red : .primary)
+                .foregroundStyle(remaining <= 10 && remaining > 0 && timerOn ? .red : .ink)
                 .accessibilityLabel("남은 시간")
                 .accessibilityValue("\(remaining / 60)분 \(remaining % 60)초")
             HStack(spacing: 8) {
@@ -255,41 +318,71 @@ struct TrialRunView: View {
                 } label: {
                     if timerOn { Text("⏸ 멈춤") } else { Text("▶ 시작") }
                 }
-                .buttonStyle(.borderedProminent)
+                .buttonStyle(GavelButtonStyle(wide: false))
                 .accessibilityLabel(timerOn ? Text("타이머 멈추기") : Text("타이머 시작"))
                 Button("↺ 다시") {
                     timerOn = false
                     resetTimer()
                 }
-                .buttonStyle(.bordered)
+                .buttonStyle(ChipButtonStyle(wide: false))
                 .accessibilityLabel("타이머 처음부터")
                 Button("+30초") { remaining += 30 }
-                    .buttonStyle(.bordered)
+                    .buttonStyle(ChipButtonStyle(wide: false))
                     .accessibilityLabel("30초 더하기")
             }
-            .scaledFont(14, weight: .semibold, relativeTo: .subheadline)
+            .scaledFont(15, weight: .semibold, relativeTo: .subheadline)
         }
-        .padding(.top, 12)
     }
 
+    /// 의사봉: 누를 때마다 탕 소리. 세 번 두드리면 다음 단계로 넘어간다.
     private var gavelView: some View {
-        VStack(spacing: 6) {
+        VStack(spacing: 10) {
             Button {
-                SoundPlayer.shared.gavel()
+                knock()
             } label: {
-                Text("🔨")
-                    .scaledFont(40, relativeTo: .largeTitle)
-                    .minimumScaleFactor(0.5)
-                    .frame(width: 88, height: 88)
-                    .background(Color.blue.opacity(0.14))
-                    .clipShape(Circle())
+                Image("GavelFace")
+                    .resizable()
+                    .scaledToFit()
+                    .padding(26)
+                    .frame(width: 168, height: 168)
+                    .background(.chip, in: Circle())
+                    .overlay(Circle().strokeBorder(.gavel, lineWidth: 3))
+                    .contentShape(Circle())
             }
+            .buttonStyle(KnockButtonStyle())
             .accessibilityLabel("의사봉 두드리기")
-            Text("의사봉을 눌러 보세요! (탕탕탕)")
-                .font(.caption)
-                .foregroundColor(.secondary)
+            .accessibilityValue(Text(verbatim: "\(min(knocks, Self.knocksToAdvance))/\(Self.knocksToAdvance)"))
+            // VoiceOver 로는 한 번만 눌러도 넘어간다
+            .accessibilityHint(voiceOver ? Text("다음") : Text("의사봉을 세 번 두드리면 다음으로 넘어가요"))
+
+            HStack(spacing: 10) {
+                ForEach(0..<Self.knocksToAdvance, id: \.self) { i in
+                    Text("탕!", comment: "Sound of one gavel knock; shown three times, each lights up as the gavel is tapped")
+                        .scaledFont(20, weight: i < knocks ? .heavy : .regular, relativeTo: .title3)
+                        .foregroundStyle(i < knocks ? Color.accentColor : Color.subInk)
+                }
+            }
+            .accessibilityHidden(true)
+
+            Text("의사봉을 세 번 두드리면 다음으로 넘어가요")
+                .scaledFont(14, relativeTo: .footnote)
+                .foregroundStyle(.subInk)
+                .multilineTextAlignment(.center)
+                .accessibilityHidden(true)
         }
-        .padding(.top, 12)
+        .frame(maxWidth: .infinity)
+    }
+
+    private func knock() {
+        guard knocks < Self.knocksToAdvance else { return }
+        SoundPlayer.shared.gavel()
+        knocks = voiceOver ? Self.knocksToAdvance : knocks + 1
+        guard knocks == Self.knocksToAdvance else { return }
+        // 세 번째 "탕!"이 보이고 들린 뒤에 넘어간다
+        let from = stepIdx
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.45) {
+            if stepIdx == from { move(1) }
+        }
     }
 
     private var timeText: String {
@@ -313,6 +406,13 @@ struct TrialRunView: View {
     }
 }
 
+/// 의사봉 단추: 누르는 동안 살짝 흐려진다 (그림자 · 입체 효과 없이).
+private struct KnockButtonStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label.opacity(configuration.isPressed ? 0.6 : 1)
+    }
+}
+
 // MARK: - 3단계: 판결 선고
 
 struct VerdictFormView: View {
@@ -328,9 +428,9 @@ struct VerdictFormView: View {
     @State private var showSuggestions = false
 
     var body: some View {
-        Form {
+        CourtForm {
             Section(header: Text(store.vocab.verdictResultLabel),
-                    footer: Text("\(store.vocab.ga(store.vocab.judge)) 양쪽 이야기를 잘 듣고 공정하게 정해요.")) {
+                    footer: Text("\(store.vocab.ga(store.vocab.judge)) 양쪽 이야기를 잘 듣고 공정하게 정해요.").foregroundStyle(.subInk)) {
                 Picker("결과", selection: $result) {
                     ForEach(store.vocab.verdictOptions(courtCase.type)) { option in
                         Text(option.label).tag(option.value)
@@ -355,7 +455,7 @@ struct VerdictFormView: View {
             }
 
             Section(header: Text(store.vocab.penaltyLabel(courtCase.type)),
-                    footer: Text("벌칙은 짧고 지킬 수 있게! \(store.vocab.ga(store.vocab.accused(courtCase.type))) 스스로 제안한 벌칙이 가장 잘 지켜져요.")) {
+                    footer: Text("벌칙은 짧고 지킬 수 있게! \(store.vocab.ga(store.vocab.accused(courtCase.type))) 스스로 제안한 벌칙이 가장 잘 지켜져요.").foregroundStyle(.subInk)) {
                 TextField(penaltyPrompt, text: $penalty)
                 Button {
                     showSuggestions = true
@@ -369,9 +469,8 @@ struct VerdictFormView: View {
                     saveVerdict()
                 } label: {
                     Label("판결 확정 (탕탕탕!)", systemImage: "hammer.fill")
-                        .font(.headline)
-                        .frame(maxWidth: .infinity)
                 }
+                .gavelRow()
             }
         }
         .navigationTitle(store.vocab.verdictFormTitle)
@@ -432,15 +531,15 @@ struct PenaltySuggestionsView: View {
 
     var body: some View {
         NavigationStack {
-            List {
+            CourtList {
                 Section {
                     Text("좋은 벌칙은 잘못을 되돌리고 마음을 회복하는 거예요. 위에 있을수록 교육 효과가 커요. 골라서 우리 집에 맞게 고쳐 써도 좋아요!")
                         .font(.footnote)
-                        .foregroundColor(.secondary)
+                        .foregroundStyle(.subInk)
                 }
                 ForEach(PenaltyCategory.all) { category in
                     Section(header: Text(verbatim: "\(category.emoji) \(category.title)"),
-                            footer: Text(category.hint)) {
+                            footer: Text(category.hint).foregroundStyle(.subInk)) {
                         ForEach(category.items, id: \.self) { item in
                             Button {
                                 onPick(item)
@@ -448,11 +547,11 @@ struct PenaltySuggestionsView: View {
                             } label: {
                                 HStack {
                                     Text(item)
-                                        .foregroundColor(.primary)
+                                        .foregroundStyle(.ink)
                                         .multilineTextAlignment(.leading)
                                     Spacer()
                                     Image(systemName: "plus.circle.fill")
-                                        .foregroundColor(.blue)
+                                        .foregroundStyle(Color.accentColor)
                                 }
                             }
                             .accessibilityHint("이 벌칙을 판결에 넣어요")
