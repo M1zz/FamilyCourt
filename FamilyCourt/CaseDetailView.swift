@@ -28,6 +28,8 @@ struct CaseDetailView: View {
     /// 세 번째 판결 뒤 판결 화면에서 Pro 를 한 번만 알린다.
     @AppStorage("pro.verdictNudgeShown") private var verdictNudgeShown = false
     @State private var showsNudge = false
+    /// 설정 ▸ 앞으로 만들 기능의 "새 디자인" 스위치. 꺼져 있으면 역할을 지금처럼 한 줄씩 보인다.
+    @AppStorage(LeeoPreview.key("design.new")) private var newDesign = false
 
     var body: some View {
         if let c = store.courtCase(caseId) {
@@ -157,8 +159,12 @@ struct CaseDetailView: View {
     private func rolesSection(_ c: CourtCase) -> some View {
         let v = store.vocab
         return Section(header: Text("이 사건의 역할 — \(v.ga(v.accuser(c.type))) 정했어요")) {
-            PlateRow(plates: store.plates(for: c))
-                .padding(.vertical, 4)
+            if newDesign {
+                PlateRow(plates: store.plates(for: c))
+                    .padding(.vertical, 4)
+            } else {
+                LegacyRoleRows(courtCase: c)
+            }
         }
     }
 

@@ -7,6 +7,8 @@ struct TrialFlowView: View {
     @Environment(\.dismiss) private var dismiss
 
     let caseId: String
+    /// 설정 ▸ 앞으로 만들 기능의 "새 디자인" 스위치. 꺼져 있으면 지금 재판 진행(LegacyTrialRunView)을 그린다.
+    @AppStorage(LeeoPreview.key("design.new")) private var newDesign = false
 
     private enum Phase { case prep, run, verdict }
     #if DEBUG
@@ -26,11 +28,15 @@ struct TrialFlowView: View {
                         dismiss()
                     }
                 case .run:
-                    TrialRunView(courtCase: c) {
-                        phase = .verdict
-                    } onPause: {
+                    let onFinish = { phase = .verdict }
+                    let onPause = {
                         store.update(caseId) { $0.status = .waiting }
                         dismiss()
+                    }
+                    if newDesign {
+                        TrialRunView(courtCase: c, onFinish: onFinish, onPause: onPause)
+                    } else {
+                        LegacyTrialRunView(courtCase: c, onFinish: onFinish, onPause: onPause)
                     }
                 case .verdict:
                     VerdictFormView(courtCase: c) {
@@ -56,6 +62,7 @@ struct TrialPrepView: View {
 
     @State private var lawyer = ""
     @State private var clerk = ""
+    @AppStorage(LeeoPreview.key("design.new")) private var newDesign = false
 
     private var helperCandidates: [Member] {
         store.data.members.filter {
@@ -69,8 +76,12 @@ struct TrialPrepView: View {
         CourtForm {
             Section(header: Text("이 사건의 역할"),
                     footer: Text("역할은 재판을 신청한 사람이 이미 정했어요. 재판에 넘겨지는 사람은 자기를 도와줄 \(store.vocab.eul(store.vocab.lawyer)) 고를 수 있어요!").foregroundStyle(.subInk)) {
-                PlateRow(plates: Array(store.plates(for: courtCase).prefix(3)))
-                    .padding(.vertical, 4)
+                if newDesign {
+                    PlateRow(plates: Array(store.plates(for: courtCase).prefix(3)))
+                        .padding(.vertical, 4)
+                } else {
+                    LegacyRoleRows(courtCase: courtCase, helpers: false)
+                }
             }
 
             Section("도와주는 역할 (없어도 돼요)") {

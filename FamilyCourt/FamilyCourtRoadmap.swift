@@ -17,6 +17,8 @@ import LeeoKit
 
 extension FamilyCourtSpec {
     static var roadmap: [LeeoRoadmapItem] {[
+        // 새 디자인 미리 써 보기 스위치 (기본 꺼짐) — 옛 짜임은 LegacyCourtViews.swift
+        .newDesign(),
         // MARK: 다음에 만들어요
         .init(id: "a11y.voiceover", status: .building,
               title: NSLocalizedString("VoiceOver로 더 편하게", comment: "Roadmap item: VoiceOver"),

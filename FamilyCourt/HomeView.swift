@@ -45,6 +45,8 @@ struct HomeView: View {
     @State private var lock: ProLock?
     /// 무료로 단축어를 한 번 써 봤는가. 처음 한 번은 그대로 열고, 다음 실행부터 Pro 를 안내한다.
     @AppStorage("pro.triedShortcut") private var triedShortcut = false
+    /// 설정 ▸ 앞으로 만들 기능의 "새 디자인" 스위치. 꺼져 있으면 지금 홈(LegacyHomeTiles)을 그린다.
+    @AppStorage(LeeoPreview.key("design.new")) private var newDesign = false
 
     /// 접수 두 칸은 나란히 — 아주 큰 글씨에서는 한 줄에 하나씩
     private var row: AnyLayout {
@@ -57,52 +59,13 @@ struct HomeView: View {
     }
 
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 12) {
-                Text(verbatim: store.data.courtName)
-                    .scaledFont(24, weight: .bold, relativeTo: .title2)
-                    .foregroundStyle(.ink)
-                    .accessibilityAddTraits(.isHeader)
-                    .padding(.horizontal, 4)
-                    .padding(.top, 4)
-                docket
-                Text("새로 접수하기")
-                    .scaledFont(14, weight: .bold, relativeTo: .subheadline)
-                    .foregroundStyle(.subInk)
-                    .accessibilityAddTraits(.isHeader)
-                    .padding(.horizontal, 4)
-                    .padding(.top, 8)
-                row {
-                    Button { filingType = .civil } label: {
-                        ActionTile(emoji: "😤", title: store.vocab.civilTileTitle,
-                                   subtitle: store.vocab.civilTileSub)
-                    }
-                    Button { filingType = .criminal } label: {
-                        ActionTile(emoji: "🚨", title: store.vocab.criminalTileTitle,
-                                   subtitle: store.vocab.criminalTileSub)
-                    }
-                }
-                .buttonStyle(.plain)
-                VStack(spacing: 0) {
-                    NavigationLink(value: HomeDest.archive) {
-                        HomeRow(emoji: "📚", title: store.vocab.archiveTileTitle,
-                                subtitle: store.vocab.archiveTileSub(store.doneCases.count))
-                    }
-                    Rectangle().fill(.chip).frame(height: 1).padding(.horizontal, 16)
-                    NavigationLink(value: HomeDest.learn) {
-                        HomeRow(emoji: "🎓", title: String(localized: "법원 공부하기"),
-                                subtitle: String(localized: "역할과 재판 순서 배우기"))
-                    }
-                }
-                .buttonStyle(.plain)
-                .background(.card, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
-                .padding(.top, 8)
+        Group {
+            if newDesign {
+                newHome
+            } else {
+                LegacyHomeTiles(filingType: $filingType)
             }
-            .padding(16)
-            .frame(maxWidth: 640)
-            .frame(maxWidth: .infinity)
         }
-        .background(Color.paper.ignoresSafeArea())
         .toolbar(.hidden, for: .navigationBar)
         .onReceive(router.$pending) { action in
             guard let action else { return }
@@ -149,6 +112,57 @@ struct HomeView: View {
                 .coverConfined()
         }
         .unlockSheet($lock)
+    }
+
+    // MARK: 새 홈 (새 디자인을 켰을 때)
+
+    private var newHome: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 12) {
+                Text(verbatim: store.data.courtName)
+                    .scaledFont(24, weight: .bold, relativeTo: .title2)
+                    .foregroundStyle(.ink)
+                    .accessibilityAddTraits(.isHeader)
+                    .padding(.horizontal, 4)
+                    .padding(.top, 4)
+                docket
+                Text("새로 접수하기")
+                    .scaledFont(14, weight: .bold, relativeTo: .subheadline)
+                    .foregroundStyle(.subInk)
+                    .accessibilityAddTraits(.isHeader)
+                    .padding(.horizontal, 4)
+                    .padding(.top, 8)
+                row {
+                    Button { filingType = .civil } label: {
+                        ActionTile(emoji: "😤", title: store.vocab.civilTileTitle,
+                                   subtitle: store.vocab.civilTileSub)
+                    }
+                    Button { filingType = .criminal } label: {
+                        ActionTile(emoji: "🚨", title: store.vocab.criminalTileTitle,
+                                   subtitle: store.vocab.criminalTileSub)
+                    }
+                }
+                .buttonStyle(.plain)
+                VStack(spacing: 0) {
+                    NavigationLink(value: HomeDest.archive) {
+                        HomeRow(emoji: "📚", title: store.vocab.archiveTileTitle,
+                                subtitle: store.vocab.archiveTileSub(store.doneCases.count))
+                    }
+                    Rectangle().fill(.chip).frame(height: 1).padding(.horizontal, 16)
+                    NavigationLink(value: HomeDest.learn) {
+                        HomeRow(emoji: "🎓", title: String(localized: "법원 공부하기"),
+                                subtitle: String(localized: "역할과 재판 순서 배우기"))
+                    }
+                }
+                .buttonStyle(.plain)
+                .background(.card, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                .padding(.top, 8)
+            }
+            .padding(16)
+            .frame(maxWidth: 640)
+            .frame(maxWidth: .infinity)
+        }
+        .background(Color.paper.ignoresSafeArea())
     }
 
     /// 방금 닫은 재판이 판결까지 갔으면 그 사건 화면(판결 · 약속 체크)을 보여 준다.
