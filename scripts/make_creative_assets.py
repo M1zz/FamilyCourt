@@ -89,7 +89,7 @@ HEADER = {
     "ar": ("محكمة عائلية للأطفال", "لا للشجار<br>نحلّها بمحاكمة"),
 }
 
-# ⚠️ 바탕 · 글자색은 앱 아이콘(크림빛 바탕의 나무 망치)과 AccentColor(#C9A227) 에서 왔다.
+# ⚠️ 바탕 · 글자색은 앱 아이콘(크림빛 바탕의 나무 망치)과 AccentColor(#8A4A10 나무색) 에서 왔다.
 #    아이와 쓰는 앱이라 밝고 따뜻하게. 글자는 망치 나무색의 짙은 갈색.
 BASE_CSS = """
 * { margin:0; padding:0; box-sizing:border-box; }
@@ -103,7 +103,7 @@ body:lang(zh-Hans) { font-family:"PingFang SC", system-ui, sans-serif; }
 body:lang(zh-Hant) { font-family:"PingFang TC", system-ui, sans-serif; }
 .glow { position:absolute; border-radius:50%%; filter:blur(160px); pointer-events:none; }
 .text { position:absolute; display:flex; flex-direction:column; justify-content:center; }
-.eyebrow { font-weight:800; color:#C76A12; letter-spacing:-0.01em; line-height:1.15; }
+.eyebrow { font-weight:800; color:#8A4A10; letter-spacing:-0.01em; line-height:1.15; }
 .headline { font-weight:900; color:#4A2C12; letter-spacing:-0.03em; line-height:1.12; text-wrap:balance; }
 .sub { font-weight:600; color:#8A6440; letter-spacing:-0.01em; line-height:1.35; text-wrap:balance; }
 /* 한국어는 낱말 중간에서 끊지 않는다. */

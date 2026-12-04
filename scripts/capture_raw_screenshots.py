@@ -140,7 +140,8 @@ def capture(udid, lang, only=None, ipad=False):
         args = ["xcrun", "simctl", "launch", udid, BUNDLE, "-AppleLanguages", f"({lang})", "-AppleLocale",
                 LOCALE[lang], "-hasSeenOnboarding", "YES", "-FCScene", scene,
                 # LeeoKit 축하 · 감사 창(처음 한 번 뜬다)이 화면을 덮지 않게 이미 본 것으로 둔다
-                "-leeo.celebration.done", "(welcome,tier.pro)"]
+                "-leeo.celebration.done", "(welcome,tier.pro)",
+                "-LeeoSaleOff", "YES"]   # 할인 배너가 찍히지 않게
         if scene in ("trial",):
             args += ["-FCCase", "c4"]
         if scene in ("verdict", "caseTop"):
