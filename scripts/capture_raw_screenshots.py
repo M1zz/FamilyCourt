@@ -96,6 +96,7 @@ def demo_state(lang):
 
 IPAD_SHOTS = [("ipad-01-home.png", "home"), ("ipad-02-trial.png", "trial"),
               ("ipad-03-verdict.png", "verdict"), ("ipad-04-laws.png", "laws")]
+FAILED = []   # 네 번 다 못 찍은 그림 — 끝에 모아 알리고 끝 코드 1
 STORE = {"en": "en-US", "es": "es-ES", "de": "de-DE", "fr": "fr-FR", "nl": "nl-NL"}   # 나머지는 앱 언어 그대로
 
 
@@ -151,17 +152,25 @@ def capture(udid, lang, only=None, ipad=False):
                      "-FCAccused", "m4", "-FCJudge", "m2", "-FCLaw", "l4"]
         target = (RAW / "creative" / lang / "02-verdict.png") if scene == "caseTop" else out / fname
         target.parent.mkdir(parents=True, exist_ok=True)
+        ok = False
         for _ in range(4):
             sh(*args)
             time.sleep(6)   # 화면이 다 그려질 때까지 (부하가 있으면 늦다)
             # 시뮬레이터는 Documents 아래에 직접 못 쓸 때가 있다 → 임시 파일로 찍고 옮긴다
             tmp = pathlib.Path("/tmp") / f"familycourt-shot-{lang}.png"
-            sh("xcrun", "simctl", "io", udid, "screenshot", str(tmp))
+            if sh("xcrun", "simctl", "io", udid, "screenshot", str(tmp), check=False).returncode != 0:
+                continue
             if not ipad or has_bar(tmp):
                 shutil.move(tmp, target)
+                ok = True
                 break
             sh("xcrun", "simctl", "terminate", udid, BUNDLE, check=False)
-        print("captured" if target.exists() else "✗", target.relative_to(ROOT))
+        # 네 번 다 못 찍으면 옛 그림이 그대로 남는다 — 있다고 성공이 아니다
+        if ok:
+            print("captured", target.relative_to(ROOT))
+        else:
+            print("✗ 못 찍음(옛 그림이 남아 있음)", target.relative_to(ROOT))
+            FAILED.append(str(target.relative_to(ROOT)))
     if not ipad and (not only or "home" in only):
         shutil.copy(out / "01-home.png", RAW / "creative" / lang / "01-home.png")
     sh("xcrun", "simctl", "terminate", udid, BUNDLE, check=False)
@@ -183,6 +192,8 @@ def main():
     sh("xcrun", "simctl", "install", udid, app)
     for lang in langs:
         capture(udid, lang, only, ipad)
+    if FAILED:
+        sys.exit(f"✗ 못 찍은 그림 {len(FAILED)}장: " + ", ".join(FAILED))
 
 
 if __name__ == "__main__":
