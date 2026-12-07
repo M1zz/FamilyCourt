@@ -214,7 +214,7 @@ final class Store: ObservableObject {
                           script: String(localized: "\(v.ga(accusedWord)) 마지막으로 하고 싶은 말을 해요:\n\n\"저는 ○○해서 죄송합니다.\"\n\"앞으로는 ○○하겠습니다.\"\n\n진심을 담아서 이야기해요."),
                           timer: 60),
                 TrialStep(title: v.verdictPrepTitle, speakers: [judgeTag],
-                          script: String(localized: "\(v.neun(judgeWord)) 눈을 감고 10초 동안 곰곰이 생각해요. 🤔\n\n• 정말 법을 어겼을까?\n• 반성하고 있을까?\n• 어떤 벌칙이면 다시 안 그럴까? 아니면 용서해 줄까?\n\n준비가 되면 [다음]을 눌러요!"),
+                          script: String(localized: "\(v.neun(judgeWord)) 눈을 감고 10초 동안 곰곰이 생각해요. 🤔\n\n• 정말 법을 어겼을까?\n• 반성하고 있을까?\n• 어떤 벌칙이면 다시 안 그럴까? 아니면 용서해 줄까?\n\n준비가 되면 의사봉을 탕탕탕 두드려요!"),
                           gavel: true)
             ]
         }
@@ -242,7 +242,7 @@ final class Store: ObservableObject {
                       script: String(localized: "\(v.wa(accuserWord)) \(v.ga(accusedWord)) 한 사람씩 마지막으로 하고 싶은 말을 해요.\n\n\(accuserWord): \"저는 ○○을 바랍니다.\"\n\(accusedWord): \"저는 ○○하겠습니다.\"\n\n한 사람당 30초씩!"),
                       timer: 60),
             TrialStep(title: v.verdictPrepTitle, speakers: [judgeTag],
-                      script: String(localized: "\(v.neun(judgeWord)) 눈을 감고 10초 동안 곰곰이 생각해요. 🤔\n\n• 누구 말이 맞을까?\n• 우리 집 법으로 보면 어떨까?\n• 어떤 약속을 하면 다시 사이좋게 지낼 수 있을까?\n\n준비가 되면 [다음]을 눌러요!"),
+                      script: String(localized: "\(v.neun(judgeWord)) 눈을 감고 10초 동안 곰곰이 생각해요. 🤔\n\n• 누구 말이 맞을까?\n• 우리 집 법으로 보면 어떨까?\n• 어떤 약속을 하면 다시 사이좋게 지낼 수 있을까?\n\n준비가 되면 의사봉을 탕탕탕 두드려요!"),
                       gavel: true)
         ]
     }

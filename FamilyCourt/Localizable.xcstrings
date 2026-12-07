@@ -1632,298 +1632,298 @@
         }
       }
     },
-    "%@ 눈을 감고 10초 동안 곰곰이 생각해요. 🤔\n\n• 누구 말이 맞을까?\n• 우리 집 법으로 보면 어떨까?\n• 어떤 약속을 하면 다시 사이좋게 지낼 수 있을까?\n\n준비가 되면 [다음]을 눌러요!" : {
+    "%@ 눈을 감고 10초 동안 곰곰이 생각해요. 🤔\n\n• 누구 말이 맞을까?\n• 우리 집 법으로 보면 어떨까?\n• 어떤 약속을 하면 다시 사이좋게 지낼 수 있을까?\n\n준비가 되면 의사봉을 탕탕탕 두드려요!" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The %@ closes their eyes and thinks hard for 10 seconds. 🤔\n\n• Who is right?\n• What do our house rules say?\n• What promise would help everyone get along again?\n\nWhen you're ready, tap [Next]!"
+            "value" : "The %@ closes their eyes and thinks hard for 10 seconds. 🤔\n\n• Who is right?\n• What do our house rules say?\n• What promise would help everyone get along again?\n\nWhen you're ready, tap the gavel three times!"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The %@ closes their eyes and has a good think for 10 seconds. 🤔\n\n• Who is right?\n• What do our house rules say?\n• What promise would help everyone get on again?\n\nWhen you're ready, tap [Next]!"
+            "value" : "The %@ closes their eyes and has a good think for 10 seconds. 🤔\n\n• Who is right?\n• What do our house rules say?\n• What promise would help everyone get on again?\n\nWhen you're ready, tap the gavel three times!"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@は目をとじて、10秒間じっくり考えます。🤔\n\n・だれの言うことが正しいかな？\n・わが家の法律で考えるとどうかな？\n・どんな約束をすれば、また仲よくできるかな？\n\n準備ができたら［次へ］をおそう！"
+            "value" : "%@は目をとじて、10秒間じっくり考えます。🤔\n\n・だれの言うことが正しいかな？\n・わが家の法律で考えるとどうかな？\n・どんな約束をすれば、また仲よくできるかな？\n\n準備ができたら、木槌を3回たたこう！"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@闭上眼睛，认真想10秒钟。🤔\n\n• 谁说得对呢？\n• 按我们家的家规来看怎么样？\n• 做出什么约定，大家才能重新好好相处？\n\n想好了就按[下一步]！"
+            "value" : "%@闭上眼睛，认真想10秒钟。🤔\n\n• 谁说得对呢？\n• 按我们家的家规来看怎么样？\n• 做出什么约定，大家才能重新好好相处？\n\n想好了就敲三下法槌！"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@閉上眼睛，認真想10秒鐘。🤔\n\n• 誰說得對呢？\n• 照我們家的家規來看怎麼樣？\n• 做出什麼約定，大家才能重新好好相處？\n\n想好了就按[下一步]！"
+            "value" : "%@閉上眼睛，認真想10秒鐘。🤔\n\n• 誰說得對呢？\n• 照我們家的家規來看怎麼樣？\n• 做出什麼約定，大家才能重新好好相處？\n\n想好了就敲三下法槌！"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ закрывает глаза и 10 секунд думает. 🤔\n\n• Кто прав?\n• Что говорит наш семейный кодекс?\n• Какое обещание поможет снова дружить?\n\nКогда всё готово, нажми [Далее]!"
+            "value" : "%@ закрывает глаза и 10 секунд думает. 🤔\n\n• Кто прав?\n• Что говорит наш семейный кодекс?\n• Какое обещание поможет снова дружить?\n\nКогда всё готово, стукни молотком три раза!"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@, cierra los ojos y piénsalo bien durante 10 segundos. 🤔\n\n• ¿Quién tiene razón?\n• ¿Qué dice la ley de nuestra casa?\n• ¿Qué promesa os ayudará a volver a llevaros bien?\n\n¡Cuando estés listo, pulsa [Siguiente]!"
+            "value" : "%@, cierra los ojos y piénsalo bien durante 10 segundos. 🤔\n\n• ¿Quién tiene razón?\n• ¿Qué dice la ley de nuestra casa?\n• ¿Qué promesa os ayudará a volver a llevaros bien?\n\n¡Cuando estés listo, golpea el mazo tres veces!"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ – Augen zu und 10 Sekunden gut nachdenken. 🤔\n\n• Wer hat recht?\n• Was sagen unsere Hausregeln dazu?\n• Welches Versprechen hilft, damit ihr euch wieder vertragt?\n\nWenn du bereit bist, tipp auf [Weiter]!"
+            "value" : "%@ – Augen zu und 10 Sekunden gut nachdenken. 🤔\n\n• Wer hat recht?\n• Was sagen unsere Hausregeln dazu?\n• Welches Versprechen hilft, damit ihr euch wieder vertragt?\n\nWenn du bereit bist, klopf dreimal mit dem Hammer!"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@, ferme les yeux et réfléchis pendant 10 secondes. 🤔\n\n• Qui a raison ?\n• Que dit la loi de notre maison ?\n• Quelle promesse vous aidera à bien vous entendre de nouveau ?\n\nQuand tu es prêt, appuie sur [Suivant] !"
+            "value" : "%@, ferme les yeux et réfléchis pendant 10 secondes. 🤔\n\n• Qui a raison ?\n• Que dit la loi de notre maison ?\n• Quelle promesse vous aidera à bien vous entendre de nouveau ?\n\nQuand tu es prêt, frappe trois fois le marteau !"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@, chiudi gli occhi e pensaci bene per 10 secondi. 🤔\n\n• Chi ha ragione?\n• Cosa dice la legge di casa?\n• Quale promessa vi aiuterà ad andare di nuovo d’accordo?\n\nQuando sei pronto, premi [Avanti]!"
+            "value" : "%@, chiudi gli occhi e pensaci bene per 10 secondi. 🤔\n\n• Chi ha ragione?\n• Cosa dice la legge di casa?\n• Quale promessa vi aiuterà ad andare di nuovo d’accordo?\n\nQuando sei pronto, batti tre volte il martelletto!"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@, feche os olhos e pense com calma por 10 segundos. 🤔\n\n• Quem tem razão?\n• O que dizem as leis da nossa casa?\n• Que promessa ajudaria os dois a ficarem de bem de novo?\n\nQuando tiver decidido, toque em [Próximo]!"
+            "value" : "%@, feche os olhos e pense com calma por 10 segundos. 🤔\n\n• Quem tem razão?\n• O que dizem as leis da nossa casa?\n• Que promessa ajudaria os dois a ficarem de bem de novo?\n\nQuando tiver decidido, bata o martelo três vezes!"
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@หลับตาแล้วคิดให้ดี 10 วินาที 🤔\n\n• ใครพูดถูก?\n• ถ้าดูตามกฎบ้านของเราล่ะ?\n• สัญญาอะไรจะทำให้กลับมาดีกันได้?\n\nพร้อมแล้วกด [ถัดไป]!"
+            "value" : "%@หลับตาแล้วคิดให้ดี 10 วินาที 🤔\n\n• ใครพูดถูก?\n• ถ้าดูตามกฎบ้านของเราล่ะ?\n• สัญญาอะไรจะทำให้กลับมาดีกันได้?\n\nพร้อมแล้วเคาะค้อนสามครั้ง!"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ nhắm mắt suy nghĩ kỹ trong 10 giây. 🤔\n\n• Ai nói đúng nhỉ?\n• Theo luật nhà mình thì sao?\n• Hứa điều gì thì hai bên sẽ lại vui vẻ với nhau?\n\nSẵn sàng rồi thì bấm [Tiếp]!"
+            "value" : "%@ nhắm mắt suy nghĩ kỹ trong 10 giây. 🤔\n\n• Ai nói đúng nhỉ?\n• Theo luật nhà mình thì sao?\n• Hứa điều gì thì hai bên sẽ lại vui vẻ với nhau?\n\nSẵn sàng rồi thì gõ búa ba lần!"
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ zavře oči a 10 vteřin přemýšlí. 🤔\n\n• Kdo má pravdu?\n• Co říká náš rodinný zákoník?\n• Jaký slib pomůže, abychom spolu zase vycházeli?\n\nAž bude vše připravené, stiskni [Další]!"
+            "value" : "%@ zavře oči a 10 vteřin přemýšlí. 🤔\n\n• Kdo má pravdu?\n• Co říká náš rodinný zákoník?\n• Jaký slib pomůže, abychom spolu zase vycházeli?\n\nAž bude vše připravené, třikrát bouchni kladívkem!"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ – luk øjnene, og tænk dig godt om i 10 sekunder. 🤔\n\n• Hvem har ret?\n• Hvad siger vores husregler?\n• Hvilket løfte kan gøre jer til gode venner igen?\n\nNår du er klar, så tryk på [Næste]!"
+            "value" : "%@ – luk øjnene, og tænk dig godt om i 10 sekunder. 🤔\n\n• Hvem har ret?\n• Hvad siger vores husregler?\n• Hvilket løfte kan gøre jer til gode venner igen?\n\nNår du er klar, så slå tre gange med hammeren!"
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@: κλείνει τα μάτια και σκέφτεται 10 δευτερόλεπτα. 🤔\n\n• Ποιος έχει δίκιο;\n• Τι λένε οι νόμοι του σπιτιού μας;\n• Ποια υπόσχεση θα τους βοηθήσει να τα ξαναβρούν;\n\nΌταν είσαι έτοιμος, πάτα [Επόμενο]!"
+            "value" : "%@: κλείνει τα μάτια και σκέφτεται 10 δευτερόλεπτα. 🤔\n\n• Ποιος έχει δίκιο;\n• Τι λένε οι νόμοι του σπιτιού μας;\n• Ποια υπόσχεση θα τους βοηθήσει να τα ξαναβρούν;\n\nΌταν είσαι έτοιμος, χτύπα το σφυρί τρεις φορές!"
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ sulkee silmät ja miettii tarkasti 10 sekuntia. 🤔\n\n• Kuka on oikeassa?\n• Mitä kotisääntömme sanovat?\n• Millä lupauksella voidaan taas olla sovussa?\n\nKun olet valmis, paina [Seuraava]!"
+            "value" : "%@ sulkee silmät ja miettii tarkasti 10 sekuntia. 🤔\n\n• Kuka on oikeassa?\n• Mitä kotisääntömme sanovat?\n• Millä lupauksella voidaan taas olla sovussa?\n\nKun olet valmis, lyö nuijaa kolme kertaa!"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ menutup mata dan berpikir baik-baik selama 10 detik. 🤔\n\n• Siapa yang benar?\n• Bagaimana menurut hukum rumah kita?\n• Janji apa yang bisa membuat kita akur lagi?\n\nKalau sudah siap, tekan [Lanjut]!"
+            "value" : "%@ menutup mata dan berpikir baik-baik selama 10 detik. 🤔\n\n• Siapa yang benar?\n• Bagaimana menurut hukum rumah kita?\n• Janji apa yang bisa membuat kita akur lagi?\n\nKalau sudah siap, ketuk palu tiga kali!"
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ lukker øynene og tenker godt i 10 sekunder. 🤔\n\n• Hvem har rett?\n• Hva sier husreglene våre?\n• Hvilket løfte gjør at vi kan bli venner igjen?\n\nTrykk på [Neste] når du er klar!"
+            "value" : "%@ lukker øynene og tenker godt i 10 sekunder. 🤔\n\n• Hvem har rett?\n• Hva sier husreglene våre?\n• Hvilket løfte gjør at vi kan bli venner igjen?\n\nSlå tre ganger med hammeren når du er klar!"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ – ogen dicht en 10 seconden goed nadenken. 🤔\n\n• Wie heeft er gelijk?\n• Wat zeggen onze huisregels?\n• Met welke belofte worden jullie weer vrienden?\n\nKlaar? Tik dan op [Volgende]!"
+            "value" : "%@ – ogen dicht en 10 seconden goed nadenken. 🤔\n\n• Wie heeft er gelijk?\n• Wat zeggen onze huisregels?\n• Met welke belofte worden jullie weer vrienden?\n\nKlaar? Sla dan drie keer met de hamer!"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ zamyka oczy i przez 10 sekund się zastanawia. 🤔\n\n• Kto ma rację?\n• Co mówi nasz rodzinny kodeks?\n• Jaka obietnica pomoże znów się dogadać?\n\nGdy wszystko gotowe, naciśnij [Dalej]!"
+            "value" : "%@ zamyka oczy i przez 10 sekund się zastanawia. 🤔\n\n• Kto ma rację?\n• Co mówi nasz rodzinny kodeks?\n• Jaka obietnica pomoże znów się dogadać?\n\nGdy wszystko gotowe, stuknij młotkiem trzy razy!"
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ blundar och tänker noga i 10 sekunder. 🤔\n\n• Vem har rätt?\n• Vad säger våra husregler?\n• Vilket löfte gör att vi kan bli sams igen?\n\nTryck på [Nästa] när du är redo!"
+            "value" : "%@ blundar och tänker noga i 10 sekunder. 🤔\n\n• Vem har rätt?\n• Vad säger våra husregler?\n• Vilket löfte gör att vi kan bli sams igen?\n\nSlå tre gånger med klubban när du är redo!"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ gözlerini kapatıp 10 saniye düşünür. 🤔\n\n• Kim haklı?\n• Ev kanunlarımıza göre nasıl?\n• Hangi sözle yeniden iyi anlaşabilirler?\n\nHazır olunca [İleri] düğmesine dokun!"
+            "value" : "%@ gözlerini kapatıp 10 saniye düşünür. 🤔\n\n• Kim haklı?\n• Ev kanunlarımıza göre nasıl?\n• Hangi sözle yeniden iyi anlaşabilirler?\n\nHazır olunca tokmağı üç kez vur!"
           }
         },
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "يغمض %@ عينيه ويفكر جيدًا لمدة 10 ثوانٍ. 🤔\n\n• كلام مَن هو الصحيح؟\n• ماذا تقول قوانين بيتنا؟\n• أي وعد يعيد الجميع إلى الوفاق؟\n\nعند الاستعداد، اضغطوا [التالي]!"
+            "value" : "يغمض %@ عينيه ويفكر جيدًا لمدة 10 ثوانٍ. 🤔\n\n• كلام مَن هو الصحيح؟\n• ماذا تقول قوانين بيتنا؟\n• أي وعد يعيد الجميع إلى الوفاق؟\n\nعند الاستعداد، اطرقوا المطرقة ثلاث مرات!"
           }
         }
       }
     },
-    "%@ 눈을 감고 10초 동안 곰곰이 생각해요. 🤔\n\n• 정말 법을 어겼을까?\n• 반성하고 있을까?\n• 어떤 벌칙이면 다시 안 그럴까? 아니면 용서해 줄까?\n\n준비가 되면 [다음]을 눌러요!" : {
+    "%@ 눈을 감고 10초 동안 곰곰이 생각해요. 🤔\n\n• 정말 법을 어겼을까?\n• 반성하고 있을까?\n• 어떤 벌칙이면 다시 안 그럴까? 아니면 용서해 줄까?\n\n준비가 되면 의사봉을 탕탕탕 두드려요!" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The %@ closes their eyes and thinks hard for 10 seconds. 🤔\n\n• Did they really break the rule?\n• Are they sorry?\n• What penalty would stop it happening again? Or should they be forgiven?\n\nWhen you're ready, tap [Next]!"
+            "value" : "The %@ closes their eyes and thinks hard for 10 seconds. 🤔\n\n• Did they really break the rule?\n• Are they sorry?\n• What penalty would stop it happening again? Or should they be forgiven?\n\nWhen you're ready, tap the gavel three times!"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The %@ closes their eyes and has a good think for 10 seconds. 🤔\n\n• Did they really break the rule?\n• Are they sorry?\n• What penalty would stop it happening again? Or should they be forgiven?\n\nWhen you're ready, tap [Next]!"
+            "value" : "The %@ closes their eyes and has a good think for 10 seconds. 🤔\n\n• Did they really break the rule?\n• Are they sorry?\n• What penalty would stop it happening again? Or should they be forgiven?\n\nWhen you're ready, tap the gavel three times!"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@は目をとじて、10秒間じっくり考えます。🤔\n\n・本当に法律をやぶったのかな？\n・反省しているかな？\n・どんな罰なら、もうしないかな？ それとも、ゆるしてあげる？\n\n準備ができたら［次へ］をおそう！"
+            "value" : "%@は目をとじて、10秒間じっくり考えます。🤔\n\n・本当に法律をやぶったのかな？\n・反省しているかな？\n・どんな罰なら、もうしないかな？ それとも、ゆるしてあげる？\n\n準備ができたら、木槌を3回たたこう！"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@闭上眼睛，认真想10秒钟。🤔\n\n• 真的违反家规了吗？\n• 有没有在反省？\n• 什么样的惩罚能让他不再这样？还是原谅他？\n\n想好了就按[下一步]！"
+            "value" : "%@闭上眼睛，认真想10秒钟。🤔\n\n• 真的违反家规了吗？\n• 有没有在反省？\n• 什么样的惩罚能让他不再这样？还是原谅他？\n\n想好了就敲三下法槌！"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@閉上眼睛，認真想10秒鐘。🤔\n\n• 真的違反家規了嗎？\n• 有沒有在反省？\n• 什麼樣的處罰能讓他不再這樣？還是原諒他？\n\n想好了就按[下一步]！"
+            "value" : "%@閉上眼睛，認真想10秒鐘。🤔\n\n• 真的違反家規了嗎？\n• 有沒有在反省？\n• 什麼樣的處罰能讓他不再這樣？還是原諒他？\n\n想好了就敲三下法槌！"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ закрывает глаза и 10 секунд думает. 🤔\n\n• Правило правда нарушено?\n• Есть ли раскаяние?\n• Какое наказание поможет больше так не делать? Или лучше простить?\n\nКогда всё готово, нажми [Далее]!"
+            "value" : "%@ закрывает глаза и 10 секунд думает. 🤔\n\n• Правило правда нарушено?\n• Есть ли раскаяние?\n• Какое наказание поможет больше так не делать? Или лучше простить?\n\nКогда всё готово, стукни молотком три раза!"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@, cierra los ojos y piénsalo bien durante 10 segundos. 🤔\n\n• ¿De verdad se incumplió la ley?\n• ¿Hay arrepentimiento?\n• ¿Qué sanción evitará que vuelva a pasar? ¿O mejor perdonar?\n\n¡Cuando estés listo, pulsa [Siguiente]!"
+            "value" : "%@, cierra los ojos y piénsalo bien durante 10 segundos. 🤔\n\n• ¿De verdad se incumplió la ley?\n• ¿Hay arrepentimiento?\n• ¿Qué sanción evitará que vuelva a pasar? ¿O mejor perdonar?\n\n¡Cuando estés listo, golpea el mazo tres veces!"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ – Augen zu und 10 Sekunden gut nachdenken. 🤔\n\n• Wurde die Regel wirklich gebrochen?\n• Tut es ehrlich leid?\n• Welche Strafe hilft, damit es nicht wieder passiert? Oder lieber verzeihen?\n\nWenn du bereit bist, tipp auf [Weiter]!"
+            "value" : "%@ – Augen zu und 10 Sekunden gut nachdenken. 🤔\n\n• Wurde die Regel wirklich gebrochen?\n• Tut es ehrlich leid?\n• Welche Strafe hilft, damit es nicht wieder passiert? Oder lieber verzeihen?\n\nWenn du bereit bist, klopf dreimal mit dem Hammer!"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@, ferme les yeux et réfléchis pendant 10 secondes. 🤔\n\n• La loi a-t-elle vraiment été enfreinte ?\n• Y a-t-il de vrais regrets ?\n• Quelle sanction évitera que ça recommence ? Ou faut-il pardonner ?\n\nQuand tu es prêt, appuie sur [Suivant] !"
+            "value" : "%@, ferme les yeux et réfléchis pendant 10 secondes. 🤔\n\n• La loi a-t-elle vraiment été enfreinte ?\n• Y a-t-il de vrais regrets ?\n• Quelle sanction évitera que ça recommence ? Ou faut-il pardonner ?\n\nQuand tu es prêt, frappe trois fois le marteau !"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@, chiudi gli occhi e pensaci bene per 10 secondi. 🤔\n\n• La legge è stata violata davvero?\n• C’è un vero pentimento?\n• Quale sanzione eviterà che succeda di nuovo? Oppure è meglio perdonare?\n\nQuando sei pronto, premi [Avanti]!"
+            "value" : "%@, chiudi gli occhi e pensaci bene per 10 secondi. 🤔\n\n• La legge è stata violata davvero?\n• C’è un vero pentimento?\n• Quale sanzione eviterà che succeda di nuovo? Oppure è meglio perdonare?\n\nQuando sei pronto, batti tre volte il martelletto!"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@, feche os olhos e pense com calma por 10 segundos. 🤔\n\n• Desrespeitou a lei mesmo?\n• Mostrou arrependimento?\n• Que pena evitaria que se repita? Ou é melhor perdoar?\n\nQuando tiver decidido, toque em [Próximo]!"
+            "value" : "%@, feche os olhos e pense com calma por 10 segundos. 🤔\n\n• Desrespeitou a lei mesmo?\n• Mostrou arrependimento?\n• Que pena evitaria que se repita? Ou é melhor perdoar?\n\nQuando tiver decidido, bata o martelo três vezes!"
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@หลับตาแล้วคิดให้ดี 10 วินาที 🤔\n\n• ทำผิดกฎจริงไหม?\n• สำนึกผิดหรือยัง?\n• บทลงโทษแบบไหนจะทำให้ไม่ทำอีก? หรือจะให้อภัยดี?\n\nพร้อมแล้วกด [ถัดไป]!"
+            "value" : "%@หลับตาแล้วคิดให้ดี 10 วินาที 🤔\n\n• ทำผิดกฎจริงไหม?\n• สำนึกผิดหรือยัง?\n• บทลงโทษแบบไหนจะทำให้ไม่ทำอีก? หรือจะให้อภัยดี?\n\nพร้อมแล้วเคาะค้อนสามครั้ง!"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ nhắm mắt suy nghĩ kỹ trong 10 giây. 🤔\n\n• Có thật là đã vi phạm luật không?\n• Đã biết hối lỗi chưa?\n• Hình phạt nào giúp không tái phạm? Hay là tha thứ?\n\nSẵn sàng rồi thì bấm [Tiếp]!"
+            "value" : "%@ nhắm mắt suy nghĩ kỹ trong 10 giây. 🤔\n\n• Có thật là đã vi phạm luật không?\n• Đã biết hối lỗi chưa?\n• Hình phạt nào giúp không tái phạm? Hay là tha thứ?\n\nSẵn sàng rồi thì gõ búa ba lần!"
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ zavře oči a 10 vteřin přemýšlí. 🤔\n\n• Bylo pravidlo opravdu porušeno?\n• Je tu lítost?\n• Jaký trest pomůže, aby se to neopakovalo? Nebo raději odpustit?\n\nAž bude vše připravené, stiskni [Další]!"
+            "value" : "%@ zavře oči a 10 vteřin přemýšlí. 🤔\n\n• Bylo pravidlo opravdu porušeno?\n• Je tu lítost?\n• Jaký trest pomůže, aby se to neopakovalo? Nebo raději odpustit?\n\nAž bude vše připravené, třikrát bouchni kladívkem!"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ – luk øjnene, og tænk dig godt om i 10 sekunder. 🤔\n\n• Blev reglen virkelig brudt?\n• Bliver det fortrudt?\n• Hvilken straf hjælper, så det ikke sker igen? Eller skal der tilgives?\n\nNår du er klar, så tryk på [Næste]!"
+            "value" : "%@ – luk øjnene, og tænk dig godt om i 10 sekunder. 🤔\n\n• Blev reglen virkelig brudt?\n• Bliver det fortrudt?\n• Hvilken straf hjælper, så det ikke sker igen? Eller skal der tilgives?\n\nNår du er klar, så slå tre gange med hammeren!"
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@: κλείνει τα μάτια και σκέφτεται 10 δευτερόλεπτα. 🤔\n\n• Παραβίασε στ’ αλήθεια τον νόμο;\n• Έχει μετανιώσει;\n• Ποια τιμωρία θα βοηθήσει να μην ξαναγίνει; Ή μήπως συγχώρεση;\n\nΌταν είσαι έτοιμος, πάτα [Επόμενο]!"
+            "value" : "%@: κλείνει τα μάτια και σκέφτεται 10 δευτερόλεπτα. 🤔\n\n• Παραβίασε στ’ αλήθεια τον νόμο;\n• Έχει μετανιώσει;\n• Ποια τιμωρία θα βοηθήσει να μην ξαναγίνει; Ή μήπως συγχώρεση;\n\nΌταν είσαι έτοιμος, χτύπα το σφυρί τρεις φορές!"
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ sulkee silmät ja miettii tarkasti 10 sekuntia. 🤔\n\n• Rikottiinko sääntöä oikeasti?\n• Kaduttaako häntä?\n• Mikä rangaistus estäisi tekemästä samaa uudestaan? Vai annetaanko anteeksi?\n\nKun olet valmis, paina [Seuraava]!"
+            "value" : "%@ sulkee silmät ja miettii tarkasti 10 sekuntia. 🤔\n\n• Rikottiinko sääntöä oikeasti?\n• Kaduttaako häntä?\n• Mikä rangaistus estäisi tekemästä samaa uudestaan? Vai annetaanko anteeksi?\n\nKun olet valmis, lyö nuijaa kolme kertaa!"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ menutup mata dan berpikir baik-baik selama 10 detik. 🤔\n\n• Apakah benar hukum dilanggar?\n• Apakah dia menyesal?\n• Hukuman apa yang membuatnya tidak mengulang? Atau dimaafkan saja?\n\nKalau sudah siap, tekan [Lanjut]!"
+            "value" : "%@ menutup mata dan berpikir baik-baik selama 10 detik. 🤔\n\n• Apakah benar hukum dilanggar?\n• Apakah dia menyesal?\n• Hukuman apa yang membuatnya tidak mengulang? Atau dimaafkan saja?\n\nKalau sudah siap, ketuk palu tiga kali!"
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ lukker øynene og tenker godt i 10 sekunder. 🤔\n\n• Ble regelen virkelig brutt?\n• Angrer hen?\n• Hvilken straff gjør at det ikke skjer igjen? Eller skal vi tilgi?\n\nTrykk på [Neste] når du er klar!"
+            "value" : "%@ lukker øynene og tenker godt i 10 sekunder. 🤔\n\n• Ble regelen virkelig brutt?\n• Angrer hen?\n• Hvilken straff gjør at det ikke skjer igjen? Eller skal vi tilgi?\n\nSlå tre ganger med hammeren når du er klar!"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ – ogen dicht en 10 seconden goed nadenken. 🤔\n\n• Is de regel echt overtreden?\n• Is er echt spijt?\n• Welke straf helpt om het niet meer te doen? Of toch vergeven?\n\nKlaar? Tik dan op [Volgende]!"
+            "value" : "%@ – ogen dicht en 10 seconden goed nadenken. 🤔\n\n• Is de regel echt overtreden?\n• Is er echt spijt?\n• Welke straf helpt om het niet meer te doen? Of toch vergeven?\n\nKlaar? Sla dan drie keer met de hamer!"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ zamyka oczy i przez 10 sekund się zastanawia. 🤔\n\n• Czy prawo naprawdę zostało złamane?\n• Czy jest skrucha?\n• Jaka kara pomoże, żeby to się nie powtórzyło? A może lepiej wybaczyć?\n\nGdy wszystko gotowe, naciśnij [Dalej]!"
+            "value" : "%@ zamyka oczy i przez 10 sekund się zastanawia. 🤔\n\n• Czy prawo naprawdę zostało złamane?\n• Czy jest skrucha?\n• Jaka kara pomoże, żeby to się nie powtórzyło? A może lepiej wybaczyć?\n\nGdy wszystko gotowe, stuknij młotkiem trzy razy!"
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ blundar och tänker noga i 10 sekunder. 🤔\n\n• Bröts regeln verkligen?\n• Ångrar hen sig?\n• Vilket straff gör att det inte händer igen? Eller ska vi förlåta?\n\nTryck på [Nästa] när du är redo!"
+            "value" : "%@ blundar och tänker noga i 10 sekunder. 🤔\n\n• Bröts regeln verkligen?\n• Ångrar hen sig?\n• Vilket straff gör att det inte händer igen? Eller ska vi förlåta?\n\nSlå tre gånger med klubban när du är redo!"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ gözlerini kapatıp 10 saniye düşünür. 🤔\n\n• Gerçekten kanunu çiğnedi mi?\n• Pişman mı?\n• Hangi ceza onu bir daha yapmaktan alıkoyar? Yoksa affetmeli mi?\n\nHazır olunca [İleri] düğmesine dokun!"
+            "value" : "%@ gözlerini kapatıp 10 saniye düşünür. 🤔\n\n• Gerçekten kanunu çiğnedi mi?\n• Pişman mı?\n• Hangi ceza onu bir daha yapmaktan alıkoyar? Yoksa affetmeli mi?\n\nHazır olunca tokmağı üç kez vur!"
           }
         },
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "يغمض %@ عينيه ويفكر جيدًا لمدة 10 ثوانٍ. 🤔\n\n• هل خالف القانون حقًا؟\n• هل هو نادم؟\n• أي عقوبة تمنع تكرار ذلك؟ أم نسامحه هذه المرة؟\n\nعند الاستعداد، اضغطوا [التالي]!"
+            "value" : "يغمض %@ عينيه ويفكر جيدًا لمدة 10 ثوانٍ. 🤔\n\n• هل خالف القانون حقًا؟\n• هل هو نادم؟\n• أي عقوبة تمنع تكرار ذلك؟ أم نسامحه هذه المرة؟\n\nعند الاستعداد، اطرقوا المطرقة ثلاث مرات!"
           }
         }
       }
