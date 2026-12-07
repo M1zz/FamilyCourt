@@ -119,12 +119,6 @@ struct HomeView: View {
     private var newHome: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 12) {
-                Text(verbatim: store.data.courtName)
-                    .scaledFont(24, weight: .bold, relativeTo: .title2)
-                    .foregroundStyle(.ink)
-                    .accessibilityAddTraits(.isHeader)
-                    .padding(.horizontal, 4)
-                    .padding(.top, 4)
                 docket
                 Text("새로 접수하기")
                     .scaledFont(14, weight: .bold, relativeTo: .subheadline)
