@@ -6,6 +6,8 @@ struct FilingView: View {
     @Environment(\.dismiss) private var dismiss
 
     let type: CaseType
+    /// Siri · 단축어가 넘겨준 사건 제목. 접수 화면에 미리 적어 둔다.
+    var initialTitle = ""
     var onFiled: (String) -> Void
 
     @State private var title = ""
@@ -115,6 +117,7 @@ struct FilingView: View {
                 if let law = ScreenshotScene.arg("FCLaw") { pickedLaws = [law] }
             }
             #endif
+            .onAppear { if title.isEmpty { title = initialTitle } }
             .onChange(of: accuser) { clearJudgeIfInvalid() }
             .onChange(of: accused) { clearJudgeIfInvalid() }
             .alert("잠깐만요!", isPresented: Binding(

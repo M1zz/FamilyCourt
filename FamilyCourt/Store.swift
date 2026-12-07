@@ -4,6 +4,9 @@ import SwiftUI
 @MainActor
 final class Store: ObservableObject {
 
+    /// 앱과 Siri · 단축어가 함께 쓰는 하나뿐인 기록. 둘이 따로 읽고 쓰면 나중에 저장한 쪽이 앞의 것을 덮는다.
+    static let shared = Store()
+
     @Published var data: AppState {
         didSet { persist() }
     }
@@ -13,13 +16,6 @@ final class Store: ObservableObject {
     nonisolated private static var fileURL: URL {
         let dir = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
         return dir.appendingPathComponent("familycourt.json")
-    }
-
-    /// 저장된 사건을 파일에서 바로 읽는다. 앱 밖(Siri · Spotlight)에서 부른다.
-    nonisolated static func savedCases() -> [CourtCase] {
-        guard let raw = try? Data(contentsOf: fileURL),
-              let saved = try? JSONDecoder().decode(AppState.self, from: raw) else { return [] }
-        return saved.cases
     }
 
     init() {

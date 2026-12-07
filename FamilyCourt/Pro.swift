@@ -111,6 +111,9 @@ enum Pro {
 
     // MARK: -
 
+    /// 앱과 Siri · 단축어가 함께 보는 권한 — 단축어도 화면과 같은 한도를 지킨다.
+    @MainActor static let shared = makeStore()
+
     @MainActor
     static func makeStore() -> LeeoStore {
         guard let config = FamilyCourtSpec.paywall else {

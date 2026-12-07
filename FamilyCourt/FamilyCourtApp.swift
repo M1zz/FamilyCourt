@@ -5,9 +5,9 @@ import TipKit
 
 @main
 struct FamilyCourtApp: App {
-    @StateObject private var store = Store()
+    @StateObject private var store = Store.shared
     /// 억울해요 Pro 권한 · 상품 · 팁 (→ Pro.swift).
-    @StateObject private var pro = Pro.makeStore()
+    @StateObject private var pro = Pro.shared
     @Environment(\.scenePhase) private var scenePhase
 
     init() {

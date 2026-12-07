@@ -34,6 +34,8 @@ struct HomeView: View {
     @EnvironmentObject var store: Store
     @Binding var path: NavigationPath
     @State private var filingType: CaseType?
+    /// 단축어가 넘겨준 사건 제목 (접수 화면에 미리 적힌다)
+    @State private var filingTitle = ""
     /// "재판 열기" 로 여는 재판. 끝나서 판결이 났으면 그 사건 화면으로 간다.
     @State private var trial: TrialTarget?
     @State private var lastTrialId: String?
@@ -81,7 +83,8 @@ struct HomeView: View {
                 triedShortcut = true
             }
             switch action {
-            case .file(let type):
+            case .file(let type, let title):
+                filingTitle = title
                 filingType = type
             case .summons:
                 filingType = nil
@@ -102,8 +105,8 @@ struct HomeView: View {
             }
         }
         #endif
-        .sheet(item: $filingType) { type in
-            FilingView(type: type) { newId in
+        .sheet(item: $filingType, onDismiss: { filingTitle = "" }) { type in
+            FilingView(type: type, initialTitle: filingTitle) { newId in
                 path.append(HomeDest.caseDetail(newId))
             }
         }

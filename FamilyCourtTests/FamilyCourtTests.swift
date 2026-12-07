@@ -144,3 +144,20 @@ final class ProGateTests: XCTestCase {
         XCTAssertTrue(FamilyCourtSpec.paywall?.entitlementIDs.contains(Pro.graduateID) == true)
     }
 }
+
+/// Siri "지킬 약속" 이 고르는 사건 — 판결에서 정한 약속 · 벌칙이 있고 아직 안 지킨 것만.
+final class PendingPromiseTests: XCTestCase {
+    private func court(_ penalty: String?, done: Bool = false) -> CourtCase {
+        CourtCase(id: UUID().uuidString, caseNo: "", type: .civil, title: "과자", desc: "", want: "", lawIds: [],
+                  roles: Roles(judge: "", accuser: "", accused: "", lawyer: "", clerk: ""),
+                  status: penalty == nil ? .waiting : .decided, createdAt: "",
+                  verdict: penalty.map { Verdict(result: "원고 승소", text: "", penalty: $0, penaltyDone: done, decidedAt: "", judge: "") })
+    }
+
+    func testOnlyUnkeptPromisesArePending() {
+        XCTAssertTrue(court("설거지 사흘").hasPendingPromise)
+        XCTAssertFalse(court("설거지 사흘", done: true).hasPendingPromise)
+        XCTAssertFalse(court("  \n").hasPendingPromise)   // 빈 약속은 약속이 아니다
+        XCTAssertFalse(court(nil).hasPendingPromise)      // 판결 전
+    }
+}
