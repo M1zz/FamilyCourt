@@ -7,12 +7,9 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		AB00000000000000000000B1 /* Pro.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF00000000000000000000B1 /* Pro.swift */; };
-		AB00000000000000000000B2 /* UnlockSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF00000000000000000000B2 /* UnlockSheet.swift */; };
-		AB00000000000000000000A1 /* AppShortcuts.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = AF00000000000000000000A1 /* AppShortcuts.xcstrings */; };
-		AB00000000000000000000A2 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = AF00000000000000000000A2 /* InfoPlist.xcstrings */; };
 		02FDC2C3E1442EC5807EEEE6 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = C8EE31398E644771F6C1D142 /* Localizable.xcstrings */; };
 		20BF048F370572ACB5E7132E /* LeeoKit in Frameworks */ = {isa = PBXBuildFile; productRef = 938A05772076D177E9BFE9EF /* LeeoKit */; };
+		2C999BF744055F9ACA32715A /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 191765086E20367A6090875B /* PrivacyInfo.xcprivacy */; };
 		835C4AE9D62759E7027C5D43 /* FamilyCourtSpec.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1069729DA885377BE9BF60F4 /* FamilyCourtSpec.swift */; };
 		AB0000000000000000000001 /* FamilyCourtApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF0000000000000000000001 /* FamilyCourtApp.swift */; };
 		AB0000000000000000000002 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF0000000000000000000002 /* ContentView.swift */; };
@@ -20,8 +17,6 @@
 		AB0000000000000000000006 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF0000000000000000000006 /* Models.swift */; };
 		AB0000000000000000000007 /* Store.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF0000000000000000000007 /* Store.swift */; };
 		AB0000000000000000000008 /* Sound.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF0000000000000000000008 /* Sound.swift */; };
-		AB00000000000000000000C1 /* CourtStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF00000000000000000000C1 /* CourtStyle.swift */; };
-		AB00000000000000000000C2 /* LegacyCourtViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF00000000000000000000C2 /* LegacyCourtViews.swift */; };
 		AB0000000000000000000009 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF0000000000000000000009 /* HomeView.swift */; };
 		AB0000000000000000000010 /* FilingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF0000000000000000000010 /* FilingView.swift */; };
 		AB0000000000000000000011 /* CaseDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF0000000000000000000011 /* CaseDetailView.swift */; };
@@ -31,6 +26,12 @@
 		AB0000000000000000000015 /* Onboarding.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF0000000000000000000015 /* Onboarding.swift */; };
 		AB0000000000000000000016 /* FeatureTips.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF0000000000000000000016 /* FeatureTips.swift */; };
 		AB0000000000000000000017 /* AppShortcuts.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF0000000000000000000017 /* AppShortcuts.swift */; };
+		AB00000000000000000000A1 /* AppShortcuts.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = AF00000000000000000000A1 /* AppShortcuts.xcstrings */; };
+		AB00000000000000000000A2 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = AF00000000000000000000A2 /* InfoPlist.xcstrings */; };
+		AB00000000000000000000B1 /* Pro.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF00000000000000000000B1 /* Pro.swift */; };
+		AB00000000000000000000B2 /* UnlockSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF00000000000000000000B2 /* UnlockSheet.swift */; };
+		AB00000000000000000000C1 /* CourtStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF00000000000000000000C1 /* CourtStyle.swift */; };
+		AB00000000000000000000C2 /* LegacyCourtViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF00000000000000000000C2 /* LegacyCourtViews.swift */; };
 		AB0000000000000000000T01 /* FamilyCourtTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF0000000000000000000T01 /* FamilyCourtTests.swift */; };
 		B85CE49C0268AC480C8F6FC0 /* FamilyCourtRoadmap.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4FC3B8A76FB59A4B52C1AC2B /* FamilyCourtRoadmap.swift */; };
 /* End PBXBuildFile section */
@@ -46,10 +47,8 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
-		AF00000000000000000000B1 /* Pro.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Pro.swift; sourceTree = "<group>"; };
-		AF00000000000000000000B2 /* UnlockSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UnlockSheet.swift; sourceTree = "<group>"; };
-		AF00000000000000000000B3 /* FamilyCourt.storekit */ = {isa = PBXFileReference; lastKnownFileType = text; path = FamilyCourt.storekit; sourceTree = "<group>"; };
 		1069729DA885377BE9BF60F4 /* FamilyCourtSpec.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = FamilyCourtSpec.swift; sourceTree = "<group>"; };
+		191765086E20367A6090875B /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		4FC3B8A76FB59A4B52C1AC2B /* FamilyCourtRoadmap.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = FamilyCourtRoadmap.swift; sourceTree = "<group>"; };
 		AF0000000000000000000001 /* FamilyCourtApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FamilyCourtApp.swift; sourceTree = "<group>"; };
 		AF0000000000000000000002 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
@@ -58,8 +57,6 @@
 		AF0000000000000000000006 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
 		AF0000000000000000000007 /* Store.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Store.swift; sourceTree = "<group>"; };
 		AF0000000000000000000008 /* Sound.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sound.swift; sourceTree = "<group>"; };
-		AF00000000000000000000C1 /* CourtStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CourtStyle.swift; sourceTree = "<group>"; };
-		AF00000000000000000000C2 /* LegacyCourtViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LegacyCourtViews.swift; sourceTree = "<group>"; };
 		AF0000000000000000000009 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
 		AF0000000000000000000010 /* FilingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FilingView.swift; sourceTree = "<group>"; };
 		AF0000000000000000000011 /* CaseDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaseDetailView.swift; sourceTree = "<group>"; };
@@ -69,10 +66,15 @@
 		AF0000000000000000000015 /* Onboarding.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Onboarding.swift; sourceTree = "<group>"; };
 		AF0000000000000000000016 /* FeatureTips.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeatureTips.swift; sourceTree = "<group>"; };
 		AF0000000000000000000017 /* AppShortcuts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppShortcuts.swift; sourceTree = "<group>"; };
-		AF0000000000000000000T01 /* FamilyCourtTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FamilyCourtTests.swift; sourceTree = "<group>"; };
-		AF0000000000000000000T02 /* FamilyCourtTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = FamilyCourtTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		AF00000000000000000000A1 /* AppShortcuts.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = AppShortcuts.xcstrings; sourceTree = "<group>"; };
 		AF00000000000000000000A2 /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
+		AF00000000000000000000B1 /* Pro.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Pro.swift; sourceTree = "<group>"; };
+		AF00000000000000000000B2 /* UnlockSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UnlockSheet.swift; sourceTree = "<group>"; };
+		AF00000000000000000000B3 /* FamilyCourt.storekit */ = {isa = PBXFileReference; lastKnownFileType = text; path = FamilyCourt.storekit; sourceTree = "<group>"; };
+		AF00000000000000000000C1 /* CourtStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CourtStyle.swift; sourceTree = "<group>"; };
+		AF00000000000000000000C2 /* LegacyCourtViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LegacyCourtViews.swift; sourceTree = "<group>"; };
+		AF0000000000000000000T01 /* FamilyCourtTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FamilyCourtTests.swift; sourceTree = "<group>"; };
+		AF0000000000000000000T02 /* FamilyCourtTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = FamilyCourtTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		C8EE31398E644771F6C1D142 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -132,6 +134,7 @@
 				C8EE31398E644771F6C1D142 /* Localizable.xcstrings */,
 				AF00000000000000000000A1 /* AppShortcuts.xcstrings */,
 				AF00000000000000000000A2 /* InfoPlist.xcstrings */,
+				191765086E20367A6090875B /* PrivacyInfo.xcprivacy */,
 			);
 			path = FamilyCourt;
 			sourceTree = "<group>";
@@ -267,6 +270,7 @@
 				02FDC2C3E1442EC5807EEEE6 /* Localizable.xcstrings in Resources */,
 				AB00000000000000000000A1 /* AppShortcuts.xcstrings in Resources */,
 				AB00000000000000000000A2 /* InfoPlist.xcstrings in Resources */,
+				2C999BF744055F9ACA32715A /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
