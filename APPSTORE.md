@@ -90,7 +90,7 @@ Role-play trials for families
 
 ### 키워드
 
-fairness,siblings,ethics,manners,argument,debate,courtroom,sibling,mock trial,dispute,pretend play
+fairness,sibling,rivalry,fight,conflict,resolution,jury,verdict,courtroom,consequences,apology,judge
 
 ### 프로모션 텍스트
 
@@ -222,7 +222,7 @@ https://m1zz.github.io/FamilyCourt/ja/
 
 ### 키워드
 
-検察官,判決,法廷,模擬裁判,道徳,法律書,兄弟げんか,ディベート,原告,裁判ゲーム,話し合い,公平,家庭教育,約束,弁護士,判例,親子,裁判官,法律,ルール,きょうだい,社会科,兄弟,小学生,知育
+検察官,判決,法廷,模擬裁判,道徳,法律書,兄弟げんか,裁判官,裁判員,きょうだいげんか,家庭のルール,兄弟喧嘩,家族会議,仲直り,陪審員,被告,原告,判例,ディベート,弁護士,約束,公平,社会科
 
 ### 프로모션 텍스트
 
@@ -288,7 +288,7 @@ https://m1zz.github.io/FamilyCourt/zh-Hans/
 
 ### 키워드
 
-模拟法庭,检察官,判决,兄弟姐妹,规矩,家规,家庭会议,承诺,社会课,民事,法槌,公民教育,兄弟吵架,法庭游戏,辩论,情商,过家家,吵架,法官,刑事,家教,法典,公平,孩子,惩罚,律师,法律,家庭教育
+模拟法庭,检察官,兄弟姐妹,规矩,家规,家庭会议,承诺,社会课,民事,法槌,公民教育,兄弟吵架,法庭游戏,兄妹吵架,陪审团,法治教育,劝架,道歉,熊孩子,法官,审判,判决,原告,被告,过家家,律师
 
 ### 프로모션 텍스트
 
