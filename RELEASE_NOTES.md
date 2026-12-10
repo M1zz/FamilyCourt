@@ -3,6 +3,183 @@
 App Store 의 "이 버전의 새로운 기능" 에 그대로 올라가는 글이다.
 평문만 쓴다. 한 줄에 한 문장, 3~5줄, 한 줄 40자 이내.
 
+## 2026.49.1
+
+### 앱스토어 (한국어)
+
+Siri에게 기다리는 재판과 지킬 약속을 물어보세요
+의사봉 소리가 날 때 멈칫하던 문제를 고쳤어요
+겹치던 안내를 덜어 화면이 깔끔해졌어요
+업데이트하면 새로 좋아진 점을 바로 보여 드려요
+
+### App Store (en, en)
+
+Ask Siri about pending trials and promises
+Fixed a stutter when the gavel sounds
+Cleaner screens with less repeated text
+See what's new right after each update
+
+### App Store (en-GB)
+
+Ask Siri about pending trials and promises
+Fixed a stutter when the gavel sounds
+Tidier screens with less repeated text
+See what's new right after each update
+
+### App Store (ja, ja)
+
+待っている裁判と守る約束をSiriに聞けます
+木槌の音が鳴るときの引っかかりを直しました
+重なっていた案内を減らしてすっきりしました
+アップデート後に新しくなった点をすぐ確認できます
+
+### App Store (zh-Hans, zh-Hans)
+
+可以问 Siri 待审的案子和要守的约定
+修复了法槌声响起时卡顿的问题
+去掉重复的提示，界面更清爽
+每次更新后，立即看到新的改进
+
+### App Store (zh-Hant, zh-Hant)
+
+可以問 Siri 待審的案子和要守的約定
+修正了法槌聲響起時卡頓的問題
+拿掉重複的提示，畫面更清爽
+每次更新後，立刻看到新的改進
+
+### App Store (Russian, ru)
+
+Спросите Siri о делах и обещаниях
+Исправлены подвисания при звуке молотка
+Убрали повторы, экраны стали чище
+После обновления сразу видно, что нового
+
+### App Store (Spanish, es)
+
+Pregunta a Siri por juicios y promesas
+Corregido un tirón al sonar el mazo
+Pantallas más limpias, sin repeticiones
+Descubre las novedades justo al actualizar
+
+### App Store (German, de)
+
+Frag Siri nach offenen Verfahren und Versprechen
+Ruckler beim Hammerschlag behoben
+Aufgeräumtere Ansichten ohne Doppeltes
+Neuerungen siehst du direkt nach dem Update
+
+### App Store (French, fr)
+
+Demandez à Siri les procès et promesses en cours
+Correction d'un à-coup au son du marteau
+Écrans plus clairs, sans répétitions
+Découvrez les nouveautés dès la mise à jour
+
+### App Store (Italian, it)
+
+Chiedi a Siri processi e promesse in sospeso
+Risolto uno scatto al suono del martelletto
+Schermate più pulite, senza ripetizioni
+Scopri le novità subito dopo l'aggiornamento
+
+### App Store (pt-BR, pt-BR)
+
+Pergunte à Siri sobre julgamentos e promessas
+Corrigido um travamento ao soar o martelo
+Telas mais limpas, sem repetições
+Veja as novidades logo depois de atualizar
+
+### App Store (Thai, th)
+
+ถาม Siri เรื่องคดีที่รออยู่และสัญญาที่ต้องทำ
+แก้อาการกระตุกเมื่อเสียงค้อนดังขึ้น
+หน้าจอสะอาดตาขึ้น ไม่มีข้อความซ้ำ
+ดูสิ่งใหม่ได้ทันทีหลังอัปเดต
+
+### App Store (Vietnamese, vi)
+
+Hỏi Siri về phiên xử và lời hứa đang chờ
+Sửa lỗi khựng khi búa gõ vang lên
+Màn hình gọn hơn, bớt chữ lặp lại
+Xem ngay điểm mới sau mỗi lần cập nhật
+
+### App Store (Czech, cs)
+
+Zeptejte se Siri na soudy a sliby
+Opraveno zaseknutí při zvuku kladívka
+Přehlednější obrazovky bez opakování
+Novinky uvidíte hned po aktualizaci
+
+### App Store (Danish, da)
+
+Spørg Siri om ventende sager og løfter
+Rettet hak, når dommerhammeren lyder
+Mere ryddelige skærme uden gentagelser
+Se nyhederne lige efter opdateringen
+
+### App Store (Greek, el)
+
+Ρωτήστε τη Siri για δίκες και υποσχέσεις
+Διορθώθηκε κόλλημα στον ήχο του σφυριού
+Καθαρότερες οθόνες χωρίς επαναλήψεις
+Δείτε τι νέο υπάρχει μόλις ενημερώσετε
+
+### App Store (Finnish, fi)
+
+Kysy Siriltä odottavista oikeudenkäynneistä
+Korjattu nykiminen nuijan äänen aikana
+Selkeämmät näkymät ilman toistoa
+Näet uudistukset heti päivityksen jälkeen
+
+### App Store (Indonesian, id)
+
+Tanyakan sidang dan janji yang tertunda ke Siri
+Memperbaiki macet saat palu berbunyi
+Layar lebih rapi tanpa teks berulang
+Lihat yang baru langsung setelah memperbarui
+
+### App Store (Norwegian, nb)
+
+Spør Siri om ventende saker og løfter
+Fikset hakking når klubben slår
+Ryddigere skjermer uten gjentakelser
+Se nyhetene rett etter oppdateringen
+
+### App Store (Dutch, nl)
+
+Vraag Siri naar lopende zaken en beloftes
+Hapering bij het hamergeluid verholpen
+Rustigere schermen zonder herhaling
+Zie direct na de update wat er nieuw is
+
+### App Store (Polish, pl)
+
+Zapytaj Siri o sprawy i obietnice
+Naprawiono przycięcia przy dźwięku młotka
+Czystsze ekrany bez powtórzeń
+Nowości zobaczysz zaraz po aktualizacji
+
+### App Store (Swedish, sv)
+
+Fråga Siri om väntande mål och löften
+Åtgärdat hack när klubban slår
+Renare skärmar utan upprepningar
+Se nyheterna direkt efter uppdateringen
+
+### App Store (Turkish, tr)
+
+Bekleyen davaları ve sözleri Siri'ye sorun
+Tokmak sesindeki takılma düzeltildi
+Tekrarsız, daha sade ekranlar
+Güncellemeden hemen sonra yenilikleri görün
+
+### App Store (Arabic, ar)
+
+اسأل Siri عن القضايا والوعود المنتظرة
+إصلاح التوقف المؤقت عند صوت المطرقة
+شاشات أنظف بلا عبارات مكررة
+اطّلع على الجديد فور التحديث
+
 ## 1.0.5
 
 ### 앱스토어 (한국어)
