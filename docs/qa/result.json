@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-15",
+  "commit": "b71bdc7",
+  "verdict": "fail",
+  "passed": 11,
+  "failed": 2,
+  "bugs": [
+    {"id": "BUG-1", "title": "재판을 '잠시 멈추기' 한 뒤 이어가면 1단계부터 다시 시작한다", "severity": "high", "locale": "ko", "test": "FamilyCourtUITests/QAButtonsTests/testTrialPauseAndResumeKeepsStep"},
+    {"id": "BUG-2", "title": "사건 번호의 연도에 쉼표가 들어간다 (2,026민사1호)", "severity": "medium", "locale": "ko", "test": "FamilyCourtUITests/QACoreTests/testCaseNumberHasNoThousandsSeparator"}
+  ],
+  "notChecked": [
+    "Pro 결제 · 구매 복원 (실제 결제)",
+    "어른 확인(곱셈 문제) 뒤의 기능: 가족 7명째, 법원 이름 바꾸기, 어휘 난이도 바꾸기",
+    "의사봉 소리 · 타이머 소리 (소리는 자동으로 못 들음)",
+    "Siri · 단축어 (앱 밖)",
+    "기록 저장 · 기록 불러오기 (파일 앱 창)",
+    "약속 지킴 체크 (판결 뒤 약속 체크 화면)",
+    "추천 벌칙 보기, 변호인 · 서기 고르기",
+    "법 고치기 · 없애기 (밀어서 나오는 버튼)",
+    "가족 지우기",
+    "다국어: ko, en-US 외 23개 언어 (en, en-GB, ja, zh-Hans, zh-Hant, ru, es, de, fr, it, pt-BR, th, vi, cs, da, el, fi, id, nb, nl, pl, sv, tr, ar)",
+    "영어에서 사건을 접수했을 때의 사건 번호 모양"
+  ],
+  "suspects": [
+    {"id": "SUS-1", "title": "한국어로 처음 쓴 뒤 영어로 바꾸면 기본 법전 5개 조문과 사건 번호('민사' · '형사')가 한국어로 남는다", "severity": "low", "locale": "en-US", "test": "FamilyCourtUITests/QALocalizationTests/testEnglishHasNoUntranslatedText"},
+    {"id": "SUS-2", "title": "앱이 재판 중에 꺼지면 사건 화면은 '재판 이어가기' 인데, 누르면 역할 확인부터 다시 연다", "severity": "low", "locale": "ko", "test": ""}
+  ],
+  "device": "iPhone 16 Plus (실기기, POS-KJ29XWKT6H)",
+  "locales": ["ko", "en-US"],
+  "failures": [
+    {"feature": "재판 잠시 멈추고 이어 하기", "what": "4/8 단계에서 '재판 잠시 멈추기' 를 눌렀더니 사건 화면이 '재판 열기' 로 돌아가 있고, 다시 열면 1/8 단계부터 시작한다", "test": "FamilyCourtUITests/QAButtonsTests/testTrialPauseAndResumeKeepsStep", "locale": "ko"},
+    {"feature": "사건 번호", "what": "민사 소송을 접수했더니 사건 번호가 '2026민사1호' 가 아니라 '2,026민사1호' 로 보인다", "test": "FamilyCourtUITests/QACoreTests/testCaseNumberHasNoThousandsSeparator", "locale": "ko"}
+  ]
+}
