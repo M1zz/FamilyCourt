@@ -10,6 +10,7 @@
 		02FDC2C3E1442EC5807EEEE6 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = C8EE31398E644771F6C1D142 /* Localizable.xcstrings */; };
 		20BF048F370572ACB5E7132E /* LeeoKit in Frameworks */ = {isa = PBXBuildFile; productRef = 938A05772076D177E9BFE9EF /* LeeoKit */; };
 		2C999BF744055F9ACA32715A /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 191765086E20367A6090875B /* PrivacyInfo.xcprivacy */; };
+		40952366C6B4ACD9F632A479 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 28AD93EAFAA735C0BA4D8D26 /* Foundation.framework */; };
 		835C4AE9D62759E7027C5D43 /* FamilyCourtSpec.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1069729DA885377BE9BF60F4 /* FamilyCourtSpec.swift */; };
 		AB0000000000000000000001 /* FamilyCourtApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF0000000000000000000001 /* FamilyCourtApp.swift */; };
 		AB0000000000000000000002 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF0000000000000000000002 /* ContentView.swift */; };
@@ -37,6 +38,13 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
+		8D96C6D9865F59226AD22A4B /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = AP0000000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = AT0000000000000000000001;
+			remoteInfo = FamilyCourt;
+		};
 		AD0000000000000000000T01 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = AP0000000000000000000001 /* Project object */;
@@ -49,6 +57,8 @@
 /* Begin PBXFileReference section */
 		1069729DA885377BE9BF60F4 /* FamilyCourtSpec.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = FamilyCourtSpec.swift; sourceTree = "<group>"; };
 		191765086E20367A6090875B /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		28AD93EAFAA735C0BA4D8D26 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
+		4B0C22C648306C886F512C0C /* FamilyCourtUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = FamilyCourtUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		4FC3B8A76FB59A4B52C1AC2B /* FamilyCourtRoadmap.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = FamilyCourtRoadmap.swift; sourceTree = "<group>"; };
 		AF0000000000000000000001 /* FamilyCourtApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FamilyCourtApp.swift; sourceTree = "<group>"; };
 		AF0000000000000000000002 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
@@ -78,7 +88,25 @@
 		C8EE31398E644771F6C1D142 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		E608C7DC6619F8DF0B0E1725 /* FamilyCourtUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+			);
+			path = FamilyCourtUITests;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
 /* Begin PBXFrameworksBuildPhase section */
+		25D239BCDDE5C76EB2864DF2 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				40952366C6B4ACD9F632A479 /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		AC0000000000000000000002 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -97,12 +125,22 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		62020EB3A654F7B202D942F6 /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				28AD93EAFAA735C0BA4D8D26 /* Foundation.framework */,
+			);
+			name = iOS;
+			sourceTree = "<group>";
+		};
 		AG0000000000000000000001 = {
 			isa = PBXGroup;
 			children = (
 				AG0000000000000000000002 /* FamilyCourt */,
 				AG0000000000000000000T01 /* FamilyCourtTests */,
 				AG0000000000000000000003 /* Products */,
+				D6C5126E119555530D198A44 /* Frameworks */,
+				E608C7DC6619F8DF0B0E1725 /* FamilyCourtUITests */,
 			);
 			sourceTree = "<group>";
 		};
@@ -144,6 +182,7 @@
 			children = (
 				AF0000000000000000000005 /* FamilyCourt.app */,
 				AF0000000000000000000T02 /* FamilyCourtTests.xctest */,
+				4B0C22C648306C886F512C0C /* FamilyCourtUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -156,9 +195,38 @@
 			path = FamilyCourtTests;
 			sourceTree = "<group>";
 		};
+		D6C5126E119555530D198A44 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				62020EB3A654F7B202D942F6 /* iOS */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		2385072A79159C998FACC200 /* FamilyCourtUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B7DC4BEE25681F2257FBB7CC /* Build configuration list for PBXNativeTarget "FamilyCourtUITests" */;
+			buildPhases = (
+				9CC0920FA53245ECC63DA3F1 /* Sources */,
+				25D239BCDDE5C76EB2864DF2 /* Frameworks */,
+				613EC148010256FE9F3D78BC /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				986471C2475553815543BE3B /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				E608C7DC6619F8DF0B0E1725 /* FamilyCourtUITests */,
+			);
+			name = FamilyCourtUITests;
+			productName = FamilyCourtUITests;
+			productReference = 4B0C22C648306C886F512C0C /* FamilyCourtUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
 		AT0000000000000000000001 /* FamilyCourt */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = AL0000000000000000000002 /* Build configuration list for PBXNativeTarget "FamilyCourt" */;
@@ -257,11 +325,19 @@
 			targets = (
 				AT0000000000000000000001 /* FamilyCourt */,
 				AT0000000000000000000T01 /* FamilyCourtTests */,
+				2385072A79159C998FACC200 /* FamilyCourtUITests */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
+		613EC148010256FE9F3D78BC /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		AC0000000000000000000003 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -277,6 +353,13 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		9CC0920FA53245ECC63DA3F1 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		AC0000000000000000000001 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -315,6 +398,12 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
+		986471C2475553815543BE3B /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = FamilyCourt;
+			target = AT0000000000000000000001 /* FamilyCourt */;
+			targetProxy = 8D96C6D9865F59226AD22A4B /* PBXContainerItemProxy */;
+		};
 		AE0000000000000000000T01 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = AT0000000000000000000001 /* FamilyCourt */;
@@ -323,6 +412,43 @@
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
+		524C195DF7E83E323A3BACD9 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = QGAQ3AY3R3;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.family.familycourt.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = FamilyCourt;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		5620685DA1A15AD40277B25F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = QGAQ3AY3R3;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.family.familycourt.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = FamilyCourt;
+			};
+			name = Debug;
+		};
 		AX0000000000000000000001 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -494,6 +620,15 @@
 			buildConfigurations = (
 				AX0000000000000000000T01 /* Debug */,
 				AX0000000000000000000T02 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B7DC4BEE25681F2257FBB7CC /* Build configuration list for PBXNativeTarget "FamilyCourtUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				524C195DF7E83E323A3BACD9 /* Release */,
+				5620685DA1A15AD40277B25F /* Debug */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
