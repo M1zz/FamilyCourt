@@ -288,9 +288,6 @@ struct SettingsView: View {
                 // 앞으로 만들 기능 — 원본은 FamilyCourtRoadmap.swift
                 NavigationLink(LeeoRoadmapText.entry) { RoadmapScreen() }
                 LeeoShareAppLink<FamilyCourtSpec>()
-                if let tipJar = pro.tipJar {
-                    LeeoTipJarLink<FamilyCourtSpec>(tipJar: tipJar)
-                }
                 LeeoSupportSection<FamilyCourtSpec>()
             } header: {
                 Text("지원")
