@@ -8,7 +8,11 @@ final class Store: ObservableObject {
     static let shared = Store()
 
     @Published var data: AppState {
-        didSet { persist() }
+        didSet {
+            persist()
+            // 약속 날짜 알림을 지금 기록에 맞춘다 (→ ComebackReminder.swift)
+            ComebackReminder.refresh()
+        }
     }
 
     private let fileURL = Store.fileURL

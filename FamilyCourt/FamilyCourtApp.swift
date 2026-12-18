@@ -2,6 +2,7 @@ import SwiftUI
 import UIKit
 import LeeoKit
 import TipKit
+import UserNotifications
 
 @main
 struct FamilyCourtApp: App {
@@ -25,6 +26,8 @@ struct FamilyCourtApp: App {
         if ScreenshotScene.current != nil { Tips.hideAllTipsForTesting() }
         #endif
         try? Tips.configure()
+        // 약속 날짜 알림이 앱을 쓰는 중에도 보이게 (→ ComebackReminder.swift).
+        UNUserNotificationCenter.current().delegate = ComebackReminderDelegate.shared
     }
 
     var body: some Scene {

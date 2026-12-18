@@ -206,10 +206,18 @@ struct CaseDetailView: View {
                     get: { v.penaltyDone },
                     set: { done in store.update(caseId) { $0.verdict?.penaltyDone = done } }
                 )) {
-                    Text(verbatim: "\(store.vocab.penaltyShort(c.type)): \(v.penalty)")
-                        .scaledFont(14, relativeTo: .subheadline)
-                        .strikethrough(v.penaltyDone)
-                        .foregroundStyle(v.penaltyDone ? .subInk : .ink)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(verbatim: "\(store.vocab.penaltyShort(c.type)): \(v.penalty)")
+                            .scaledFont(14, relativeTo: .subheadline)
+                            .strikethrough(v.penaltyDone)
+                            .foregroundStyle(v.penaltyDone ? .subInk : .ink)
+                        // 약속한 날 (그때 알림이 간다)
+                        if let at = v.promiseAt, !v.penaltyDone {
+                            Label(at.formatted(Date.FormatStyle(date: .abbreviated, time: .shortened, locale: .app)), systemImage: "bell")
+                                .scaledFont(12, relativeTo: .caption)
+                                .foregroundStyle(.subInk)
+                        }
+                    }
                 }
                 .tint(.gavel)
             }

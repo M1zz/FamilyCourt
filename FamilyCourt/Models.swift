@@ -341,6 +341,8 @@ struct Verdict: Codable, Hashable {
     var penaltyDone: Bool
     var decidedAt: String
     var judge: String
+    /// 약속을 지키기로 한 날짜 · 시각. 정했으면 그때 알림이 간다 (→ ComebackReminder.swift).
+    var promiseAt: Date? = nil
 }
 
 extension Verdict {
@@ -352,6 +354,7 @@ extension Verdict {
         penaltyDone = try c.decodeIfPresent(Bool.self, forKey: .penaltyDone) ?? false
         decidedAt = try c.decodeIfPresent(String.self, forKey: .decidedAt) ?? ""
         judge = try c.decodeIfPresent(String.self, forKey: .judge) ?? ""
+        promiseAt = try c.decodeIfPresent(Date.self, forKey: .promiseAt)
     }
 }
 

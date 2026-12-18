@@ -161,3 +161,33 @@ final class PendingPromiseTests: XCTestCase {
         XCTAssertFalse(court(nil).hasPendingPromise)      // 판결 전
     }
 }
+
+/// 약속 날짜 알림 — 지키지 않았고 날짜가 아직 안 지난 약속만, 가까운 날부터 건다.
+final class PromiseReminderTests: XCTestCase {
+    private func courtCase(_ id: String, penalty: String, done: Bool = false, at: Date?) throws -> CourtCase {
+        var verdict: [String: Any] = ["penalty": penalty, "penaltyDone": done]
+        if let at { verdict["promiseAt"] = at.timeIntervalSinceReferenceDate }
+        let json = try JSONSerialization.data(withJSONObject: ["id": id, "title": id, "verdict": verdict])
+        return try JSONDecoder().decode(CourtCase.self, from: json)
+    }
+
+    func testOnlyUpcomingUnkeptPromisesNearestFirst() throws {
+        let now = Date(timeIntervalSinceReferenceDate: 800_000_000)
+        let cases = [
+            try courtCase("later", penalty: "설거지", at: now.addingTimeInterval(3 * 86_400)),
+            try courtCase("sooner", penalty: "사과 편지", at: now.addingTimeInterval(86_400)),
+            try courtCase("past", penalty: "청소", at: now.addingTimeInterval(-60)),
+            try courtCase("kept", penalty: "정리", done: true, at: now.addingTimeInterval(86_400)),
+            try courtCase("no date", penalty: "산책", at: nil),
+        ]
+        XCTAssertEqual(ComebackReminder.upcoming(cases, now: now).map(\.case.id), ["sooner", "later"])
+    }
+
+    func testDefaultPromiseIsThreeDaysLaterAtSixInTheEvening() {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(identifier: "Asia/Seoul")!
+        let now = calendar.date(from: DateComponents(year: 2026, month: 12, day: 18, hour: 21))!
+        XCTAssertEqual(PromiseDateRows.defaultDate(from: now, calendar: calendar),
+                       calendar.date(from: DateComponents(year: 2026, month: 12, day: 21, hour: 18)))
+    }
+}

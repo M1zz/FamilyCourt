@@ -435,6 +435,7 @@ struct VerdictFormView: View {
     @State private var result = ""
     @State private var text = ""
     @State private var penalty = ""
+    @State private var promiseAt: Date?
     @State private var showEmptyAlert = false
     @State private var showSuggestions = false
 
@@ -472,6 +473,10 @@ struct VerdictFormView: View {
                     showSuggestions = true
                 } label: {
                     Label("추천 벌칙 보기", systemImage: "lightbulb.fill")
+                }
+                // 약속한 날에 알림 — 무료 (→ ComebackReminder.swift)
+                if !penalty.trimmingCharacters(in: .whitespaces).isEmpty {
+                    PromiseDateRows(date: $promiseAt)
                 }
             }
 
@@ -523,7 +528,8 @@ struct VerdictFormView: View {
                 penalty: penalty.trimmingCharacters(in: .whitespaces),
                 penaltyDone: false,
                 decidedAt: store.todayString(),
-                judge: $0.roles.judge
+                judge: $0.roles.judge,
+                promiseAt: penalty.trimmingCharacters(in: .whitespaces).isEmpty ? nil : promiseAt
             )
             $0.status = .decided
         }
