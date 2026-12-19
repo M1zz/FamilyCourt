@@ -11,11 +11,16 @@ struct TrialFlowView: View {
     @AppStorage(LeeoPreview.key("design.new")) private var newDesign = false
 
     private enum Phase { case prep, run, verdict }
-    #if DEBUG
-    @State private var phase: Phase = ScreenshotScene.current == .trial ? .run : .prep
-    #else
-    @State private var phase: Phase = .prep
-    #endif
+    @State private var phase: Phase
+
+    init(caseId: String) {
+        self.caseId = caseId
+        var start: Phase = Store.shared.courtCase(caseId)?.resumesMidTrial == true ? .run : .prep
+        #if DEBUG
+        if ScreenshotScene.current == .trial { start = .run }
+        #endif
+        _phase = State(initialValue: start)
+    }
 
     var body: some View {
         NavigationStack {
@@ -29,10 +34,7 @@ struct TrialFlowView: View {
                     }
                 case .run:
                     let onFinish = { phase = .verdict }
-                    let onPause = {
-                        store.update(caseId) { $0.status = .waiting }
-                        dismiss()
-                    }
+                    let onPause = { dismiss() }   // 멈춘 단계는 넘길 때마다 사건에 적어 둔다
                     if newDesign {
                         TrialRunView(courtCase: c, onFinish: onFinish, onPause: onPause)
                     } else {
@@ -226,6 +228,7 @@ struct TrialRunView: View {
             Button("재판 잠시 멈추기") { onPause() }
         }
         .onAppear {
+            stepIdx = min(max(courtCase.trialStep, 0), steps.count - 1)
             #if DEBUG
             if let start = ScreenshotScene.arg("FCStep").flatMap(Int.init) {
                 stepIdx = min(max(start, 0), steps.count - 1)
@@ -236,6 +239,7 @@ struct TrialRunView: View {
         .onChange(of: stepIdx) {
             knocks = 0
             resetTimer()
+            store.update(courtCase.id) { $0.trialStep = stepIdx }
         }
         .onReceive(ticker) { _ in
             guard timerOn, remaining > 0 else { return }

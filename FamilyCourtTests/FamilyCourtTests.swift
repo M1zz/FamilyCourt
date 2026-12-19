@@ -103,6 +103,30 @@ final class BackupCompatibilityTests: XCTestCase {
         XCTAssertEqual(s.cases[1].verdict?.penaltyDone, false)
     }
 
+    /// 재판을 멈춘 단계가 기록에 남아야 이어가기가 그 단계에서 시작한다.
+    func testPausedTrialStepSurvivesSaving() throws {
+        let s = try decode(#"{"cases": [{"id": "c1", "status": "재판중", "trialStep": 3}, {"id": "c2", "status": "재판중"}]}"#)
+        let saved = try JSONSerialization.jsonObject(with: JSONEncoder().encode(s)) as? [String: Any]
+        let cases = saved?["cases"] as? [[String: Any]]
+        XCTAssertEqual(cases?[0]["trialStep"] as? Int, 3)
+        XCTAssertEqual(cases?[1]["trialStep"] as? Int, 0)   // 예전 기록은 처음부터
+    }
+
+    /// 예전 판이 쉼표를 넣어 저장한 사건번호는 읽을 때 바로잡는다.
+    func testGroupedYearInSavedCaseNumberIsRepaired() throws {
+        let s = try decode("""
+        {"cases": [{"caseNo": "2,026민사1호"}, {"caseNo": "Zivil 2.026-12"}, {"caseNo": "Civil 2\u{202F}026-3"},
+                   {"caseNo": "แพ่ง 2/2,026"}, {"caseNo": "2026형사4호"}]}
+        """)
+        XCTAssertEqual(s.cases.map(\.caseNo),
+                       ["2026민사1호", "Zivil 2026-12", "Civil 2026-3", "แพ่ง 2/2026", "2026형사4호"])
+    }
+
+    func testCaseNumberHasNoThousandsSeparator() {
+        XCTAssertEqual(CaseType.civil.caseNumber(year: 2026, seq: 1), "2026민사1호")
+        XCTAssertEqual(CaseType.criminal.caseNumber(year: 2026, seq: 4), "2026형사4호")
+    }
+
     func testRoundTripKeepsEverything() throws {
         var s = AppState()
         s.courtName = "우리 집"

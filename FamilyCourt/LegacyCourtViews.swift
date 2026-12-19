@@ -257,6 +257,7 @@ struct LegacyTrialRunView: View {
         .navigationTitle(courtCase.caseNo)
         .navigationBarTitleDisplayMode(.inline)
         .onAppear {
+            stepIdx = min(max(courtCase.trialStep, 0), steps.count - 1)
             #if DEBUG
             if let start = ScreenshotScene.arg("FCStep").flatMap(Int.init) {
                 stepIdx = min(max(start, 0), steps.count - 1)
@@ -264,7 +265,10 @@ struct LegacyTrialRunView: View {
             #endif
             resetTimer()
         }
-        .onChange(of: stepIdx) { resetTimer() }
+        .onChange(of: stepIdx) {
+            resetTimer()
+            store.update(courtCase.id) { $0.trialStep = stepIdx }
+        }
         .onReceive(ticker) { _ in
             guard timerOn, remaining > 0 else { return }
             remaining -= 1

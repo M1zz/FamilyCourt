@@ -265,10 +265,11 @@ enum CaseType: String, Codable, CaseIterable, Identifiable {
     var id: String { rawValue }
 
     /// 사건번호 — 접수할 때 그 기기 언어로 한 번 만들어 저장한다 (예: 2026민사3호).
+    /// 숫자는 글자로 바꿔 넣는다 — 숫자 그대로 넣으면 해에 자릿수 쉼표가 찍힌다 (2,026민사3호).
     func caseNumber(year: Int, seq: Int) -> String {
         self == .civil
-        ? String(localized: "\(year)민사\(seq)호", locale: .app, comment: "Civil case number: year, sequence")
-        : String(localized: "\(year)형사\(seq)호", locale: .app, comment: "Criminal case number: year, sequence")
+        ? String(localized: "\(String(year))민사\(String(seq))호", locale: .app, comment: "Civil case number: year, sequence")
+        : String(localized: "\(String(year))형사\(String(seq))호", locale: .app, comment: "Criminal case number: year, sequence")
     }
     var badgeEmoji: String { self == .civil ? "⚖️" : "🚨" }
     var accuserEmoji: String { self == .civil ? "🙋" : "🕵️" }
@@ -370,13 +371,23 @@ struct CourtCase: Codable, Identifiable, Hashable {
     var status: CaseStatus
     var createdAt: String
     var verdict: Verdict?
+    /// 재판이 멈춘 단계(0부터). 멈추거나 앱이 꺼져도 여기서 이어 간다.
+    var trialStep = 0
 }
 
 extension CourtCase {
+    /// 이미 진행하던 재판인가 — 역할 확인을 건너뛰고 멈춘 단계로 바로 간다.
+    var resumesMidTrial: Bool { status == .inTrial && trialStep > 0 }
+
+    /// 예전 판이 해에 자릿수 구분을 넣어 저장한 사건번호(2,026민사1호 · Zivil 2.026-1)를 바로잡는다.
+    static func repairedCaseNo(_ raw: String) -> String {
+        raw.replacingOccurrences(of: #"(?<!\d)2[,.'’\s](0\d\d)(?!\d)"#, with: "2$1", options: .regularExpression)
+    }
+
     init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         id = try c.decodeIfPresent(String.self, forKey: .id) ?? UUID().uuidString
-        caseNo = try c.decodeIfPresent(String.self, forKey: .caseNo) ?? ""
+        caseNo = CourtCase.repairedCaseNo(try c.decodeIfPresent(String.self, forKey: .caseNo) ?? "")
         type = try c.decodeIfPresent(CaseType.self, forKey: .type) ?? .civil
         title = try c.decodeIfPresent(String.self, forKey: .title) ?? ""
         desc = try c.decodeIfPresent(String.self, forKey: .desc) ?? ""
@@ -387,6 +398,7 @@ extension CourtCase {
         status = try c.decodeIfPresent(CaseStatus.self, forKey: .status) ?? .waiting
         createdAt = try c.decodeIfPresent(String.self, forKey: .createdAt) ?? ""
         verdict = try c.decodeIfPresent(Verdict.self, forKey: .verdict)
+        trialStep = try c.decodeIfPresent(Int.self, forKey: .trialStep) ?? 0
     }
 }
 

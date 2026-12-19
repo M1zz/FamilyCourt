@@ -5518,151 +5518,151 @@
         }
       }
     },
-    "%lld민사%lld호" : {
+    "%@민사%@호" : {
       "comment" : "Civil case number: year, sequence",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Civil %lld-%lld"
+            "value" : "Civil %@-%@"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Civil %lld-%lld"
+            "value" : "Civil %@-%@"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%lld年 民事第%lld号"
+            "value" : "%@年 民事第%@号"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "（%lld）民字第%lld号"
+            "value" : "（%@）民字第%@号"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%lld年度民字第%lld號"
+            "value" : "%@年度民字第%@號"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Гражд. %lld-%lld"
+            "value" : "Гражд. %@-%@"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Civil %lld-%lld"
+            "value" : "Civil %@-%@"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zivil %lld-%lld"
+            "value" : "Zivil %@-%@"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Civil %lld-%lld"
+            "value" : "Civil %@-%@"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Civile %lld-%lld"
+            "value" : "Civile %@-%@"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cível %lld-%lld"
+            "value" : "Cível %@-%@"
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "แพ่ง %2$lld/%1$lld"
+            "value" : "แพ่ง %2$@/%1$@"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dân sự %lld-%lld"
+            "value" : "Dân sự %@-%@"
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Civilní %lld-%lld"
+            "value" : "Civilní %@-%@"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Civil %lld-%lld"
+            "value" : "Civil %@-%@"
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Αστική %2$lld/%1$lld"
+            "value" : "Αστική %2$@/%1$@"
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Riita-asia %lld-%lld"
+            "value" : "Riita-asia %@-%@"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Perdata %lld-%lld"
+            "value" : "Perdata %@-%@"
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sivil sak %lld-%lld"
+            "value" : "Sivil sak %@-%@"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Civiel %lld-%lld"
+            "value" : "Civiel %@-%@"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cywilna %lld-%lld"
+            "value" : "Cywilna %@-%@"
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tvistemål %lld-%lld"
+            "value" : "Tvistemål %@-%@"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hukuk %lld/%lld"
+            "value" : "Hukuk %@/%@"
           }
         },
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%2$lld لسنة %1$lld مدني"
+            "value" : "%2$@ لسنة %1$@ مدني"
           }
         }
       }
@@ -6000,151 +6000,151 @@
         }
       }
     },
-    "%lld형사%lld호" : {
+    "%@형사%@호" : {
       "comment" : "Criminal case number: year, sequence",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Criminal %lld-%lld"
+            "value" : "Criminal %@-%@"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Criminal %lld-%lld"
+            "value" : "Criminal %@-%@"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%lld年 刑事第%lld号"
+            "value" : "%@年 刑事第%@号"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "（%lld）刑字第%lld号"
+            "value" : "（%@）刑字第%@号"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%lld年度刑字第%lld號"
+            "value" : "%@年度刑字第%@號"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Угол. %lld-%lld"
+            "value" : "Угол. %@-%@"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Penal %lld-%lld"
+            "value" : "Penal %@-%@"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Straf %lld-%lld"
+            "value" : "Straf %@-%@"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pénal %lld-%lld"
+            "value" : "Pénal %@-%@"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Penale %lld-%lld"
+            "value" : "Penale %@-%@"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Criminal %lld-%lld"
+            "value" : "Criminal %@-%@"
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "อาญา %2$lld/%1$lld"
+            "value" : "อาญา %2$@/%1$@"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hình sự %lld-%lld"
+            "value" : "Hình sự %@-%@"
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Trestní %lld-%lld"
+            "value" : "Trestní %@-%@"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Straf %lld-%lld"
+            "value" : "Straf %@-%@"
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ποινική %2$lld/%1$lld"
+            "value" : "Ποινική %2$@/%1$@"
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rikosasia %lld-%lld"
+            "value" : "Rikosasia %@-%@"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pidana %lld-%lld"
+            "value" : "Pidana %@-%@"
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Straffesak %lld-%lld"
+            "value" : "Straffesak %@-%@"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Straf %lld-%lld"
+            "value" : "Straf %@-%@"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Karna %lld-%lld"
+            "value" : "Karna %@-%@"
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Brottmål %lld-%lld"
+            "value" : "Brottmål %@-%@"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ceza %lld/%lld"
+            "value" : "Ceza %@/%@"
           }
         },
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%2$lld لسنة %1$lld جنائي"
+            "value" : "%2$@ لسنة %1$@ جنائي"
           }
         }
       }
