@@ -47,6 +47,11 @@ struct FamilyCourtApp: App {
                 .environment(\.locale, .app)
                 // 사건을 Siri · Spotlight 가 찾게 — 열 때와 뒤로 보낼 때 맞춘다.
                 .task { await CaseIndex.reindex(store.data.cases) }
+                // 홈 화면 위젯: 켤 때 한 번 맞추고(그 뒤로는 기록이 바뀔 때마다), 누르면 그 사건을 연다.
+                .task { store.refreshWidget() }
+                .onOpenURL { url in
+                    if url.host() == "widget" { ShortcutRouter.shared.pending = .openCase(url.lastPathComponent) }
+                }
                 // 상품을 한 번이라도 불러와야 무료 한도가 선다 (→ Pro.isSelling).
                 .task { await pro.loadProducts() }
                 .onReceive(pro.$products) { Pro.noteProducts($0) }

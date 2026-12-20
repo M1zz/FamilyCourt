@@ -214,4 +214,19 @@ final class PromiseReminderTests: XCTestCase {
         XCTAssertEqual(PromiseDateRows.defaultDate(from: now, calendar: calendar),
                        calendar.date(from: DateComponents(year: 2026, month: 12, day: 21, hour: 18)))
     }
+
+    // MARK: - 홈 화면 위젯
+
+    @MainActor func testWidgetShowsPendingPromisesSoonestFirst() throws {
+        let store = Store.shared, before = store.data
+        defer { store.data = before }
+        store.data.cases = [
+            try courtCase("no date", penalty: "산책", at: nil),
+            try courtCase("later", penalty: "설거지", at: .now.addingTimeInterval(200_000)),
+            try courtCase("kept", penalty: "정리", done: true, at: .now.addingTimeInterval(1_000)),
+            try courtCase("sooner", penalty: "청소", at: .now.addingTimeInterval(100_000)),
+        ]
+        XCTAssertEqual(store.promiseRows.map(\.id), ["sooner", "later", "no date"])
+        XCTAssertEqual(WidgetRow.load(), store.promiseRows)
+    }
 }

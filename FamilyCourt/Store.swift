@@ -12,6 +12,7 @@ final class Store: ObservableObject {
             persist()
             // 약속 날짜 알림을 지금 기록에 맞춘다 (→ ComebackReminder.swift)
             ComebackReminder.refresh()
+            refreshWidget()
         }
     }
 
@@ -43,6 +44,21 @@ final class Store: ObservableObject {
     private func persist() {
         guard let raw = try? JSONEncoder().encode(data) else { return }
         try? raw.write(to: fileURL, options: .atomic)
+    }
+
+    /// 홈 화면 위젯에 지킬 약속을 넘긴다 (→ WidgetRow.swift).
+    func refreshWidget() { WidgetRow.save(promiseRows) }
+
+    /// 지킬 약속들. 날짜를 정한 것이 가까운 날부터, 그다음 날짜가 없는 것.
+    var promiseRows: [WidgetRow] {
+        data.cases.filter(\.hasPendingPromise)
+            .sorted { ($0.verdict?.promiseAt ?? .distantFuture) < ($1.verdict?.promiseAt ?? .distantFuture) }
+            .prefix(3)
+            .map { c in
+                let day = c.verdict?.promiseAt?.formatted(Date.FormatStyle(locale: .app, calendar: .app).month(.abbreviated).day())
+                return WidgetRow(id: c.id, title: c.verdict?.penalty ?? "",
+                                 detail: [memName(c.roles.accused), day].compactMap { $0 }.joined(separator: " · "))
+            }
     }
 
     /// 설정된 어휘 난이도에 맞는 용어 사전

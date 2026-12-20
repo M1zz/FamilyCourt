@@ -47,7 +47,7 @@ extension FamilyCourtSpec {
         .init(id: "whatsnew", status: .planned,
               title: NSLocalizedString("업데이트 소식", comment: "Roadmap item: what's new after an update"),
               detail: NSLocalizedString("업데이트 뒤 처음 열 때 무엇이 새로 생겼는지 알려 줘요.", comment: "Roadmap item detail: what's new after an update")),
-        .init(id: "widgets", status: .planned,
+        .init(id: "widgets", status: .building,
               title: NSLocalizedString("홈 화면 위젯", comment: "Roadmap item: home screen widgets"),
               detail: NSLocalizedString("앱을 열지 않고 홈 화면에서 진행 중인 소송을 바로 확인해요.", comment: "Roadmap item detail: home screen widgets")),
         .init(id: "sync.icloud", status: .planned,
