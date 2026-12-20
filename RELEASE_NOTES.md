@@ -41,31 +41,31 @@ Pick up a paused trial where you left off
 到了約定的日子會提醒你
 中斷的審判可以從原處繼續
 
-### App Store (ru)
+### App Store (Russian)
 
 Обещания всегда на виду в виджете
 Напоминание, когда придёт назначенный день
 Продолжайте прерванный суд с того же места
 
-### App Store (es)
+### App Store (Spanish)
 
 Ten a la vista tus promesas con un widget
 Un aviso cuando llega el día de cumplirlas
 Retoma un juicio en pausa donde lo dejaste
 
-### App Store (de)
+### App Store (German)
 
 Deine Versprechen immer im Blick per Widget
 Eine Erinnerung, wenn der Tag gekommen ist
 Pausierte Verhandlungen einfach fortsetzen
 
-### App Store (fr)
+### App Store (French)
 
 Gardez vos promesses sous les yeux en widget
 Un rappel le jour où il faut les tenir
 Reprenez un procès en pause là où il en était
 
-### App Store (it)
+### App Store (Italian)
 
 Le promesse sempre in vista con un widget
 Un promemoria quando arriva il giorno
@@ -77,79 +77,79 @@ Suas promessas sempre à vista no widget
 Um lembrete quando chegar o dia combinado
 Retome um julgamento pausado de onde parou
 
-### App Store (th)
+### App Store (Thai)
 
 เห็นคำสัญญาได้ตลอดในวิดเจ็ต
 เตือนเมื่อถึงวันที่สัญญาไว้
 พิจารณาคดีที่ค้างไว้ต่อได้จากจุดเดิม
 
-### App Store (vi)
+### App Store (Vietnamese)
 
 Luôn thấy lời hứa trên tiện ích
 Nhắc bạn khi đến ngày đã hứa
 Tiếp tục phiên tòa đang dở từ chỗ dừng
 
-### App Store (cs)
+### App Store (Czech)
 
 Sliby máte stále na očích ve widgetu
 Připomínka, když nastane domluvený den
 Pokračujte v přerušeném soudu tam, kde skončil
 
-### App Store (da)
+### App Store (Danish)
 
 Hold øje med løfterne i en widget
 En påmindelse når dagen kommer
 Fortsæt en afbrudt retssag hvor du slap
 
-### App Store (el)
+### App Store (Greek)
 
 Οι υποσχέσεις σας πάντα ορατές σε widget
 Υπενθύμιση όταν έρθει η συμφωνημένη μέρα
 Συνεχίστε μια δίκη από εκεί που σταμάτησε
 
-### App Store (fi)
+### App Store (Finnish)
 
 Lupaukset näkyvissä widgetissä
 Muistutus, kun luvattu päivä koittaa
 Jatka keskeytettyä oikeudenkäyntiä
 
-### App Store (id)
+### App Store (Indonesian)
 
 Janji selalu terlihat lewat widget
 Pengingat saat hari janji tiba
 Lanjutkan sidang yang tertunda
 
-### App Store (nb)
+### App Store (Norwegian Bokmål)
 
 Ha løftene i sikte med en widget
 En påminnelse når dagen er der
 Fortsett en pauset rettssak der du slapp
 
-### App Store (nl)
+### App Store (Dutch)
 
 Je beloftes altijd in beeld met een widget
 Een herinnering als de dag er is
 Ga verder met een gepauzeerde rechtszaak
 
-### App Store (pl)
+### App Store (Polish)
 
 Obietnice zawsze na oku w widżecie
 Przypomnienie, gdy nadejdzie umówiony dzień
 Wróć do przerwanej rozprawy w tym samym miejscu
 
-### App Store (sv)
+### App Store (Swedish)
 
 Håll löftena i sikte med en widget
 En påminnelse när dagen är inne
 Fortsätt en pausad rättegång där du slutade
 
-### App Store (tr)
+### App Store (Turkish)
 
 Sözleriniz widget'ta hep göz önünde
 Söz verilen gün gelince hatırlatır
 Yarım kalan duruşmaya kaldığınız yerden devam edin
 
-### App Store (ar)
+### App Store (Arabic)
 
 وعودك أمامك دائمًا في أداة
 تذكير عندما يحين يوم الوعد
