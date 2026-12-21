@@ -509,7 +509,7 @@ private struct ComparisonTable: View {
 
 // MARK: - 설정 ▸ 요금제와 응원
 
-/// Pro 를 알아보거나, 쓰고 있다면 구독 관리 · 평생으로 바꾸기. 그 아래 응원 · 구매 복원.
+/// Pro 를 알아보거나, 쓰고 있다면 구독 관리 · 평생으로 바꾸기. 그 아래 내 회원 카드 · 응원 · 구매 복원.
 struct ProSettingsSection: View {
     @Binding var lock: ProLock?
 
@@ -538,6 +538,8 @@ struct ProSettingsSection: View {
                     Label("억울해요 Pro 알아보기", systemImage: "crown.fill")
                 }
             }
+            // 내 회원 카드: 요금제 · 응원 중 높은 쪽의 등급. 등급이 있을 때만 선다
+            LeeoMemberCardRow<FamilyCourtSpec>()
             // 개발자 응원하기: 판매 중인 팁이 있어야 선다
             if let tipJar = pro.tipJar {
                 LeeoTipJarLink<FamilyCourtSpec>(tipJar: tipJar)
