@@ -21,6 +21,20 @@ enum FamilyCourtSpec: LeeoAppSpec {
             // 자체 약관이 없으므로 애플 표준 사용권 계약(EULA)을 건다. 구독을 파는 앱의 심사 필수 항목이다.
             termsURL: URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")!,
             gate: Pro.gatePolicy,
+            // Pro 선물하기. 보내는 사람은 소모성 선물 상품을 사고, 받는 사람은 Pro 평생을 산 것과 같아진다.
+            // 선물 기록은 피드백과 같은 허브 컨테이너의 공개 DB 에 둔다(entitlements 에 이미 있다).
+            // ⚠️ 선물 상품은 productIDs 에 넣지 않는다. 넣으면 선물을 산 사람이 Pro 가 된다.
+            gift: LeeoGiftConfig(
+                productID: Pro.giftID,
+                grantsProductID: Pro.lifetimeID,
+                containerIdentifier: "iCloud.com.Ysoup.FeedbackHub"
+            ),
+            // 구독 선물(Pro 1개월 · 1년).
+            moreGifts: Pro.subscriptionGifts.map {
+                LeeoGiftConfig(productID: $0.giftID, grantsProductID: $0.grantsID,
+                               containerIdentifier: "iCloud.com.Ysoup.FeedbackHub",
+                               sellsGifts: true, tierName: $0.tier, term: $0.term)
+            },
             // 개발자 응원(팁). 소모성 세 가지, 작은 것부터. 기능을 열지 않는다.
             // ⚠️ 권한 상품(productIDs)에 넣지 않는다. 넣으면 팁을 낸 사람이 Pro 가 된다.
             tipJar: LeeoTipJarConfig(productIDs: Pro.tipProductIDs)))

@@ -32,6 +32,16 @@ enum Pro {
     /// 구독 졸업 Pro 평생 (비소모성). 구독 중인 사람에게만 보인다(→ LeeoGraduation).
     static let graduateID = "com.family.familycourt.pro.graduate"
 
+    /// Pro 선물 (소모성). 받는 사람은 `lifetimeID` 를 산 것과 같아진다.
+    /// ⚠️ `productIDs` 에 넣지 않는다. 넣으면 선물을 산 사람 자신이 Pro 가 된다.
+    static let giftID = "com.family.familycourt.gift.pro"
+    /// 구독 선물(소모성) — Pro 1개월 · 1년. 받는 사람에게 그 구독의 무료 기간이 App Store 오퍼 코드로 열린다.
+    /// ⚠️ 이것도 productIDs 에 넣지 않는다.
+    static let subscriptionGifts: [(giftID: String, grantsID: String, tier: String, term: LeeoGiftTerm)] = [
+        ("com.family.familycourt.gift.pro.monthly", monthlyID, "Pro", .month),
+        ("com.family.familycourt.gift.pro.yearly", yearlyID, "Pro", .year),
+    ]
+
     /// 개발자 응원 팁. 아무것도 열지 않는다 — 권한 상품에 넣지 않는다.
     static let tipProductIDs = [
         "com.family.familycourt.tip.small", "com.family.familycourt.tip.medium", "com.family.familycourt.tip.large",

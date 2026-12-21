@@ -167,6 +167,17 @@ final class ProGateTests: XCTestCase {
         XCTAssertTrue(Set(Pro.tipProductIDs).isDisjoint(with: FamilyCourtSpec.paywall?.entitlementIDs ?? []))
         XCTAssertTrue(FamilyCourtSpec.paywall?.entitlementIDs.contains(Pro.graduateID) == true)
     }
+
+    /// 선물 상품이 판매 · 권한 목록에 들어가면 선물을 산 사람 자신이 Pro 가 된다.
+    func testGiftProductsDoNotUnlockTheBuyer() throws {
+        let config = try XCTUnwrap(FamilyCourtSpec.paywall)
+        let giftIDs = config.gifts.map(\.productID)
+        XCTAssertEqual(giftIDs.count, 3)
+        for id in giftIDs {
+            XCTAssertFalse(config.productIDs.contains(id), "\(id) 가 판매 목록에 있다")
+            XCTAssertFalse(config.entitlementIDs.contains(id), "\(id) 가 권한 목록에 있다")
+        }
+    }
 }
 
 /// Siri "지킬 약속" 이 고르는 사건 — 판결에서 정한 약속 · 벌칙이 있고 아직 안 지킨 것만.

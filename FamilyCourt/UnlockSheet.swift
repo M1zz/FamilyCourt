@@ -517,6 +517,7 @@ struct ProSettingsSection: View {
     @State private var subscription: LeeoGraduation.Subscription?
     @State private var showsManage = false
     @State private var restoredNothing = false
+    @State private var showGiftSupport = false
 
     var body: some View {
         Section {
@@ -544,6 +545,11 @@ struct ProSettingsSection: View {
             if let tipJar = pro.tipJar {
                 LeeoTipJarLink<FamilyCourtSpec>(tipJar: tipJar)
             }
+            // 선물 보내기 · 받은 코드 넣기: 선물 상품이 와야 선다
+            if let gift = pro.gift, let last = pro.gifts.last {
+                GiftRows(gift: gift, last: last, gifts: pro.gifts, isPro: pro.hasPro,
+                         onContactSupport: { showGiftSupport = true })
+            }
             Button {
                 Task {
                     await pro.restore()
@@ -565,5 +571,56 @@ struct ProSettingsSection: View {
             if subscription != nil { await pro.loadProducts() }
         }
         .manageSubscriptionsSheet(isPresented: $showsManage)
+        // 선물이 안 되면 결제 번호 · 코드를 붙여 문의한다.
+        // LeeoFeedbackView 는 자기 NavigationStack 과 닫기 단추를 갖고 있다 — 감싸지 않는다.
+        .sheet(isPresented: $showGiftSupport) {
+            LeeoFeedbackView<FamilyCourtSpec>(initialType: .bug, extraInfo: pro.gifts.flatMap(\.supportLines),
+                                              initialCategory: .purchase)
+        }
+    }
+}
+
+// MARK: - 선물
+
+/// 요금제 칸 안, 응원 줄 아래의 **선물** 줄. Pro 를 다른 사람에게 보내고(보내는 사람은 소모성 선물 상품을 산다),
+/// 받은 코드는 여기서 넣는다.
+///
+/// ⚠️ 상품이 App Store 에서 와야 줄이 선다(`isAvailable`). 단, 이미 결제했거나 주고받은 선물이 있는 사람에게는 늘 보인다.
+/// ⚠️ 문구는 LeeoKit 카탈로그에 있다(`LeeoGiftText`).
+/// ⚠️ 엔진(`LeeoGiftStore`)은 따로 관찰한다. 상품은 앱이 뜬 뒤에 오는데 `LeeoStore` 는 그 변화를 알리지 않는다.
+///    첫 선물과 마지막 선물을 지켜본다. 상품은 적힌 순서대로 불러오므로 마지막이 오면 다 온 것이다.
+private struct GiftRows: View {
+    @ObservedObject var gift: LeeoGiftStore
+    @ObservedObject var last: LeeoGiftStore
+    let gifts: [LeeoGiftStore]
+    let isPro: Bool
+    let onContactSupport: () -> Void
+
+    /// 보낼 수 있는 선물, 싼 것부터: Pro 1개월 · 1년 · 평생.
+    private var senders: [LeeoGiftStore] {
+        let terms: [LeeoGiftTerm] = [.month, .year, .lifetime]
+        return gifts
+            .filter { $0.isAvailable || $0.pendingCount > 0 || !$0.sentGifts.isEmpty }
+            .sorted { (terms.firstIndex(of: $0.config.term) ?? 0) < (terms.firstIndex(of: $1.config.term) ?? 0) }
+    }
+
+    var body: some View {
+        let senders = self.senders
+        if !senders.isEmpty {
+            NavigationLink {
+                LeeoGiftPickerView<FamilyCourtSpec>(gifts: senders, showsRedeemLink: false,
+                                                    onContactSupport: onContactSupport)
+            } label: {
+                Label(LeeoGiftText.sendEntry, systemImage: "gift.fill")
+            }
+        }
+        // 이미 Pro 인 사람은 받을 것이 없다. 받은 적이 있으면 그 기록을 볼 수 있게만 남긴다.
+        if (!senders.isEmpty || gift.redeemed != nil) && (!isPro || gift.redeemed != nil) {
+            NavigationLink {
+                LeeoGiftRedeemView<FamilyCourtSpec>(gift: gift, onContactSupport: onContactSupport)
+            } label: {
+                Label(LeeoGiftText.redeemEntry, systemImage: "giftcard")
+            }
+        }
     }
 }

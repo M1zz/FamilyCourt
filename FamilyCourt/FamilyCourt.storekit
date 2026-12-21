@@ -101,6 +101,66 @@
       "productID": "com.family.familycourt.tip.large",
       "referenceName": "팁 large",
       "type": "Consumable"
+    },
+    {
+      "displayPrice": "17.99",
+      "familyShareable": false,
+      "internalID": "5397AEF0-0AC3-496C-B188-4F174D54C53D",
+      "localizations": [
+        {
+          "description": "다른 사람에게 보내는 억울해요 Pro 평생 선물",
+          "displayName": "Pro 평생 선물",
+          "locale": "ko"
+        },
+        {
+          "description": "A gift of 억울해요 Pro Lifetime for someone else.",
+          "displayName": "Gift Pro Lifetime",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.family.familycourt.gift.pro",
+      "referenceName": "Gift Pro Lifetime",
+      "type": "Consumable"
+    },
+    {
+      "displayPrice": "1.49",
+      "familyShareable": false,
+      "internalID": "8F3D63B6-B2C0-4475-ABD0-91EFEF1B951B",
+      "localizations": [
+        {
+          "description": "다른 사람에게 보내는 억울해요 Pro 1개월 선물",
+          "displayName": "Pro 1개월 선물",
+          "locale": "ko"
+        },
+        {
+          "description": "A gift of 억울해요 Pro 1 Month for someone else.",
+          "displayName": "Gift Pro 1 Month",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.family.familycourt.gift.pro.monthly",
+      "referenceName": "Gift Pro 1 Month",
+      "type": "Consumable"
+    },
+    {
+      "displayPrice": "4.99",
+      "familyShareable": false,
+      "internalID": "B9C1E6F2-1855-47E6-A16D-693E8BAB4E54",
+      "localizations": [
+        {
+          "description": "다른 사람에게 보내는 억울해요 Pro 1년 선물",
+          "displayName": "Pro 1년 선물",
+          "locale": "ko"
+        },
+        {
+          "description": "A gift of 억울해요 Pro 1 Year for someone else.",
+          "displayName": "Gift Pro 1 Year",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.family.familycourt.gift.pro.yearly",
+      "referenceName": "Gift Pro 1 Year",
+      "type": "Consumable"
     }
   ],
   "settings": {
