@@ -20,6 +20,9 @@ extension FamilyCourtSpec {
         // 새 디자인 미리 써 보기 스위치 (기본 꺼짐) — 옛 짜임은 LegacyCourtViews.swift
         .newDesign(),
         // MARK: 다음에 만들어요
+        .init(id: "invite.clip", status: .building,
+              title: NSLocalizedString("친구에게 링크로 소환장 보내기", comment: "Roadmap item: summons link opens an App Clip"),
+              detail: NSLocalizedString("앱이 없어도 링크를 열면 사건을 보고 배심원으로 판결을 보내요.", comment: "Roadmap item detail: summons link opens an App Clip")),
         .init(id: "a11y.voiceover", status: .building,
               title: NSLocalizedString("VoiceOver로 더 편하게", comment: "Roadmap item: VoiceOver"),
               detail: NSLocalizedString("화면 읽기 기능이 단추와 내용을 빠짐없이, 알맞은 순서로 읽어 줘요.", comment: "Roadmap item detail: VoiceOver")),

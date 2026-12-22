@@ -38,6 +38,7 @@ struct CaseDetailView: View {
                 headerSection(c)
                 rolesSection(c)
                 contentSection(c)
+                if c.status != .decided || !c.jury.isEmpty { jurySection(c) }
                 if let v = c.verdict { verdictSection(c, v).id("verdict") }
                 if c.status == .decided {
                     if showsNudge {
@@ -182,6 +183,26 @@ struct CaseDetailView: View {
         }
     }
 
+    // MARK: - 배심원 (링크로 부르기 → ClipInvite.swift)
+
+    private func jurySection(_ c: CourtCase) -> some View {
+        Section {
+            JuryVoteRows(courtCase: c)
+            if c.status != .decided {
+                ShareLink(item: store.summons(for: c).url,
+                          message: Text("우리 집 법정에 배심원으로 불렀어요. 사건을 보고 판결을 보내 주세요.")) {
+                    Label("배심원 부르기", systemImage: "envelope.badge")
+                }
+            }
+        } header: {
+            Text("배심원 판결")
+        } footer: {
+            if c.status != .decided {
+                Text("앱이 없어도 링크를 열어 사건을 보고 판결을 보내요.").foregroundStyle(.subInk)
+            }
+        }
+    }
+
     // MARK: - 판결
 
     private func verdictSection(_ c: CourtCase, _ v: Verdict) -> some View {
@@ -305,6 +326,23 @@ struct TypeBadge: View {
 
     var body: some View {
         InkBadge(text: "\(type.badgeEmoji) \(store.vocab.typeName(type))")
+    }
+}
+
+/// 배심원들이 보낸 판결 — 한 사람에 한 줄.
+struct JuryVoteRows: View {
+    @EnvironmentObject var store: Store
+    let courtCase: CourtCase
+
+    var body: some View {
+        ForEach(courtCase.jury, id: \.self) { vote in
+            HStack {
+                Text(vote.name.isEmpty ? String(localized: "배심원") : vote.name)
+                Spacer()
+                InkBadge(text: store.vocab.verdictBadge(vote.result))
+            }
+            .accessibilityElement(children: .combine)
+        }
     }
 }
 

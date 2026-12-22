@@ -161,6 +161,28 @@ final class Store: ObservableObject {
         mutate(&data.cases[i])
     }
 
+    // MARK: - 배심원 (링크로 부르기 → ClipInvite.swift)
+
+    /// 사건을 소환장 링크로 — 친구가 앱 없이 열어 읽는다.
+    func summons(for c: CourtCase) -> ClipInvite {
+        ClipInvite(caseId: c.id, isCriminal: c.type == .criminal, caseNo: c.caseNo, title: c.title,
+                   desc: c.desc, want: c.want, accuser: memName(c.roles.accuser), accused: memName(c.roles.accused),
+                   court: data.courtName)
+    }
+
+    /// 배심원이 돌려보낸 판결을 그 사건에 적는다. 같은 이름이 다시 보내면 새 판결로 바꾼다.
+    /// 이 기기에 그 사건이 없으면 false.
+    @discardableResult
+    func addJuryVote(_ reply: ClipInvite) -> Bool {
+        guard let vote = reply.vote, let c = courtCase(reply.caseId) else { return false }
+        let result = ClipInvite.verdicts(criminal: c.type == .criminal)[vote]
+        update(c.id) { c in
+            if !reply.juror.isEmpty { c.jury.removeAll { $0.name == reply.juror } }
+            c.jury.append(JuryVote(name: reply.juror, result: result, at: Date()))
+        }
+        return true
+    }
+
     func deleteCase(_ id: String) {
         data.cases.removeAll { $0.id == id }
     }

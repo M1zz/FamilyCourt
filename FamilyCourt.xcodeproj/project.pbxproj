@@ -8,14 +8,20 @@
 
 /* Begin PBXBuildFile section */
 		02FDC2C3E1442EC5807EEEE6 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = C8EE31398E644771F6C1D142 /* Localizable.xcstrings */; };
+		0934534FDFCAB16E9B43395C /* FamilyCourtClip.app in Embed App Clips */ = {isa = PBXBuildFile; fileRef = 015B6F422D8F5CEFFE4BDAF6 /* FamilyCourtClip.app */; platformFilter = ios; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		13757F410D59BBEFB6ECE90C /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 7293BBF41D479A1E9C544DFC /* InfoPlist.xcstrings */; };
+		138B30FF8B256D0B1960FB6A /* FamilyCourtClipApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D755AD480256E0FC4416275 /* FamilyCourtClipApp.swift */; };
 		20BF048F370572ACB5E7132E /* LeeoKit in Frameworks */ = {isa = PBXBuildFile; productRef = 938A05772076D177E9BFE9EF /* LeeoKit */; };
 		2C999BF744055F9ACA32715A /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 191765086E20367A6090875B /* PrivacyInfo.xcprivacy */; };
+		3587270FBC3BA5ED07BE8C2B /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 96FAE98222DF93954553385B /* Localizable.xcstrings */; };
 		35A3726B64D1CC94D440447F /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 9D157B81DE0BF62F00827679 /* Localizable.xcstrings */; };
 		40952366C6B4ACD9F632A479 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 28AD93EAFAA735C0BA4D8D26 /* Foundation.framework */; };
 		5526C0899AC58441836BD81D /* WidgetRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5CDCDC2F1F24242F7D44586 /* WidgetRow.swift */; };
+		57B3D06E9C09966A24C97D72 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = A39C7679C53FD414D8885D68 /* PrivacyInfo.xcprivacy */; };
 		71F3FD1CFC74D76783CB095B /* PromiseWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = AD0F328A831B6EC57F2467CB /* PromiseWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		7D408EB1B31E7B6D495DA5E9 /* PromiseWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8EF479EDFB8E3F0F1306FA7 /* PromiseWidget.swift */; };
 		835C4AE9D62759E7027C5D43 /* FamilyCourtSpec.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1069729DA885377BE9BF60F4 /* FamilyCourtSpec.swift */; };
+		8DC2F4DA2F8818CE0C2FC7F3 /* ClipInvite.swift in Sources */ = {isa = PBXBuildFile; fileRef = 55B58EB148C7FA4E01B12710 /* ClipInvite.swift */; };
 		9B97AD620EBF8E441241E8D3 /* WidgetRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5CDCDC2F1F24242F7D44586 /* WidgetRow.swift */; };
 		AB0000000000000000000001 /* FamilyCourtApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF0000000000000000000001 /* FamilyCourtApp.swift */; };
 		AB0000000000000000000002 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF0000000000000000000002 /* ContentView.swift */; };
@@ -42,6 +48,10 @@
 		B85CE49C0268AC480C8F6FC0 /* FamilyCourtRoadmap.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4FC3B8A76FB59A4B52C1AC2B /* FamilyCourtRoadmap.swift */; };
 		C8244AD1165F7BEACA58E215 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = C0E16C1470CEEB7E639095B7 /* PrivacyInfo.xcprivacy */; };
 		C9D3D80E5B5389E0FDCED537 /* ComebackReminder.swift in Sources */ = {isa = PBXBuildFile; fileRef = A49B0D008CFFFEAE19F2AFF0 /* ComebackReminder.swift */; };
+		E3733C05F7284D96C2622C16 /* JurySummonsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 755FF5B21D937B349033DE7B /* JurySummonsView.swift */; };
+		E91DC800795C195791F6483F /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = AF0000000000000000000003 /* Assets.xcassets */; };
+		F379C3E2C9B6F500452ED003 /* JurySummonsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 755FF5B21D937B349033DE7B /* JurySummonsView.swift */; };
+		F778565D5833D33E129ECBB7 /* ClipInvite.swift in Sources */ = {isa = PBXBuildFile; fileRef = 55B58EB148C7FA4E01B12710 /* ClipInvite.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -59,6 +69,13 @@
 			remoteGlobalIDString = AT0000000000000000000001;
 			remoteInfo = FamilyCourt;
 		};
+		907AB09D0CFA2278D84EAD68 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = AP0000000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 99AB6B3C4B5AF7B69E15D6B9;
+			remoteInfo = FamilyCourtClip;
+		};
 		AD0000000000000000000T01 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = AP0000000000000000000001 /* Project object */;
@@ -69,6 +86,17 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
+		6AB30651C8DA3AB1DF1E31A6 /* Embed App Clips */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "$(CONTENTS_FOLDER_PATH)/AppClips";
+			dstSubfolderSpec = 16;
+			files = (
+				0934534FDFCAB16E9B43395C /* FamilyCourtClip.app in Embed App Clips */,
+			);
+			name = "Embed App Clips";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		E3158374E104132E09BF1112 /* Embed Foundation Extensions */ = {
 			isa = PBXCopyFilesBuildPhase;
 			buildActionMask = 2147483647;
@@ -83,15 +111,24 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		015B6F422D8F5CEFFE4BDAF6 /* FamilyCourtClip.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = FamilyCourtClip.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		1069729DA885377BE9BF60F4 /* FamilyCourtSpec.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = FamilyCourtSpec.swift; sourceTree = "<group>"; };
 		191765086E20367A6090875B /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		28AD93EAFAA735C0BA4D8D26 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
 		4B0C22C648306C886F512C0C /* FamilyCourtUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = FamilyCourtUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		4E9150714B099B9BC0A4CB49 /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		4FC3B8A76FB59A4B52C1AC2B /* FamilyCourtRoadmap.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = FamilyCourtRoadmap.swift; sourceTree = "<group>"; };
+		55B58EB148C7FA4E01B12710 /* ClipInvite.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ClipInvite.swift; sourceTree = "<group>"; };
+		5D755AD480256E0FC4416275 /* FamilyCourtClipApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = FamilyCourtClipApp.swift; sourceTree = "<group>"; };
+		7293BBF41D479A1E9C544DFC /* InfoPlist.xcstrings */ = {isa = PBXFileReference; includeInIndex = 1; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
+		755FF5B21D937B349033DE7B /* JurySummonsView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = JurySummonsView.swift; sourceTree = "<group>"; };
 		829B4F06A8DB61E78DA15B1E /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		96FAE98222DF93954553385B /* Localizable.xcstrings */ = {isa = PBXFileReference; includeInIndex = 1; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		9D157B81DE0BF62F00827679 /* Localizable.xcstrings */ = {isa = PBXFileReference; includeInIndex = 1; path = Localizable.xcstrings; sourceTree = "<group>"; };
+		A39C7679C53FD414D8885D68 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		A49B0D008CFFFEAE19F2AFF0 /* ComebackReminder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComebackReminder.swift; sourceTree = "<group>"; };
 		A5CDCDC2F1F24242F7D44586 /* WidgetRow.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WidgetRow.swift; sourceTree = "<group>"; };
+		AADECFF7535C69BE05EF1D53 /* FamilyCourtClip.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = FamilyCourtClip.entitlements; sourceTree = "<group>"; };
 		AD0F328A831B6EC57F2467CB /* PromiseWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = PromiseWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		AF0000000000000000000001 /* FamilyCourtApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FamilyCourtApp.swift; sourceTree = "<group>"; };
 		AF0000000000000000000002 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
@@ -158,6 +195,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		C7EAD987A4A74EC34D657DFE /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		EB2599465DD798454CB94788 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -168,6 +212,20 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		051D2E69C5FCFA998B83670D /* FamilyCourtClip */ = {
+			isa = PBXGroup;
+			children = (
+				5D755AD480256E0FC4416275 /* FamilyCourtClipApp.swift */,
+				96FAE98222DF93954553385B /* Localizable.xcstrings */,
+				7293BBF41D479A1E9C544DFC /* InfoPlist.xcstrings */,
+				A39C7679C53FD414D8885D68 /* PrivacyInfo.xcprivacy */,
+				4E9150714B099B9BC0A4CB49 /* Info.plist */,
+				AADECFF7535C69BE05EF1D53 /* FamilyCourtClip.entitlements */,
+			);
+			name = FamilyCourtClip;
+			path = FamilyCourtClip;
+			sourceTree = "<group>";
+		};
 		097743037FB1A092644D21BF /* PromiseWidget */ = {
 			isa = PBXGroup;
 			children = (
@@ -198,6 +256,7 @@
 				D6C5126E119555530D198A44 /* Frameworks */,
 				E608C7DC6619F8DF0B0E1725 /* FamilyCourtUITests */,
 				097743037FB1A092644D21BF /* PromiseWidget */,
+				051D2E69C5FCFA998B83670D /* FamilyCourtClip */,
 			);
 			sourceTree = "<group>";
 		};
@@ -232,6 +291,8 @@
 				AF00000000000000000000A2 /* InfoPlist.xcstrings */,
 				191765086E20367A6090875B /* PrivacyInfo.xcprivacy */,
 				A5CDCDC2F1F24242F7D44586 /* WidgetRow.swift */,
+				55B58EB148C7FA4E01B12710 /* ClipInvite.swift */,
+				755FF5B21D937B349033DE7B /* JurySummonsView.swift */,
 			);
 			path = FamilyCourt;
 			sourceTree = "<group>";
@@ -243,6 +304,7 @@
 				AF0000000000000000000T02 /* FamilyCourtTests.xctest */,
 				4B0C22C648306C886F512C0C /* FamilyCourtUITests.xctest */,
 				AD0F328A831B6EC57F2467CB /* PromiseWidget.appex */,
+				015B6F422D8F5CEFFE4BDAF6 /* FamilyCourtClip.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -304,6 +366,23 @@
 			productReference = AD0F328A831B6EC57F2467CB /* PromiseWidget.appex */;
 			productType = "com.apple.product-type.app-extension";
 		};
+		99AB6B3C4B5AF7B69E15D6B9 /* FamilyCourtClip */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 44E9BAEB468D4E4BE8BADF1C /* Build configuration list for PBXNativeTarget "FamilyCourtClip" */;
+			buildPhases = (
+				219A43B4D159DA6B5E925470 /* Sources */,
+				C7EAD987A4A74EC34D657DFE /* Frameworks */,
+				39D0DEE67F1DE9A9C4025C0E /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = FamilyCourtClip;
+			productName = FamilyCourtClip;
+			productReference = 015B6F422D8F5CEFFE4BDAF6 /* FamilyCourtClip.app */;
+			productType = "com.apple.product-type.application.on-demand-install-capable";
+		};
 		AT0000000000000000000001 /* FamilyCourt */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = AL0000000000000000000002 /* Build configuration list for PBXNativeTarget "FamilyCourt" */;
@@ -312,11 +391,13 @@
 				AC0000000000000000000002 /* Frameworks */,
 				AC0000000000000000000003 /* Resources */,
 				E3158374E104132E09BF1112 /* Embed Foundation Extensions */,
+				6AB30651C8DA3AB1DF1E31A6 /* Embed App Clips */,
 			);
 			buildRules = (
 			);
 			dependencies = (
 				92AEA0D0C54E518C65676F0C /* PBXTargetDependency */,
+				4A93CEFCF87CC117CFB185D7 /* PBXTargetDependency */,
 			);
 			name = FamilyCourt;
 			packageProductDependencies = (
@@ -409,11 +490,23 @@
 				AT0000000000000000000T01 /* FamilyCourtTests */,
 				2385072A79159C998FACC200 /* FamilyCourtUITests */,
 				4C73FB06692108C663ADB70A /* PromiseWidget */,
+				99AB6B3C4B5AF7B69E15D6B9 /* FamilyCourtClip */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
+		39D0DEE67F1DE9A9C4025C0E /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3587270FBC3BA5ED07BE8C2B /* Localizable.xcstrings in Resources */,
+				13757F410D59BBEFB6ECE90C /* InfoPlist.xcstrings in Resources */,
+				57B3D06E9C09966A24C97D72 /* PrivacyInfo.xcprivacy in Resources */,
+				E91DC800795C195791F6483F /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		613EC148010256FE9F3D78BC /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -445,6 +538,16 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		219A43B4D159DA6B5E925470 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				138B30FF8B256D0B1960FB6A /* FamilyCourtClipApp.swift in Sources */,
+				F778565D5833D33E129ECBB7 /* ClipInvite.swift in Sources */,
+				F379C3E2C9B6F500452ED003 /* JurySummonsView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		882DB943354146A3CA9A3A55 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -487,6 +590,8 @@
 				AB00000000000000000000B1 /* Pro.swift in Sources */,
 				AB00000000000000000000B2 /* UnlockSheet.swift in Sources */,
 				9B97AD620EBF8E441241E8D3 /* WidgetRow.swift in Sources */,
+				8DC2F4DA2F8818CE0C2FC7F3 /* ClipInvite.swift in Sources */,
+				E3733C05F7284D96C2622C16 /* JurySummonsView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -501,6 +606,13 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
+		4A93CEFCF87CC117CFB185D7 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = FamilyCourtClip;
+			platformFilter = ios;
+			target = 99AB6B3C4B5AF7B69E15D6B9 /* FamilyCourtClip */;
+			targetProxy = 907AB09D0CFA2278D84EAD68 /* PBXContainerItemProxy */;
+		};
 		92AEA0D0C54E518C65676F0C /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			name = PromiseWidget;
@@ -521,6 +633,43 @@
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
+		0027E41F3BD9C1FB3AF4FAAA /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_ENTITLEMENTS = FamilyCourtClip/FamilyCourtClip.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 11;
+				DEVELOPMENT_TEAM = QGAQ3AY3R3;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = FamilyCourtClip/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "억울해요";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 2026.52.1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.family.familycourt.Clip;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
 		524C195DF7E83E323A3BACD9 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -612,6 +761,42 @@
 				SKIP_INSTALL = YES;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		911CE4A75C546582617DE207 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_ENTITLEMENTS = FamilyCourtClip/FamilyCourtClip.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 11;
+				DEVELOPMENT_TEAM = QGAQ3AY3R3;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = FamilyCourtClip/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "억울해요";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 2026.52.1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.family.familycourt.Clip;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -766,6 +951,15 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		44E9BAEB468D4E4BE8BADF1C /* Build configuration list for PBXNativeTarget "FamilyCourtClip" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				0027E41F3BD9C1FB3AF4FAAA /* Release */,
+				911CE4A75C546582617DE207 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 		AL0000000000000000000001 /* Build configuration list for PBXProject "FamilyCourt" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
@@ -819,7 +1013,7 @@
 			repositoryURL = "https://github.com/M1zz/LeeoKit.git";
 			requirement = {
 				kind = upToNextMajorVersion;
-				minimumVersion = 3.95.0;
+				minimumVersion = 3.95.1;
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */

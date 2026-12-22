@@ -241,3 +241,50 @@ final class PromiseReminderTests: XCTestCase {
         XCTAssertEqual(WidgetRow.load(), store.promiseRows)
     }
 }
+
+// MARK: - 소환장 링크 (앱 클립)
+
+final class ClipInviteTests: XCTestCase {
+
+    /// 사건이 링크를 거쳐 그대로 돌아온다.
+    func testSummonsRoundTrip() throws {
+        let sent = ClipInvite(caseId: "1F2E3D4C-0000-4000-8000-ABCDEF123456", isCriminal: true, caseNo: "2026형사3호",
+                              title: "과자 몰래 먹은 사건", desc: "식탁 위 과자를\n허락 없이 먹었어요", want: "설거지 3번",
+                              accuser: "🐻 아빠", accused: "🐰 동생", court: "우리 집 가정법원")
+        XCTAssertEqual(sent.url.host, "appclip.apple.com")
+        let received = try XCTUnwrap(ClipInvite(url: sent.url))
+        XCTAssertEqual(received, sent)
+        XCTAssertFalse(received.isReply)
+    }
+
+    /// 배심원이 고른 판결이 돌려보내는 링크로 돌아와, 그 사건에 표준 값으로 적힌다.
+    func testReplyCarriesVote() throws {
+        let summons = ClipInvite(caseId: "case-1", isCriminal: true, title: "과자 사건")
+        let reply = try XCTUnwrap(ClipInvite(url: summons.reply(vote: 1, juror: "할머니").url))
+        XCTAssertTrue(reply.isReply)
+        XCTAssertEqual(reply.vote, 1)
+        XCTAssertEqual(reply.juror, "할머니")
+        XCTAssertEqual(reply.caseId, "case-1")
+        XCTAssertEqual(ClipInvite.verdicts(criminal: true)[1], "무죄")
+    }
+
+    /// 링크에 싣는 판결 차례는 앱이 저장하는 판결 값과 같은 순서다.
+    func testVerdictOrderMatchesApp() {
+        let v = Vocab(level: .standard)
+        XCTAssertEqual(ClipInvite.verdicts(criminal: false), v.verdictOptions(.civil).map(\.value))
+        XCTAssertEqual(ClipInvite.verdicts(criminal: true), v.verdictOptions(.criminal).map(\.value))
+    }
+
+    /// 남의 주소 · 이상한 사건 번호 · 없는 판결 · 빈 소환장은 버리고, 긴 글은 자른다.
+    func testRejectsOddLinks() {
+        let base = "https://appclip.apple.com/id?p=com.family.familycourt.Clip"
+        XCTAssertNil(ClipInvite(url: URL(string: "https://example.com/id?c=abc&t=x")))
+        XCTAssertNil(ClipInvite(url: URL(string: base + "&c=a%20b&t=x")))
+        XCTAssertNil(ClipInvite(url: URL(string: base + "&c=abc&v=7")))
+        XCTAssertNil(ClipInvite(url: URL(string: base + "&c=abc")))
+        XCTAssertNil(ClipInvite(url: URL(string: base + "&t=x")))
+        let long = ClipInvite(url: URL(string: base + "&c=abc&t=" + String(repeating: "가", count: 500)))
+        XCTAssertEqual(long?.title.count, 60)
+        XCTAssertEqual(ClipInvite(url: URL(string: base + "&c=abc&t=x&a=%07tab"))?.accuser, "tab")
+    }
+}

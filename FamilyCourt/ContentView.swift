@@ -10,6 +10,8 @@ struct ContentView: View {
     @EnvironmentObject private var pro: LeeoStore
     /// 구독 졸업 제안(어른 확인 뒤).
     @State private var lock: ProLock?
+    /// 친구가 보낸 소환장 — 링크로 왔거나, 앱 클립에서 열어 본 것을 앱을 받은 뒤 처음 열 때 (→ ClipInvite.swift).
+    @State private var summons: ClipInvite?
 
     var body: some View {
         // 넓은 아이패드는 식탁 가운데 놓는 재판정 — 펼친 아이폰 듀오처럼 탭 | 기다리는 사건 두 쪽
@@ -23,6 +25,10 @@ struct ContentView: View {
                     showOnboarding = true
                 }
             }
+            .onAppear { if !showOnboarding { pickUpClipSummons() } }
+            // 소환장 · 배심원 판결 링크 — 앱이 깔려 있으면 앱 클립 대신 여기로 온다.
+            .onContinueUserActivity(NSUserActivityTypeBrowsingWeb) { open(ClipInvite(url: $0.webpageURL)) }
+            .sheet(item: $summons) { JurySummonsView(invite: $0) }
             // 단축어로 열리면 [법원] 탭으로 — 접수·소환 화면은 HomeView 가 연다.
             .onReceive(router.$pending) { action in
                 if action != nil { tab = 0 }
@@ -45,9 +51,24 @@ struct ContentView: View {
                 FamilyCourtOnboardingView {
                     hasSeenOnboarding = true
                     showOnboarding = false
+                    pickUpClipSummons()
                 }
                 .foldConfined()
             }
+    }
+
+    /// 소환장이면 열어 보이고, 배심원 판결이면 그 사건에 적고 사건을 연다.
+    private func open(_ invite: ClipInvite?) {
+        guard let invite else { return }
+        if invite.isReply {
+            if store.addJuryVote(invite) { router.pending = .openCase(invite.caseId) }
+        } else {
+            summons = invite
+        }
+    }
+
+    private func pickUpClipSummons() {
+        if let invite = ClipInvite.takeFromClip() { summons = invite }
     }
 
     /// 구독 6개월째와 연 갱신 7일 전에 한 번씩 구독 졸업 Pro 평생을 제안한다(→ LeeoGraduation).

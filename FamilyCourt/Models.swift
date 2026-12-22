@@ -373,6 +373,15 @@ struct CourtCase: Codable, Identifiable, Hashable {
     var verdict: Verdict?
     /// 재판이 멈춘 단계(0부터). 멈추거나 앱이 꺼져도 여기서 이어 간다.
     var trialStep = 0
+    /// 링크로 불러 온 배심원들이 돌려보낸 판결 (→ ClipInvite.swift).
+    var jury: [JuryVote] = []
+}
+
+/// 배심원 한 사람의 판결. `result` 는 판결과 같은 표준 값("유죄" · "원고 승소" 등).
+struct JuryVote: Codable, Hashable {
+    var name: String
+    var result: String
+    var at: Date
 }
 
 extension CourtCase {
@@ -399,6 +408,7 @@ extension CourtCase {
         createdAt = try c.decodeIfPresent(String.self, forKey: .createdAt) ?? ""
         verdict = try c.decodeIfPresent(Verdict.self, forKey: .verdict)
         trialStep = try c.decodeIfPresent(Int.self, forKey: .trialStep) ?? 0
+        jury = try c.decodeIfPresent([JuryVote].self, forKey: .jury) ?? []
     }
 }
 

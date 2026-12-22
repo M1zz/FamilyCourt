@@ -445,6 +445,10 @@ struct VerdictFormView: View {
 
     var body: some View {
         CourtForm {
+            // 링크로 부른 배심원의 판결 — 판사가 정하기 전에 본다.
+            if !courtCase.jury.isEmpty {
+                Section("배심원 판결") { JuryVoteRows(courtCase: courtCase) }
+            }
             Section(header: Text(store.vocab.verdictResultLabel),
                     footer: Text("\(store.vocab.ga(store.vocab.judge)) 양쪽 이야기를 잘 듣고 공정하게 정해요.").foregroundStyle(.subInk)) {
                 Picker("결과", selection: $result) {
