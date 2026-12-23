@@ -17,6 +17,8 @@ struct ClipInvite: Equatable, Identifiable {
     var title = ""
     var desc = ""
     var want = ""
+    /// 피고가 적은 이야기 — 배심원이 양쪽 말을 다 보고 판결한다.
+    var defense = ""
     var accuser = ""
     var accused = ""
     var court = ""
@@ -37,7 +39,7 @@ struct ClipInvite: Equatable, Identifiable {
     private static let handoffKey = "clipInvite"
 
     init(caseId: String, isCriminal: Bool = false, caseNo: String = "", title: String = "", desc: String = "",
-         want: String = "", accuser: String = "", accused: String = "", court: String = "",
+         want: String = "", defense: String = "", accuser: String = "", accused: String = "", court: String = "",
          vote: Int? = nil, juror: String = "") {
         self.caseId = caseId
         self.isCriminal = isCriminal
@@ -45,6 +47,7 @@ struct ClipInvite: Equatable, Identifiable {
         self.title = title
         self.desc = desc
         self.want = want
+        self.defense = defense
         self.accuser = accuser
         self.accused = accused
         self.court = court
@@ -64,6 +67,7 @@ struct ClipInvite: Equatable, Identifiable {
         title = Self.clean(value("t"), 60)
         desc = Self.clean(value("d"), 200, lines: true)
         want = Self.clean(value("w"), 60)
+        defense = Self.clean(value("e"), 200, lines: true)
         accuser = Self.clean(value("a"), 24)
         accused = Self.clean(value("b"), 24)
         court = Self.clean(value("o"), 30)
@@ -91,6 +95,7 @@ struct ClipInvite: Equatable, Identifiable {
             add("t", Self.clean(title, 60))
             add("d", Self.clean(desc, 200, lines: true))
             add("w", Self.clean(want, 60))
+            add("e", Self.clean(defense, 200, lines: true))
             add("a", Self.clean(accuser, 24))
             add("b", Self.clean(accused, 24))
             add("o", Self.clean(court, 30))

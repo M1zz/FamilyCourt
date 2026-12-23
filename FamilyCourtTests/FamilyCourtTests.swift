@@ -250,11 +250,28 @@ final class ClipInviteTests: XCTestCase {
     func testSummonsRoundTrip() throws {
         let sent = ClipInvite(caseId: "1F2E3D4C-0000-4000-8000-ABCDEF123456", isCriminal: true, caseNo: "2026형사3호",
                               title: "과자 몰래 먹은 사건", desc: "식탁 위 과자를\n허락 없이 먹었어요", want: "설거지 3번",
+                              defense: "배가 너무 고팠어요\n미안해요",
                               accuser: "🐻 아빠", accused: "🐰 동생", court: "우리 집 가정법원")
         XCTAssertEqual(sent.url.host, "appclip.apple.com")
         let received = try XCTUnwrap(ClipInvite(url: sent.url))
         XCTAssertEqual(received, sent)
         XCTAssertFalse(received.isReply)
+    }
+
+    /// 피고가 적은 이야기는 저장되고, 배심원 링크와 자기 차례 대본에 함께 나온다. 없으면 대본은 그대로다.
+    @MainActor func testDefenseReachesJuryAndTrial() throws {
+        for type in [CaseType.civil, .criminal] {
+            var c = CourtCase(id: "c", caseNo: "", type: type, title: "과자", desc: "", want: "", lawIds: [],
+                              roles: Roles(judge: "", accuser: "", accused: "", lawyer: "", clerk: ""),
+                              status: .waiting, createdAt: "", verdict: nil)
+            let store = Store()
+            XCTAssertFalse(store.trialSteps(for: c).contains { $0.script.contains("📝") })
+            c.defense = " 형이 먼저 준다고 했어요\n"
+            let saved = try JSONDecoder().decode(CourtCase.self, from: JSONEncoder().encode(c))
+            XCTAssertEqual(saved.defense, c.defense)
+            XCTAssertEqual(store.summons(for: saved).defense, "형이 먼저 준다고 했어요")
+            XCTAssertEqual(store.trialSteps(for: saved).filter { $0.script.contains("“형이 먼저 준다고 했어요”") }.count, 1)
+        }
     }
 
     /// 배심원이 고른 판결이 돌려보내는 링크로 돌아와, 그 사건에 표준 값으로 적힌다.

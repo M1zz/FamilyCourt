@@ -38,6 +38,7 @@ struct CaseDetailView: View {
                 headerSection(c)
                 rolesSection(c)
                 contentSection(c)
+                if c.status != .decided || !c.defense.isEmpty { defenseSection(c) }
                 if c.status != .decided || !c.jury.isEmpty { jurySection(c) }
                 if let v = c.verdict { verdictSection(c, v).id("verdict") }
                 if c.status == .decided {
@@ -179,6 +180,28 @@ struct CaseDetailView: View {
             }
             if !c.want.isEmpty {
                 InfoRow(icon: "🎯", text: "\(store.vocab.wantShort(c.type)): \(c.want)")
+            }
+        }
+    }
+
+    // MARK: - 피고의 이야기 — 고소한 쪽 글만 남지 않게, 판결 전까지 피고가 직접 적는다
+
+    private func defenseSection(_ c: CourtCase) -> some View {
+        Section {
+            if c.status == .decided {
+                InfoRow(icon: "📝", text: c.defense)
+            } else {
+                TextField("정말 그런 일이 있었나요? 내 생각을 써 주세요.",
+                          text: Binding(get: { store.courtCase(caseId)?.defense ?? "" },
+                                        set: { text in store.update(caseId) { $0.defense = text } }),
+                          axis: .vertical)
+                    .lineLimit(2...8)
+            }
+        } header: {
+            Text("\(store.vocab.accused(c.type))의 이야기")
+        } footer: {
+            if c.status != .decided {
+                Text("배심원에게도 함께 보여요.").foregroundStyle(.subInk)
             }
         }
     }

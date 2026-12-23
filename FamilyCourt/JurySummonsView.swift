@@ -31,6 +31,10 @@ struct JurySummonsView: View {
                 parties
                 if !invite.desc.isEmpty { block("사건 내용", invite.desc) }
                 if !invite.want.isEmpty { block(invite.isCriminal ? "구형" : "원하는 것", invite.want) }
+                if !invite.defense.isEmpty {
+                    let accused = invite.isCriminal ? String(localized: "피고인") : String(localized: "피고")
+                    block("\(accused)의 이야기", invite.defense)
+                }
                 choices
                 send
             }

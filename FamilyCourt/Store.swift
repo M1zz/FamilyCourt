@@ -166,7 +166,8 @@ final class Store: ObservableObject {
     /// 사건을 소환장 링크로 — 친구가 앱 없이 열어 읽는다.
     func summons(for c: CourtCase) -> ClipInvite {
         ClipInvite(caseId: c.id, isCriminal: c.type == .criminal, caseNo: c.caseNo, title: c.title,
-                   desc: c.desc, want: c.want, accuser: memName(c.roles.accuser), accused: memName(c.roles.accused),
+                   desc: c.desc, want: c.want,
+                   defense: c.defense.trimmingCharacters(in: .whitespacesAndNewlines), accuser: memName(c.roles.accuser), accused: memName(c.roles.accused),
                    court: data.courtName)
     }
 
@@ -230,6 +231,10 @@ final class Store: ObservableObject {
         let wantText = c.want.isEmpty ? String(localized: "(바라는 벌칙을 말해 주세요)") : c.want
         let wantQuote = c.want.isEmpty ? "" : String(localized: "(“\(c.want)”)", comment: "Quoted wish of the plaintiff")
 
+        // 피고가 미리 적은 이야기가 있으면 자기 차례에 그대로 보인다
+        let defense = c.defense.trimmingCharacters(in: .whitespacesAndNewlines)
+        let defenseNote = defense.isEmpty ? "" : "\n\n📝 “\(defense)”"
+
         if t == .criminal {
             return [
                 TrialStep(title: v.openingTitle, speakers: [judgeTag],
@@ -238,7 +243,7 @@ final class Store: ObservableObject {
                 TrialStep(title: v.indictmentTitle, speakers: [accuserTag],
                           script: String(localized: "\(v.ga(accuserWord)) \(v.ga(accusedWord)) 무엇을 잘못했는지 읽어요:\n\n\"\(accusedWord) \(v.neun(memName(r.accused))) 다음과 같이 우리 집 법을 어겼습니다.\"\n\n📄 사건 내용: \(descText)\n📜 어긴 법: \(laws)")),
                 TrialStep(title: String(localized: "\(accusedWord)의 이야기"), speakers: [accusedTag],
-                          script: String(localized: "\(v.ga(accusedWord)) 이야기해요:\n\n• 정말 그런 일이 있었나요? 맞나요, 아닌가요?\n• 왜 그렇게 했나요? 내 생각을 이야기해요.\n\n⭐ 규칙: 솔직하게 말하기, 소리 지르지 않기!"),
+                          script: String(localized: "\(v.ga(accusedWord)) 이야기해요:\n\n• 정말 그런 일이 있었나요? 맞나요, 아닌가요?\n• 왜 그렇게 했나요? 내 생각을 이야기해요.\n\n⭐ 규칙: 솔직하게 말하기, 소리 지르지 않기!") + defenseNote,
                           timer: 120),
                 TrialStep(title: v.questioningTitle, speakers: [accuserTag],
                           script: String(localized: "\(v.ga(accuserWord)) \(v.eul(accusedWord))에게 궁금한 것을 질문해요:\n\n\"○○한 것이 사실입니까?\"\n\"왜 그렇게 했습니까?\"\n\n\(v.neun(accusedWord)) 솔직하게 대답해요."),
@@ -268,7 +273,7 @@ final class Store: ObservableObject {
                       script: String(localized: "\(v.ga(accuserWord)) 이야기해요:\n\n• 언제, 어디서, 무슨 일이 있었나요?\n• 어떤 기분이 들었나요?\n• 무엇을 바라나요? \(wantQuote)\n\n⭐ 규칙: 소리 지르지 않기, 사실만 말하기!"),
                       timer: 120),
             TrialStep(title: String(localized: "\(accusedWord)의 이야기"), speakers: [accusedTag],
-                      script: String(localized: "이번엔 \(accusedWord) 차례예요:\n\n• 정말 그런 일이 있었나요?\n• 왜 그렇게 했나요? 내 생각을 이야기해요.\n\n⭐ 규칙: 끝까지 듣고, 끼어들지 않기!"),
+                      script: String(localized: "이번엔 \(accusedWord) 차례예요:\n\n• 정말 그런 일이 있었나요?\n• 왜 그렇게 했나요? 내 생각을 이야기해요.\n\n⭐ 규칙: 끝까지 듣고, 끼어들지 않기!") + defenseNote,
                       timer: 120),
             TrialStep(title: String(localized: "서로 묻고 답하기"), speakers: [accuserTag, accusedTag],
                       script: String(localized: "\(v.wa(accuserWord)) \(v.ga(accusedWord)) 서로 궁금한 것을 물어봐요:\n\n\"그때 왜 그랬어?\"\n\"내가 어떻게 해 줬으면 좋겠어?\"\n\n⭐ 규칙: 한 사람씩 차례대로, 화내지 않고!"),
