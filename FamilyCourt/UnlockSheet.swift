@@ -522,7 +522,10 @@ struct ProSettingsSection: View {
     var body: some View {
         Section {
             if pro.hasPro {
-                Label("Pro를 쓰고 있어요", systemImage: "crown.fill")
+                // 산 사람은 눌러서 내 회원 카드로 들어간다
+                LeeoPlanLink<FamilyCourtSpec> {
+                    Label("Pro를 쓰고 있어요", systemImage: "crown.fill")
+                }
                 if pro.isGrandfathered, pro.purchasedProductIDs.isDisjoint(with: Pro.productIDs) {
                     Text("먼저 써 주신 가족이라 Pro가 평생 열려 있어요.")
                         .foregroundStyle(.subInk)
@@ -539,8 +542,6 @@ struct ProSettingsSection: View {
                     Label("억울해요 Pro 알아보기", systemImage: "crown.fill")
                 }
             }
-            // 내 회원 카드: 요금제 · 응원 중 높은 쪽의 등급. 등급이 있을 때만 선다
-            LeeoMemberCardRow<FamilyCourtSpec>()
             // 개발자 응원하기: 판매 중인 팁이 있어야 선다
             if let tipJar = pro.tipJar {
                 LeeoTipJarLink<FamilyCourtSpec>(tipJar: tipJar)
