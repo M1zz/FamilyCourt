@@ -3,6 +3,158 @@
 App Store 의 "이 버전의 새로운 기능" 에 그대로 올라가는 글이다.
 평문만 쓴다. 한 줄에 한 문장, 3~5줄, 한 줄 40자 이내.
 
+## 2026.52.2
+
+### 앱스토어 (한국어)
+
+피고도 자기 이야기를 적을 수 있어요
+링크로 배심원을 불러 판결을 받아 보세요
+설정에서 친구에게 Pro를 선물할 수 있어요
+
+### App Store (en)
+
+Defendants can now tell their side of the story
+Invite a jury by link and get their verdict
+Gift Pro to a friend from Settings
+
+### App Store (en-GB)
+
+Defendants can now tell their side of the story
+Invite a jury by link and get their verdict
+Gift Pro to a friend from Settings
+
+### App Store (ja)
+
+被告も自分の言い分を書けるようになりました
+リンクで陪審員を呼んで判決をもらえます
+設定から友だちにProを贈れます
+
+### App Store (zh-Hans)
+
+被告也能写下自己的说法
+用链接邀请陪审团并收到判决
+可在设置中把 Pro 送给朋友
+
+### App Store (zh-Hant)
+
+被告也能寫下自己的說法
+用連結邀請陪審團並收到判決
+可在設定中把 Pro 送給朋友
+
+### App Store (Russian)
+
+Ответчик теперь может рассказать свою версию
+Позовите присяжных по ссылке и получите вердикт
+Подарите Pro другу прямо из настроек
+
+### App Store (Spanish)
+
+El acusado ya puede contar su versión
+Invita al jurado por enlace y recibe su veredicto
+Regala Pro a un amigo desde Ajustes
+
+### App Store (German)
+
+Angeklagte können jetzt ihre Sicht schildern
+Lade Geschworene per Link ein und hol ihr Urteil
+Verschenke Pro direkt in den Einstellungen
+
+### App Store (French)
+
+L’accusé peut enfin donner sa version
+Invitez un jury par lien et recevez son verdict
+Offrez Pro à un ami depuis les réglages
+
+### App Store (Italian)
+
+Ora l’imputato può raccontare la sua versione
+Invita la giuria con un link e ricevi il verdetto
+Regala Pro a un amico dalle Impostazioni
+
+### App Store (pt-BR)
+
+O réu agora pode contar o lado dele
+Chame o júri por link e receba o veredito
+Dê o Pro de presente a um amigo nos Ajustes
+
+### App Store (Thai)
+
+จำเลยเล่าเรื่องฝั่งตัวเองได้แล้ว
+ชวนลูกขุนด้วยลิงก์แล้วรับคำตัดสิน
+มอบ Pro เป็นของขวัญให้เพื่อนได้ในการตั้งค่า
+
+### App Store (Vietnamese)
+
+Bị cáo giờ có thể kể câu chuyện của mình
+Mời bồi thẩm đoàn qua liên kết và nhận phán quyết
+Tặng Pro cho bạn bè ngay trong Cài đặt
+
+### App Store (Czech)
+
+Obžalovaný teď může říct svou verzi
+Pozvěte porotu odkazem a získejte verdikt
+Darujte Pro příteli přímo v Nastavení
+
+### App Store (Danish)
+
+Den anklagede kan nu fortælle sin side
+Inviter en jury via link, og få deres dom
+Giv Pro i gave til en ven fra Indstillinger
+
+### App Store (Greek)
+
+Ο κατηγορούμενος λέει πια τη δική του πλευρά
+Κάλεσε ενόρκους με σύνδεσμο και πάρε ετυμηγορία
+Χάρισε το Pro σε φίλο από τις Ρυθμίσεις
+
+### App Store (Finnish)
+
+Syytetty voi nyt kertoa oman puolensa
+Kutsu valamiehistö linkillä ja saat tuomion
+Anna Pro lahjaksi ystävälle asetuksista
+
+### App Store (Indonesian)
+
+Terdakwa kini bisa menceritakan versinya
+Undang juri lewat tautan dan terima putusannya
+Hadiahkan Pro ke teman dari Pengaturan
+
+### App Store (Norwegian Bokmål)
+
+Den tiltalte kan nå fortelle sin side
+Inviter en jury via lenke og få dommen
+Gi Pro i gave til en venn fra Innstillinger
+
+### App Store (Dutch)
+
+De verdachte kan nu zijn kant vertellen
+Nodig een jury uit via een link en krijg het oordeel
+Geef Pro cadeau aan een vriend via Instellingen
+
+### App Store (Polish)
+
+Oskarżony może teraz opowiedzieć swoją wersję
+Zaproś ławę przysięgłych linkiem i poznaj wyrok
+Podaruj Pro znajomemu prosto z Ustawień
+
+### App Store (Swedish)
+
+Den åtalade kan nu berätta sin sida
+Bjud in en jury via länk och få deras dom
+Ge bort Pro till en vän från Inställningar
+
+### App Store (Turkish)
+
+Davalı artık kendi tarafını anlatabilir
+Jüriyi bağlantıyla çağırın, kararını alın
+Ayarlar'dan bir arkadaşınıza Pro hediye edin
+
+### App Store (Arabic)
+
+يمكن للمتهم الآن أن يروي قصته
+ادعُ المحلفين برابط واستلم حكمهم
+أهدِ Pro لصديق من الإعدادات
+
 ## 2026.52.1
 
 ### 앱스토어 (한국어)
