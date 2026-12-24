@@ -201,7 +201,12 @@ private struct ProPaywallView: View {
             VStack(spacing: 24) {
                 header
                 ComparisonTable()
-                plans
+                if pro.hasPro {
+                    Label("Pro를 쓰고 있어요", systemImage: "crown.fill")
+                        .font(.headline)
+                } else {
+                    plans
+                }
                 footer
             }
             .padding(20)
@@ -523,8 +528,10 @@ struct ProSettingsSection: View {
         Section {
             if pro.hasPro {
                 // 산 사람은 눌러서 내 회원 카드로 들어간다
-                LeeoPlanLink<FamilyCourtSpec> {
+                LeeoPlanLink<FamilyCourtSpec>(.familyCourtPro) {
                     Label("Pro를 쓰고 있어요", systemImage: "crown.fill")
+                } plans: {
+                    UnlockSheet(reason: .browse)
                 }
                 if pro.isGrandfathered, pro.purchasedProductIDs.isDisjoint(with: Pro.productIDs) {
                     Text("먼저 써 주신 가족이라 Pro가 평생 열려 있어요.")
@@ -623,5 +630,20 @@ private struct GiftRows: View {
                 Label(LeeoGiftText.redeemEntry, systemImage: "giftcard")
             }
         }
+    }
+}
+
+// MARK: - 회원 카드 화면에 넘길 지금 요금제 (→ LeeoPlanLink)
+
+private extension LeeoPlan {
+    /// 비교표에서 무료와 갈리는 줄.
+    static var familyCourtPro: LeeoPlan {
+        let unlimited = String(localized: "무제한", comment: "Paywall table: no limit")
+        return LeeoPlan(id: "pro", name: "Pro", features: [
+            .init(icon: ProLock.members.icon, title: String(localized: "가족 구성원", comment: "Paywall table row"), detail: unlimited),
+            .init(icon: ProLock.laws.icon, title: String(localized: "법전 조문", comment: "Paywall table row"), detail: unlimited),
+            .init(icon: ProLock.siri.icon, title: String(localized: "Siri · 단축어", comment: "Paywall table row")),
+            .init(icon: ProLock.courtName.icon, title: String(localized: "법원 이름 정하기", comment: "Paywall table row")),
+        ])
     }
 }
