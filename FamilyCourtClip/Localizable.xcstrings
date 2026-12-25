@@ -24,7 +24,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Jetzt erzählt: %@"
+            "value" : "Das sagt: %@"
           }
         },
         "el" : {
@@ -48,7 +48,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "¡Cuenta, %@!"
+            "value" : "%@: su versión"
           }
         },
         "fi" : {
@@ -60,7 +60,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Raconte, %@ !"
+            "value" : "%@ : sa version"
           }
         },
         "id" : {
@@ -72,7 +72,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Racconta, %@!"
+            "value" : "La versione dei fatti (%@)"
           }
         },
         "ja" : {
@@ -144,7 +144,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@的陳述"
+            "value" : "%@的說法"
           }
         }
       }
@@ -316,7 +316,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vælg og send. Din kendelse går tilbage til den, der kaldte dig ind."
+            "value" : "Vælg og send. Din kendelse går tilbage til den, der indkaldte dig."
           }
         },
         "de" : {
@@ -406,7 +406,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Выберите и отправьте: решение получит тот, кто вас позвал."
+            "value" : "Выбери и отправь: решение получит тот, кто тебя позвал."
           }
         },
         "sv" : {
@@ -555,7 +555,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Запрос наказания"
+            "value" : "Предложение о наказании"
           }
         },
         "sv" : {
@@ -704,7 +704,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ваше имя"
+            "value" : "Твоё имя"
           }
         },
         "sv" : {
@@ -859,7 +859,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Inte skyldig (bröt inte mot regeln)"
+            "value" : "Frikänd (bröt inte mot regeln)"
           }
         },
         "th" : {
@@ -1061,7 +1061,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "En kendelse fra juryen er kommet"
+            "value" : "Der er kommet en kendelse fra en nævning"
           }
         },
         "de" : {
@@ -1198,19 +1198,19 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "تم استدعاؤك لتكون محلَّفًا"
+            "value" : "تم استدعاؤك إلى هيئة المحلفين"
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Jsi povolán do poroty"
+            "value" : "Zveme tě do poroty"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Du er kaldt ind som nævning"
+            "value" : "Du er indkaldt som nævning"
           }
         },
         "de" : {
@@ -1264,7 +1264,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sei stato chiamato in giuria"
+            "value" : "Ti hanno chiamato in giuria"
           }
         },
         "ja" : {
@@ -1294,13 +1294,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Você foi chamado para o júri"
+            "value" : "Chamaram você para o júri"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Вас позвали в присяжные"
+            "value" : "Тебя позвали в присяжные"
           }
         },
         "sv" : {
@@ -1467,7 +1467,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dava içeriği"
+            "value" : "Olayın ayrıntıları"
           }
         },
         "vi" : {
@@ -1502,13 +1502,13 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Shovívavost (odpouštíme, protože lituje)"
+            "value" : "Odpuštění trestu (lituje toho)"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mildhed (fortryder, så tilgivet)"
+            "value" : "Slipper for straf (har fortrudt og er tilgivet)"
           }
         },
         "de" : {
@@ -1526,19 +1526,19 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Leniency (forgiven for being sorry)"
+            "value" : "Leniency (forgiven because they're sorry)"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Leniency (forgiven for being sorry)"
+            "value" : "Leniency (forgiven because they're sorry)"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Clemencia (arrepentido, se le perdona)"
+            "value" : "Clemencia (se arrepiente y se le perdona)"
           }
         },
         "fi" : {
@@ -1550,7 +1550,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Clémence (regrets, donc pardon)"
+            "value" : "Clémence (il y a des regrets, on pardonne)"
           }
         },
         "id" : {
@@ -1562,7 +1562,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Clemenza (è pentito, si perdona)"
+            "value" : "Perdono giudiziale (ha capito lo sbaglio, si perdona)"
           }
         },
         "ja" : {
@@ -1574,31 +1574,31 @@
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mildhet (tilgitt etter anger)"
+            "value" : "Slipper straff (angrer og er tilgitt)"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mildheid (spijt, dus vergeven)"
+            "value" : "Rechterlijk pardon (spijt, dus vergeven)"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Łagodny wymiar (wybaczamy, bo żałuje)"
+            "value" : "Darowanie kary (wybaczamy, bo żałuje)"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Clemência (se arrependeu e foi perdoado)"
+            "value" : "Perdão judicial (se arrependeu e foi perdoado)"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Снисхождение (прощаем за раскаяние)"
+            "value" : "Снисхождение (есть раскаяние, прощаем)"
           }
         },
         "sv" : {
@@ -1628,7 +1628,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "从轻处理（已经反省，予以原谅）"
+            "value" : "从宽处理（已经反省，予以原谅）"
           }
         },
         "zh-Hant" : {
@@ -1693,7 +1693,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Haaste"
+            "value" : "Valamieskutsu"
           }
         },
         "fr" : {
@@ -1711,7 +1711,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Citazione"
+            "value" : "Convocazione"
           }
         },
         "ja" : {
@@ -1729,7 +1729,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dagvaarding"
+            "value" : "Oproep"
           }
         },
         "pl" : {
@@ -1765,7 +1765,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Celpname"
+            "value" : "Çağrı kâğıdı"
           }
         },
         "vi" : {
@@ -1854,7 +1854,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dapatkan App"
+            "value" : "Dapatkan aplikasi"
           }
         },
         "it" : {
@@ -1979,7 +1979,7 @@
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Plaintiff"
+            "value" : "Claimant"
           }
         },
         "es" : {
@@ -2128,7 +2128,7 @@
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Plaintiff Wins (the Plaintiff is right)"
+            "value" : "Claimant Wins (the Claimant is right)"
           }
         },
         "es" : {
@@ -2146,7 +2146,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Demandeur gagne (le demandeur a raison)"
+            "value" : "Le demandeur gagne (il a raison)"
           }
         },
         "id" : {
@@ -2331,7 +2331,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Żądanie"
+            "value" : "O co proszę"
           }
         },
         "pt-BR" : {
@@ -2587,7 +2587,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Avaa ystävän lähettämä haastelinkki, niin näet tapauksen tässä."
+            "value" : "Avaa ystävän lähettämä kutsulinkki, niin näet asian tässä."
           }
         },
         "fr" : {
@@ -2599,13 +2599,13 @@
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Buka tautan surat panggilan dari temanmu untuk melihat kasusnya di sini."
+            "value" : "Buka tautan surat panggilan dari temanmu untuk melihat perkaranya di sini."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apri il link di citazione ricevuto per vedere qui il caso."
+            "value" : "Apri il link della convocazione che hai ricevuto per vedere qui il caso."
           }
         },
         "ja" : {
@@ -2623,7 +2623,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Open een dagvaardingslink van een vriend om de zaak hier te zien."
+            "value" : "Open een oproeplink van een vriend om de zaak hier te zien."
           }
         },
         "pl" : {
@@ -2641,13 +2641,13 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Откройте ссылку-повестку от друга, и дело появится здесь."
+            "value" : "Открой ссылку-повестку от друга, и дело появится здесь."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Öppna en kallelselänk från en vän för att se fallet här."
+            "value" : "Öppna en kallelselänk från en vän för att se målet här."
           }
         },
         "th" : {
@@ -2659,13 +2659,13 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bir arkadaşının gönderdiği celpname bağlantısını aç, dava burada görünsün."
+            "value" : "Bir arkadaşının gönderdiği çağrı kâğıdı bağlantısını aç, dava burada görünsün."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mở liên kết triệu tập bạn bè gửi để xem vụ việc tại đây."
+            "value" : "Mở liên kết giấy triệu tập do bạn bè gửi để xem vụ việc tại đây."
           }
         },
         "zh-Hans" : {
@@ -2849,7 +2849,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sagsøgt"
+            "value" : "Sagsøgte"
           }
         },
         "de" : {
@@ -3040,7 +3040,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Défendeur gagne (le défendeur a raison)"
+            "value" : "Le défendeur gagne (il a raison)"
           }
         },
         "id" : {
@@ -3147,7 +3147,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tiltalt"
+            "value" : "Tiltalte"
           }
         },
         "de" : {
@@ -3350,7 +3350,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Conciliazione (un po’ di ragione a tutti)"
+            "value" : "Conciliazione (tutti e due cedono un po’)"
           }
         },
         "ja" : {

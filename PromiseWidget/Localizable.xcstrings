@@ -120,7 +120,7 @@
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "สัญญาที่ต้องทำ"
+            "value": "สัญญาที่ต้องทำตาม"
           }
         },
         "tr": {
@@ -344,7 +344,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Enumera las promesas y sanciones de los veredictos que aún no se han cumplido."
+            "value": "Enumera las promesas y sanciones de las sentencias que aún no se han cumplido."
           }
         },
         "fi": {
@@ -368,7 +368,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Elenca le promesse e le sanzioni dei verdetti non ancora mantenute."
+            "value": "Elenca le promesse e le sanzioni decise nelle sentenze e non ancora mantenute."
           }
         },
         "ja": {
@@ -398,7 +398,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lista as promessas e castigos dos vereditos que ainda não foram cumpridos."
+            "value": "Lista as promessas e penas das sentenças que ainda não foram cumpridas."
           }
         },
         "ru": {
