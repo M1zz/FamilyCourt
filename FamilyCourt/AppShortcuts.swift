@@ -305,6 +305,7 @@ struct FamilyCourtShortcuts: AppShortcutsProvider {
         AppShortcut(
             intent: FileCivilCaseIntent(),
             phrases: [
+                "\(.applicationName) 억울한 일 접수해 줘",
                 "\(.applicationName) 재판 신청",
                 "\(.applicationName)에서 억울한 일 접수"
             ],
@@ -314,6 +315,7 @@ struct FamilyCourtShortcuts: AppShortcutsProvider {
         AppShortcut(
             intent: FileCriminalCaseIntent(),
             phrases: [
+                "\(.applicationName) 약속 어긴 일 신고할래",
                 "\(.applicationName) 약속 어김 신고",
                 "\(.applicationName)에서 법 어긴 일 신고"
             ],
@@ -323,6 +325,7 @@ struct FamilyCourtShortcuts: AppShortcutsProvider {
         AppShortcut(
             intent: WaitingCasesIntent(),
             phrases: [
+                "\(.applicationName) 앱에 기다리는 재판 몇 개야",
                 "\(.applicationName) 기다리는 재판 있어",
                 "\(.applicationName)에 재판 몇 개 남았어"
             ],
@@ -332,6 +335,7 @@ struct FamilyCourtShortcuts: AppShortcutsProvider {
         AppShortcut(
             intent: PendingPromisesIntent(),
             phrases: [
+                "\(.applicationName) 앱에서 남은 약속 알려 줘",
                 "\(.applicationName) 지킬 약속 알려줘",
                 "\(.applicationName)에서 안 지킨 약속 뭐야"
             ],
@@ -341,6 +345,7 @@ struct FamilyCourtShortcuts: AppShortcutsProvider {
         AppShortcut(
             intent: KeepPromiseIntent(),
             phrases: [
+                "\(.applicationName) 앱에 약속 지켰다고 표시해 줘",
                 "\(.applicationName)에서 \(\.$target) 약속 지켰어",
                 "\(.applicationName)에서 약속 지켰어"
             ],
@@ -350,6 +355,7 @@ struct FamilyCourtShortcuts: AppShortcutsProvider {
         AppShortcut(
             intent: OpenSummonsIntent(),
             phrases: [
+                "\(.applicationName) 앱에서 기다리는 재판 보여 줘",
                 "\(.applicationName) 기다리는 재판 보기",
                 "\(.applicationName)에서 소환 확인"
             ],
@@ -359,6 +365,7 @@ struct FamilyCourtShortcuts: AppShortcutsProvider {
         AppShortcut(
             intent: OpenCaseIntent(),
             phrases: [
+                "\(.applicationName) 앱에서 \(\.$target) 보여 줘",
                 "\(.applicationName)에서 \(\.$target) 열어줘"
             ],
             shortTitle: "사건 열기",
