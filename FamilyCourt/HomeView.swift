@@ -8,6 +8,7 @@ enum HomeDest: Hashable {
     case summons
     case archive
     case learn
+    case promiseReview
 }
 
 extension HomeDest {
@@ -19,6 +20,7 @@ extension HomeDest {
         case .summons: SummonsView()
         case .archive: ArchiveView()
         case .learn: LearnView()
+        case .promiseReview: PromiseReviewView()
         }
     }
 }
@@ -360,12 +362,28 @@ struct SummonsView: View {
 
 struct ArchiveView: View {
     @EnvironmentObject var store: Store
+    @EnvironmentObject private var pro: LeeoStore
+    @State private var lock: ProLock?
 
     var body: some View {
         CourtList {
             if store.doneCases.isEmpty {
                 EmptyNotice(emoji: "📚", text: String(localized: "아직 끝난 사건이 없어요."))
             } else {
+                // 약속 돌아보기 (Pro). 약속을 한 번이라도 정한 집에만 보인다.
+                if store.data.promiseTally.total > 0 {
+                    Section {
+                        if pro.limits.allows(Pro.Gate.promiseReview) {
+                            NavigationLink(value: HomeDest.promiseReview) {
+                                PromiseReviewEntry(tally: store.data.promiseTally, locked: false)
+                            }
+                        } else {
+                            Button { lock = .promiseReview } label: {
+                                PromiseReviewEntry(tally: store.data.promiseTally, locked: true)
+                            }
+                        }
+                    }
+                }
                 Section {
                     ForEach(store.doneCases) { c in
                         NavigationLink(value: HomeDest.caseDetail(c.id)) {
@@ -376,6 +394,7 @@ struct ArchiveView: View {
             }
         }
         .navigationTitle("우리 집 판례")
+        .unlockSheet($lock)
     }
 }
 

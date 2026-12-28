@@ -3,6 +3,158 @@
 App Store 의 "이 버전의 새로운 기능" 에 그대로 올라가는 글이다.
 평문만 쓴다. 한 줄에 한 문장, 3~5줄, 한 줄 40자 이내.
 
+## 2026.53.1
+
+### 앱스토어 (한국어)
+
+Pro에 약속 돌아보기가 새로 생겼어요
+누가 약속을 얼마나 지켰는지 한눈에 봐요
+법전이 꽉 차면 자리 내는 법을 알려 줘요
+
+### App Store (en)
+
+New in Pro: Promise Review
+See who kept their promises at a glance
+Law book full? See how to make room
+
+### App Store (en-GB)
+
+New in Pro: Promise Review
+See who kept their promises at a glance
+Law book full? See how to make room
+
+### App Store (ja)
+
+Proに「約束のふり返り」が加わりました
+だれがどれだけ約束を守れたかひと目でわかります
+法律書がいっぱいのとき、空け方を案内します
+
+### App Store (zh-Hans)
+
+Pro 新增“约定回顾”
+一眼看到谁遵守了多少约定
+法典满了会提示如何腾出位置
+
+### App Store (zh-Hant)
+
+Pro 新增「約定回顧」
+一眼看到誰遵守了多少約定
+法典滿了會提示如何騰出位置
+
+### App Store (Russian)
+
+Новое в Pro: обзор обещаний
+Сразу видно, кто держит обещания
+Кодекс заполнен? Подскажем, как быть
+
+### App Store (Spanish)
+
+Nuevo en Pro: Repaso de promesas
+Mira de un vistazo quién cumple
+¿Leyes al límite? Mira cómo hacer sitio
+
+### App Store (German)
+
+Neu in Pro: Rückblick auf Versprechen
+Seht sofort, wer Versprechen hält
+Gesetzbuch voll? So schafft ihr Platz
+
+### App Store (French)
+
+Nouveau dans Pro : Bilan des promesses
+Voyez vite qui tient ses promesses
+Code plein ? Voici comment faire place
+
+### App Store (Italian)
+
+Novità in Pro: Riepilogo delle promesse
+Vedi subito chi mantiene le promesse
+Codice pieno? Ecco come fare spazio
+
+### App Store (pt-BR)
+
+Novo no Pro: Revisão das promessas
+Veja de relance quem cumpre as promessas
+Leis no limite? Veja como abrir espaço
+
+### App Store (Thai)
+
+ใหม่ใน Pro: ทบทวนคำสัญญา
+ดูได้ทันทีว่าใครทำตามสัญญาแค่ไหน
+กฎเต็มแล้ว? บอกวิธีเพิ่มที่ว่าง
+
+### App Store (Vietnamese)
+
+Mới trong Pro: Nhìn lại lời hứa
+Xem ngay ai giữ lời hứa tốt đến đâu
+Bộ luật đầy? Xem cách tạo chỗ trống
+
+### App Store (Czech)
+
+Nově v Pro: Ohlédnutí za sliby
+Hned vidíte, kdo sliby dodržuje
+Plný zákoník? Poradíme, jak udělat místo
+
+### App Store (Danish)
+
+Nyt i Pro: Tilbageblik på løfter
+Se med ét blik, hvem der holder løfter
+Fuld lovbog? Se, hvordan I får plads
+
+### App Store (Greek)
+
+Νέο στο Pro: Ανασκόπηση υποσχέσεων
+Δείτε αμέσως ποιος κρατά τις υποσχέσεις
+Γεμάτος κώδικας; Δείτε πώς αδειάζει θέση
+
+### App Store (Finnish)
+
+Uutta Prossa: Lupausten kertaus
+Näe heti, kuka pitää lupauksensa
+Lakikirja täynnä? Näin teet tilaa
+
+### App Store (Indonesian)
+
+Baru di Pro: Tinjauan janji
+Lihat sekilas siapa yang menepati janji
+Kitab Hukum penuh? Ini cara beri ruang
+
+### App Store (Norwegian Bokmål)
+
+Nytt i Pro: Tilbakeblikk på løfter
+Se raskt hvem som holder løftene
+Full lovbok? Se hvordan dere får plass
+
+### App Store (Dutch)
+
+Nieuw in Pro: Terugblik op beloftes
+Zie meteen wie zijn beloftes nakomt
+Wetboek vol? Zie hoe je ruimte maakt
+
+### App Store (Polish)
+
+Nowość w Pro: Przegląd obietnic
+Od razu widać, kto dotrzymuje obietnic
+Pełny kodeks? Zobacz, jak zrobić miejsce
+
+### App Store (Swedish)
+
+Nytt i Pro: Tillbakablick på löften
+Se direkt vem som håller sina löften
+Full lagbok? Se hur ni gör plats
+
+### App Store (Turkish)
+
+Pro'da yeni: Sözlere geri bakış
+Kimin sözünü tuttuğunu bir bakışta görün
+Kanunlar doldu mu? Yer açmayı gösterir
+
+### App Store (Arabic)
+
+جديد في Pro: مراجعة الوعود
+اعرفوا بنظرة واحدة من يفي بوعوده
+امتلأت القوانين؟ نوضّح كيف تفسحون مكانًا
+
 ## 2026.52.2
 
 ### 앱스토어 (한국어)

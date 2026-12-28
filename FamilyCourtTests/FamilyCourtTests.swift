@@ -197,6 +197,41 @@ final class PendingPromiseTests: XCTestCase {
     }
 }
 
+/// 약속 돌아보기: 약속이 있는 판결만 세고, 식구(피고)마다 오래된 약속부터 지켰는지를 세운다.
+final class PromiseReviewTests: XCTestCase {
+    private func court(_ accused: String, penalty: String?, done: Bool = false) -> CourtCase {
+        CourtCase(id: UUID().uuidString, caseNo: "", type: .civil, title: "과자", desc: "", want: "", lawIds: [],
+                  roles: Roles(judge: "", accuser: "", accused: accused, lawyer: "", clerk: ""),
+                  status: penalty == nil ? .waiting : .decided, createdAt: "",
+                  verdict: penalty.map { Verdict(result: "원고 승소", text: "", penalty: $0, penaltyDone: done, decidedAt: "", judge: "") })
+    }
+
+    func testTallyCountsOnlyVerdictsWithAPromise() {
+        var state = AppState()
+        state.members = [Member(id: "a", name: "하나", emoji: "🐰"), Member(id: "b", name: "두리", emoji: "🐻")]
+        // cases 는 새 사건이 맨 앞이다
+        state.cases = [court("b", penalty: "설거지", done: true),
+                       court("a", penalty: "  "),              // 빈 약속은 세지 않는다
+                       court("a", penalty: "사과하기"),
+                       court("gone", penalty: "정리하기", done: true),   // 등록부에서 지운 식구
+                       court("a", penalty: nil),               // 판결 전
+                       court("a", penalty: "장난감 돌려주기", done: true)]
+
+        XCTAssertEqual(state.promiseTally.total, 4)
+        XCTAssertEqual(state.promiseTally.kept, 3)
+
+        let rows = state.promiseTallyByMember
+        XCTAssertEqual(rows.map(\.id), ["a", "b", "gone"])            // 등록부 차례, 지운 식구는 끝
+        XCTAssertEqual(rows[0].tally.marks, [true, false])            // 오래된 약속부터
+        XCTAssertEqual(rows[1].tally.marks, [true])
+    }
+
+    func testNoPromisesMeansEmptyTally() {
+        XCTAssertEqual(AppState().promiseTally, PromiseTally())
+        XCTAssertTrue(AppState().promiseTallyByMember.isEmpty)
+    }
+}
+
 /// 약속 날짜 알림 — 지키지 않았고 날짜가 아직 안 지난 약속만, 가까운 날부터 건다.
 final class PromiseReminderTests: XCTestCase {
     private func courtCase(_ id: String, penalty: String, done: Bool = false, at: Date?) throws -> CourtCase {

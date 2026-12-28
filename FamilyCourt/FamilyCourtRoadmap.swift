@@ -74,6 +74,11 @@ extension FamilyCourtSpec {
         .init(id: "autosave", status: .planned,
               title: NSLocalizedString("쓰던 소송 이어서 쓰기", comment: "Roadmap item: keep a half-written filing"),
               detail: NSLocalizedString("소송을 접수하다 앱이 꺼져도 쓰던 내용이 남아 있어요.", comment: "Roadmap item detail: keep a half-written filing")),
+        // Pro 가 "더 많이" 뿐이라 살 이유가 얇았다. 재판을 더 잘하게 해 주는 첫 Pro 기능 (2026-12-28, → PromiseReviewView.swift).
+        // 배포 준비 때 `.shipped("버전")` 으로 옮긴다.
+        .init(id: "pro.promise-review", status: .building,
+              title: NSLocalizedString("약속 돌아보기", comment: "Roadmap item: look back at how promises from verdicts were kept (Pro feature)"),
+              detail: NSLocalizedString("판결에서 정한 약속을 누가 얼마나 지켰는지 한눈에 돌아봐요. Pro에서 열려요.", comment: "Roadmap item detail: promise review (Pro feature)")),
     ]}
 }
 

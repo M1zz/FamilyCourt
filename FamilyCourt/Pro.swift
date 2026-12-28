@@ -66,11 +66,13 @@ enum Pro {
         static let laws = "laws"
         static let siri = "siri"
         static let courtName = "courtName"
+        /// 약속 돌아보기 화면. 지켰다고 체크하는 일은 잠그지 않는다.
+        static let promiseReview = "promiseReview"
     }
 
     static let gatePolicy = LeeoGatePolicy(
         freeLimits: [Gate.members: freeMembers, Gate.laws: freeLaws],
-        proOnly: [Gate.siri, Gate.courtName]
+        proOnly: [Gate.siri, Gate.courtName, Gate.promiseReview]
     )
 
     // MARK: - 먼저 써 준 가족
@@ -142,7 +144,7 @@ extension LeeoStore {
 
 /// 페이월이 뜬 까닭. 어른 확인 화면의 그림과 페이월 첫 줄이 여기서 온다.
 enum ProLock: String, Identifiable {
-    case members, laws, siri, courtName
+    case members, laws, siri, courtName, promiseReview
     /// 설정 · 판결 화면에서 스스로 열어 본 것
     case browse
     /// 구독 중인 사람의 구독 졸업 평생가
@@ -156,6 +158,7 @@ enum ProLock: String, Identifiable {
         case .laws: "book.closed.fill"
         case .siri: "mic.fill"
         case .courtName: "building.columns.fill"
+        case .promiseReview: "checklist"
         case .browse: "crown.fill"
         case .graduate: "graduationcap.fill"
         }
@@ -176,7 +179,22 @@ enum ProLock: String, Identifiable {
         case .courtName:
             String(localized: "우리 집 법원 이름은 Pro에서 정할 수 있어요.",
                    comment: "Paywall reason: naming the court is Pro")
+        case .promiseReview:
+            String(localized: "약속 돌아보기는 Pro에서 열려요. 약속을 지켰다고 체크하는 건 언제나 무료예요.",
+                   comment: "Paywall reason: the promise review screen is Pro, ticking a promise as kept stays free")
         case .browse, .graduate:
+            nil
+        }
+    }
+
+    /// 돈을 내지 않고 계속 쓰는 길. 없으면 nil.
+    /// 법은 지금 조문 수로 세므로(`Gate.laws`) 하나를 없애면 새 법을 만들 수 있다. 식구를 지우라고는 권하지 않는다.
+    var freeWay: String? {
+        switch self {
+        case .laws:
+            String(localized: "쓰지 않는 법을 없애면 그 자리에 새 법을 만들 수 있어요.",
+                   locale: .app, comment: "Paywall, under the house law limit message: the free way out is to delete a rule you no longer use")
+        default:
             nil
         }
     }
