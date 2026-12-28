@@ -244,6 +244,12 @@ private struct ProPaywallView: View {
                     .font(.body.weight(.semibold))
                     .multilineTextAlignment(.center)
             }
+            // 돈을 내지 않고 계속 쓰는 길이 있으면 함께 말한다.
+            if let freeWay = reason.freeWay {
+                Text(freeWay)
+                    .font(.body)
+                    .multilineTextAlignment(.center)
+            }
             Text("재판은 언제나 무료예요. 식구가 많고 법이 많은 집을 위한 Pro를 연 구독이나 평생으로 고르세요.")
                 .foregroundStyle(.subInk)
                 .multilineTextAlignment(.center)
@@ -456,6 +462,7 @@ private struct ComparisonTable: View {
              .text(String(localized: "\(Pro.freeMembers)명", locale: .app, comment: "Paywall table: free member limit. %lld = count")), .text(unlimited)),
             (String(localized: "법전 조문", comment: "Paywall table row"),
              .text(String(localized: "\(Pro.freeLaws)조", locale: .app, comment: "Paywall table: free law limit. %lld = count")), .text(unlimited)),
+            (String(localized: "약속 돌아보기", comment: "Paywall table row"), .no, .yes),
             (String(localized: "Siri · 단축어", comment: "Paywall table row"), .no, .yes),
             (String(localized: "법원 이름 정하기", comment: "Paywall table row"), .no, .yes),
         ]
@@ -642,6 +649,7 @@ private extension LeeoPlan {
         return LeeoPlan(id: "pro", name: "Pro", features: [
             .init(icon: ProLock.members.icon, title: String(localized: "가족 구성원", comment: "Paywall table row"), detail: unlimited),
             .init(icon: ProLock.laws.icon, title: String(localized: "법전 조문", comment: "Paywall table row"), detail: unlimited),
+            .init(icon: ProLock.promiseReview.icon, title: String(localized: "약속 돌아보기", comment: "Paywall table row")),
             .init(icon: ProLock.siri.icon, title: String(localized: "Siri · 단축어", comment: "Paywall table row")),
             .init(icon: ProLock.courtName.icon, title: String(localized: "법원 이름 정하기", comment: "Paywall table row")),
         ])

@@ -13,7 +13,7 @@ enum FamilyCourtSpec: LeeoAppSpec {
         marketingURL: URL(string: "https://m1zz.github.io/FamilyCourt/")!
     )
 
-    /// 무료 · Pro 두 칸. 재판은 언제나 무료, 큰 가족과 긴 법전 · Siri · 법원 이름이 Pro 다 (→ Pro.swift).
+    /// 무료 · Pro 두 칸. 재판은 언제나 무료, 큰 가족과 긴 법전 · 약속 돌아보기 · Siri · 법원 이름이 Pro 다 (→ Pro.swift).
     /// Pro 는 주 · 월 · 연 구독(한 구독 그룹)과 평생, 구독자에게만 보이는 구독 졸업 평생.
     static let monetization = LeeoMonetization.freemiumSubscription(
         LeeoSubscriptionConfig(

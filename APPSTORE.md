@@ -57,7 +57,7 @@ https://m1zz.github.io/FamilyCourt/
 쉬운 말, 기본, 법정 용어 세 가지 단계로 화면의 말을 바꿀 수 있어 유치원생부터 초등학생까지 함께 쓸 수 있습니다.
 
 판례와 법원 공부
-끝난 사건은 판례로 쌓이고, 법원 공부하기에서 판사, 원고, 검사, 변호인이 하는 일과 재판 순서를 배울 수 있습니다.
+끝난 사건은 판례로 쌓이고, 법원 공부하기에서 판사, 원고, 검사, 변호인이 하는 일과 재판 순서를 배울 수 있습니다. Pro에서는 약속 돌아보기로 누가 약속을 얼마나 지켰는지 한눈에 볼 수 있습니다.
 
 모든 기록은 이 기기 안에 저장되며 계정이 필요 없습니다. 기록 파일로 내보내고 다시 불러올 수 있습니다.
 
@@ -123,7 +123,7 @@ Words that fit your child's age
 Switch the wording between three levels, Simple, Standard and Courtroom, so everyone from kindergarteners to older kids can play along.
 
 Past cases and court lessons
-Finished cases are kept as precedents, and the Learn about Court section explains what judges, plaintiffs, prosecutors and counsel do and how a trial runs.
+Finished cases are kept as precedents, and the Learn about Court section explains what judges, plaintiffs, prosecutors and counsel do and how a trial runs. With Pro, Promise Review shows at a glance how well everyone has kept their promises.
 
 All records stay on this device and no account is needed. You can export your records to a file and import them again later.
 
@@ -189,7 +189,7 @@ Words that fit your child's age
 Switch the wording between three levels, Simple, Standard and Courtroom, so everyone from nursery-age children to older ones can play along.
 
 Past cases and court lessons
-Finished cases are kept as precedents, and the Learn about Court section explains what judges, plaintiffs, prosecutors and counsel do and how a trial runs.
+Finished cases are kept as precedents, and the Learn about Court section explains what judges, plaintiffs, prosecutors and counsel do and how a trial runs. With Pro, Promise Review shows at a glance how well everyone has kept their promises.
 
 All records stay on this device and no account is needed. You can export your records to a file and import them again later.
 
@@ -255,7 +255,7 @@ https://m1zz.github.io/FamilyCourt/ja/
 やさしい言葉、ふつう、法廷用語の3段階で画面の言葉を切り替えられるので、幼児から小学生まで一緒に遊べます。
 
 判例と裁判所の勉強
-終わった事件は判例としてたまり、「裁判所を学ぼう」で、裁判官・原告・検察官・弁護人の仕事や裁判の流れを学べます。
+終わった事件は判例としてたまり、「裁判所を学ぼう」で、裁判官・原告・検察官・弁護人の仕事や裁判の流れを学べます。Proでは「約束のふり返り」で、だれがどれだけ約束を守れたかをひと目で確認できます。
 
 記録はすべてこの端末に保存され、アカウントは不要です。記録はファイルに書き出して、あとから読み込めます。
 
@@ -321,7 +321,7 @@ https://m1zz.github.io/FamilyCourt/zh-Hans/
 界面用语可以在简单、标准、法庭用语三个级别之间切换，从幼儿园小朋友到小学生都能一起玩。
 
 判例与法院知识
-结案的案子会作为判例保存下来，“了解法院”里介绍了法官、原告、检察官和辩护人的职责，以及庭审的流程。
+结案的案子会作为判例保存下来，“了解法院”里介绍了法官、原告、检察官和辩护人的职责，以及庭审的流程。开通 Pro 后，可在“约定回顾”中一眼看到每个人遵守约定的情况。
 
 所有记录都保存在这台设备上，无需账号。记录可以导出为文件，以后再导入。
 
@@ -387,7 +387,7 @@ https://m1zz.github.io/FamilyCourt/zh-Hant/
 介面用語可以在簡單、標準、法庭用語三個等級之間切換，從幼兒園小朋友到小學生都能一起玩。
 
 判例與法院知識
-結案的案件會作為判例保存下來，「認識法院」裡介紹了法官、原告、檢察官和辯護人的職責，以及庭審的流程。
+結案的案件會作為判例保存下來，「認識法院」裡介紹了法官、原告、檢察官和辯護人的職責，以及庭審的流程。升級 Pro 後，可在「約定回顧」中一眼看到每個人遵守約定的情況。
 
 所有紀錄都儲存在這台裝置上，不需要帳號。紀錄可以匯出成檔案，之後再匯入。
 
@@ -453,7 +453,7 @@ https://m1zz.github.io/FamilyCourt/ru/
 Переключайте стиль текста между тремя уровнями — «Простой», «Обычный» и «Судебный», чтобы играть могли и дошколята, и школьники.
 
 Прошлые дела и уроки о суде
-Завершённые дела сохраняются как прецеденты, а в разделе «Узнать о суде» объясняется, что делают судья, истец, прокурор и защитник и как проходит заседание.
+Завершённые дела сохраняются как прецеденты, а в разделе «Узнать о суде» объясняется, что делают судья, истец, прокурор и защитник и как проходит заседание. С Pro в разделе «Обзор обещаний» сразу видно, кто и как держит обещания.
 
 Все записи хранятся на этом устройстве, учётная запись не нужна. Записи можно выгрузить в файл и позже загрузить обратно.
 
@@ -519,7 +519,7 @@ Palabras a la medida de la edad
 Cambia el lenguaje entre tres niveles, Sencillo, Estándar y Tribunal, para que jueguen todos, desde los más pequeños hasta los mayores.
 
 Casos anteriores y lecciones sobre los tribunales
-Los casos terminados se guardan como precedentes, y la sección Conoce el tribunal explica qué hacen jueces, demandantes, fiscales y abogados y cómo transcurre un juicio.
+Los casos terminados se guardan como precedentes, y la sección Conoce el tribunal explica qué hacen jueces, demandantes, fiscales y abogados y cómo transcurre un juicio. Con Pro, Repaso de promesas muestra de un vistazo cómo cumple cada uno sus promesas.
 
 Todos los registros se quedan en este dispositivo y no hace falta cuenta. Puedes exportar tus registros a un archivo e importarlos de nuevo más adelante.
 
@@ -585,7 +585,7 @@ Worte passend zum Alter
 Stelle die Sprache auf drei Stufen um, Einfach, Standard und Gerichtssaal, damit vom Kindergartenkind bis zum älteren Kind alle mitspielen können.
 
 Frühere Fälle und Gerichtskunde
-Abgeschlossene Fälle bleiben als Präzedenzfälle erhalten, und der Bereich „Das Gericht kennenlernen“ erklärt, was Richter, Kläger, Staatsanwälte und Verteidiger tun und wie ein Prozess abläuft.
+Abgeschlossene Fälle bleiben als Präzedenzfälle erhalten, und der Bereich „Das Gericht kennenlernen“ erklärt, was Richter, Kläger, Staatsanwälte und Verteidiger tun und wie ein Prozess abläuft. Mit Pro zeigt der Rückblick auf Versprechen auf einen Blick, wie gut alle ihre Versprechen halten.
 
 Alle Protokolle bleiben auf diesem Gerät, ein Konto ist nicht nötig. Du kannst deine Protokolle in eine Datei exportieren und später wieder importieren.
 
@@ -651,7 +651,7 @@ Des mots adaptés à l’âge de l’enfant
 Passez le vocabulaire d’un niveau à l’autre, Simple, Standard et Tribunal, pour que chacun joue, de la maternelle aux plus grands.
 
 Anciennes affaires et leçons sur la justice
-Les affaires terminées sont conservées comme précédents, et la rubrique Découvrir le tribunal explique ce que font juges, demandeurs, procureurs et avocats et comment se déroule un procès.
+Les affaires terminées sont conservées comme précédents, et la rubrique Découvrir le tribunal explique ce que font juges, demandeurs, procureurs et avocats et comment se déroule un procès. Avec Pro, le Bilan des promesses montre d’un coup d’œil qui tient ses promesses.
 
 Toutes les données restent sur cet appareil et aucun compte n’est nécessaire. Vous pouvez exporter vos données dans un fichier et les réimporter plus tard.
 
@@ -717,7 +717,7 @@ Parole adatte all’età
 Cambia il linguaggio tra tre livelli, Semplice, Standard e Tribunale, così possono giocare tutti, dai più piccoli ai più grandi.
 
 Casi passati e lezioni sul tribunale
-I casi conclusi restano come precedenti, e la sezione Scopri il tribunale spiega cosa fanno giudici, attori, pubblici ministeri e difensori e come si svolge un processo.
+I casi conclusi restano come precedenti, e la sezione Scopri il tribunale spiega cosa fanno giudici, attori, pubblici ministeri e difensori e come si svolge un processo. Con Pro, il Riepilogo delle promesse mostra a colpo d’occhio come ognuno mantiene le promesse.
 
 Tutti i dati restano su questo dispositivo e non serve alcun account. Puoi esportare i dati in un file e importarli di nuovo in seguito.
 
@@ -783,7 +783,7 @@ Palavras na medida da idade
 Troque a linguagem entre três níveis, Simples, Padrão e Tribunal, para que todos joguem, dos pequenos aos maiores.
 
 Casos anteriores e aulas sobre o tribunal
-Os casos encerrados ficam guardados como precedentes, e a seção Conheça o Tribunal explica o que fazem juízes, autores, promotores e defensores e como funciona um julgamento.
+Os casos encerrados ficam guardados como precedentes, e a seção Conheça o Tribunal explica o que fazem juízes, autores, promotores e defensores e como funciona um julgamento. Com o Pro, a Revisão das promessas mostra de relance como cada um cumpre suas promessas.
 
 Todos os registros ficam neste dispositivo e não é preciso conta. Você pode exportar seus registros para um arquivo e importá-los de novo depois.
 
@@ -849,7 +849,7 @@ https://m1zz.github.io/FamilyCourt/th/
 สลับภาษาในแอปได้สามระดับ คือ ง่าย มาตรฐาน และภาษาศาล เล่นด้วยกันได้ตั้งแต่เด็กอนุบาลถึงเด็กโต
 
 คดีเก่าและบทเรียนเรื่องศาล
-คดีที่จบแล้วเก็บไว้เป็นคดีตัวอย่าง และส่วนเรียนรู้เรื่องศาลอธิบายหน้าที่ของผู้พิพากษา โจทก์ อัยการ ทนายความ และขั้นตอนการพิจารณาคดี
+คดีที่จบแล้วเก็บไว้เป็นคดีตัวอย่าง และส่วนเรียนรู้เรื่องศาลอธิบายหน้าที่ของผู้พิพากษา โจทก์ อัยการ ทนายความ และขั้นตอนการพิจารณาคดี เมื่อใช้ Pro หน้า “ทบทวนคำสัญญา” จะแสดงให้เห็นทันทีว่าแต่ละคนทำตามสัญญาได้ดีแค่ไหน
 
 ข้อมูลทั้งหมดอยู่ในอุปกรณ์เครื่องนี้ ไม่ต้องมีบัญชี ส่งออกข้อมูลเป็นไฟล์และนำเข้ามาใหม่ภายหลังได้
 
@@ -915,7 +915,7 @@ Lời lẽ hợp với độ tuổi
 Chuyển cách diễn đạt giữa ba mức Đơn giản, Tiêu chuẩn và Tòa án, để từ bé mẫu giáo đến các bạn lớn hơn đều chơi được.
 
 Vụ án cũ và bài học về tòa án
-Các vụ đã xong được lưu thành án lệ, và mục Tìm hiểu về tòa án giải thích thẩm phán, nguyên đơn, công tố viên và luật sư làm gì cũng như một phiên tòa diễn ra thế nào.
+Các vụ đã xong được lưu thành án lệ, và mục Tìm hiểu về tòa án giải thích thẩm phán, nguyên đơn, công tố viên và luật sư làm gì cũng như một phiên tòa diễn ra thế nào. Với Pro, mục Nhìn lại lời hứa cho thấy ngay mỗi người giữ lời hứa tốt đến đâu.
 
 Mọi hồ sơ đều nằm trên thiết bị này và không cần tài khoản. Bạn có thể xuất hồ sơ ra tệp và nhập lại sau.
 
@@ -981,7 +981,7 @@ Slova podle věku dítěte
 Přepínejte jazyk mezi třemi úrovněmi, Jednoduchá, Standardní a Soudní, aby si mohli hrát všichni od předškoláků po starší děti.
 
 Dřívější případy a lekce o soudu
-Uzavřené případy se uchovávají jako precedenty a část Poznejte soud vysvětluje, co dělají soudci, žalobci, státní zástupci a obhájci a jak probíhá líčení.
+Uzavřené případy se uchovávají jako precedenty a část Poznejte soud vysvětluje, co dělají soudci, žalobci, státní zástupci a obhájci a jak probíhá líčení. S Pro vám Ohlédnutí za sliby na první pohled ukáže, jak kdo své sliby dodržuje.
 
 Všechny záznamy zůstávají v tomto zařízení a účet není potřeba. Záznamy můžete exportovat do souboru a později znovu importovat.
 
@@ -1047,7 +1047,7 @@ Ord, der passer til barnets alder
 Skift sproget mellem tre niveauer, Enkelt, Standard og Retssal, så alle fra børnehavebørn til større børn kan være med.
 
 Tidligere sager og lektioner om retten
-Afsluttede sager gemmes som præcedens, og afsnittet Lær om retten forklarer, hvad dommere, sagsøgere, anklagere og forsvarere gør, og hvordan en retssag forløber.
+Afsluttede sager gemmes som præcedens, og afsnittet Lær om retten forklarer, hvad dommere, sagsøgere, anklagere og forsvarere gør, og hvordan en retssag forløber. Med Pro viser Tilbageblik på løfter med ét blik, hvor godt alle holder deres løfter.
 
 Alle optegnelser bliver på denne enhed, og ingen konto er nødvendig. Du kan eksportere dine optegnelser til en fil og importere dem igen senere.
 
@@ -1113,7 +1113,7 @@ https://m1zz.github.io/FamilyCourt/el/
 Αλλάξτε τη διατύπωση ανάμεσα σε τρία επίπεδα, Απλό, Βασικό και Δικαστικό, ώστε να παίζουν όλοι, από τα νήπια μέχρι τα μεγαλύτερα παιδιά.
 
 Παλαιότερες υποθέσεις και μαθήματα για το δικαστήριο
-Οι ολοκληρωμένες υποθέσεις φυλάσσονται ως νομολογία και η ενότητα Μάθε για το δικαστήριο εξηγεί τι κάνουν οι δικαστές, οι ενάγοντες, οι εισαγγελείς και οι συνήγοροι και πώς εξελίσσεται μια δίκη.
+Οι ολοκληρωμένες υποθέσεις φυλάσσονται ως νομολογία και η ενότητα Μάθε για το δικαστήριο εξηγεί τι κάνουν οι δικαστές, οι ενάγοντες, οι εισαγγελείς και οι συνήγοροι και πώς εξελίσσεται μια δίκη. Με το Pro, η Ανασκόπηση υποσχέσεων δείχνει με μια ματιά πόσο καλά κρατά ο καθένας τις υποσχέσεις του.
 
 Όλα τα αρχεία μένουν σε αυτή τη συσκευή και δεν χρειάζεται λογαριασμός. Μπορείτε να εξαγάγετε τα αρχεία σας σε αρχείο και να τα εισαγάγετε ξανά αργότερα.
 
@@ -1179,7 +1179,7 @@ Sanat lapsen ikään sopiviksi
 Vaihda sanamuoto kolmen tason välillä: Helppo, Perus ja Oikeussali, jotta kaikki päiväkoti-ikäisistä isompiin lapsiin voivat olla mukana.
 
 Aiemmat asiat ja oikeussalioppitunnit
-Päättyneet asiat tallentuvat ennakkotapauksiksi, ja Tutustu oikeuteen -osio kertoo, mitä tuomarit, kantajat, syyttäjät ja avustajat tekevät ja miten oikeudenkäynti etenee.
+Päättyneet asiat tallentuvat ennakkotapauksiksi, ja Tutustu oikeuteen -osio kertoo, mitä tuomarit, kantajat, syyttäjät ja avustajat tekevät ja miten oikeudenkäynti etenee. Prossa Lupausten kertaus näyttää yhdellä silmäyksellä, miten hyvin kukin pitää lupauksensa.
 
 Kaikki tiedot pysyvät tällä laitteella, eikä tiliä tarvita. Voit viedä tietosi tiedostoon ja tuoda ne myöhemmin takaisin.
 
@@ -1245,7 +1245,7 @@ Bahasa yang sesuai usia anak
 Ganti gaya bahasa di antara tiga tingkat, Sederhana, Standar, dan Ruang Sidang, supaya semua bisa ikut main, dari anak TK sampai yang lebih besar.
 
 Kasus lama dan pelajaran tentang pengadilan
-Kasus yang selesai disimpan sebagai yurisprudensi, dan bagian Kenali Pengadilan menjelaskan tugas hakim, penggugat, jaksa, dan pembela serta jalannya sidang.
+Kasus yang selesai disimpan sebagai yurisprudensi, dan bagian Kenali Pengadilan menjelaskan tugas hakim, penggugat, jaksa, dan pembela serta jalannya sidang. Dengan Pro, Tinjauan janji menunjukkan sekilas seberapa baik tiap orang menepati janjinya.
 
 Semua catatan tetap ada di perangkat ini dan tidak perlu akun. Anda bisa mengekspor catatan ke berkas dan mengimpornya lagi nanti.
 
@@ -1311,7 +1311,7 @@ Ord som passer barnets alder
 Bytt språket mellom tre nivåer, Enkelt, Standard og Rettssal, slik at alle fra barnehagebarn til større barn kan være med.
 
 Tidligere saker og leksjoner om retten
-Avsluttede saker lagres som presedens, og delen Lær om retten forklarer hva dommere, saksøkere, aktorer og forsvarere gjør, og hvordan en rettssak forløper.
+Avsluttede saker lagres som presedens, og delen Lær om retten forklarer hva dommere, saksøkere, aktorer og forsvarere gjør, og hvordan en rettssak forløper. Med Pro viser Tilbakeblikk på løfter med ett blikk hvor godt alle holder løftene sine.
 
 Alle oppføringer blir på denne enheten, og ingen konto trengs. Du kan eksportere oppføringene dine til en fil og importere dem igjen senere.
 
@@ -1377,7 +1377,7 @@ Woorden die passen bij de leeftijd van je kind
 Schakel de taal tussen drie niveaus: Eenvoudig, Standaard en Rechtszaal, zodat iedereen van kleuter tot ouder kind kan meedoen.
 
 Eerdere zaken en lessen over de rechtbank
-Afgeronde zaken blijven bewaard als jurisprudentie en het onderdeel Leer over de rechtbank legt uit wat rechters, eisers, officieren en raadslieden doen en hoe een rechtszaak verloopt.
+Afgeronde zaken blijven bewaard als jurisprudentie en het onderdeel Leer over de rechtbank legt uit wat rechters, eisers, officieren en raadslieden doen en hoe een rechtszaak verloopt. Met Pro laat Terugblik op beloftes in één oogopslag zien hoe goed iedereen zijn beloftes nakomt.
 
 Alle gegevens blijven op dit apparaat en een account is niet nodig. Je kunt je gegevens naar een bestand exporteren en later weer importeren.
 
@@ -1443,7 +1443,7 @@ Słowa dopasowane do wieku dziecka
 Przełączaj język między trzema poziomami: Prosty, Standardowy i Sądowy, żeby mogli bawić się wszyscy, od przedszkolaków po starsze dzieci.
 
 Dawne sprawy i lekcje o sądzie
-Zakończone sprawy są zachowywane jako precedensy, a dział Poznaj sąd wyjaśnia, co robią sędziowie, powodowie, prokuratorzy i obrońcy oraz jak przebiega proces.
+Zakończone sprawy są zachowywane jako precedensy, a dział Poznaj sąd wyjaśnia, co robią sędziowie, powodowie, prokuratorzy i obrońcy oraz jak przebiega proces. W Pro Przegląd obietnic od razu pokazuje, jak każdy dotrzymuje obietnic.
 
 Wszystkie zapisy zostają na tym urządzeniu i nie trzeba mieć konta. Możesz wyeksportować zapisy do pliku i później zaimportować je ponownie.
 
@@ -1509,7 +1509,7 @@ Ord som passar barnets ålder
 Växla språket mellan tre nivåer, Enkel, Standard och Rättssal, så att alla från förskolebarn till större barn kan vara med.
 
 Tidigare mål och lektioner om rätten
-Avslutade mål sparas som prejudikat, och avsnittet Lär dig om rätten förklarar vad domare, kärande, åklagare och försvarare gör och hur en rättegång går till.
+Avslutade mål sparas som prejudikat, och avsnittet Lär dig om rätten förklarar vad domare, kärande, åklagare och försvarare gör och hur en rättegång går till. Med Pro visar Tillbakablick på löften direkt hur väl alla håller sina löften.
 
 Alla uppgifter stannar på den här enheten och inget konto behövs. Du kan exportera dina uppgifter till en fil och importera dem igen senare.
 
@@ -1575,7 +1575,7 @@ Saygı, toplanma düzeni ve söz tutma gibi ailenin üzerinde anlaştığı kura
 Dili Basit, Standart ve Mahkeme olmak üzere üç düzey arasında değiştirin; anaokulundan büyük çocuklara kadar herkes oynayabilsin.
 
 Geçmiş davalar ve mahkeme dersleri
-Biten davalar emsal olarak saklanır; Mahkemeyi Öğren bölümü hakimlerin, davacıların, savcıların ve avukatların ne yaptığını ve bir davanın nasıl ilerlediğini anlatır.
+Biten davalar emsal olarak saklanır; Mahkemeyi Öğren bölümü hakimlerin, davacıların, savcıların ve avukatların ne yaptığını ve bir davanın nasıl ilerlediğini anlatır. Pro ile Sözlere geri bakış, kimin sözünü ne kadar tuttuğunu bir bakışta gösterir.
 
 Tüm kayıtlar bu cihazda kalır ve hesap gerekmez. Kayıtlarınızı bir dosyaya aktarabilir ve daha sonra yeniden içe aktarabilirsiniz.
 
@@ -1641,7 +1641,7 @@ https://m1zz.github.io/FamilyCourt/ar/
 ثلاثة مستويات للكلمات: سهل وعادي ولغة المحكمة، ليشارك الجميع من أطفال الروضة إلى طلاب المرحلة الابتدائية.
 
 السوابق ودروس المحكمة
-تُحفظ القضايا المنتهية سجلًّا لعائلتكم، وفي قسم «تعلّم عن المحكمة» يتعرف الأطفال على عمل القاضي والمدّعي والمدّعي العام والمحامي وعلى خطوات المحاكمة.
+تُحفظ القضايا المنتهية سجلًّا لعائلتكم، وفي قسم «تعلّم عن المحكمة» يتعرف الأطفال على عمل القاضي والمدّعي والمدّعي العام والمحامي وعلى خطوات المحاكمة. مع Pro، تعرض «مراجعة الوعود» بنظرة واحدة مدى التزام كل فرد بوعوده.
 
 محكمة العائلة لعبة تربوية للتمثيل داخل البيت، ولا تقدّم أي استشارة قانونية.
 
