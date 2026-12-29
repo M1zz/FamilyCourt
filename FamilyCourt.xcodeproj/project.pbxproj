@@ -451,7 +451,7 @@
 			};
 			buildConfigurationList = AL0000000000000000000001 /* Build configuration list for PBXProject "FamilyCourt" */;
 			compatibilityVersion = "Xcode 14.0";
-			developmentRegion = ko;
+			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				ko,
