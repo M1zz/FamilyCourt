@@ -70,6 +70,8 @@ struct HomeView: View {
                 LegacyHomeTiles(filingType: $filingType)
             }
         }
+        // 피사계 심도: 접수 시트가 뜬 동안 홈이 뒤로 물러난다
+        .leeoDepth(filingType != nil)
         .toolbar(.hidden, for: .navigationBar)
         .onReceive(router.$pending) { action in
             guard let action else { return }
