@@ -126,7 +126,7 @@ struct HomeView: View {
             VStack(alignment: .leading, spacing: 12) {
                 docket
                 Text("새로 접수하기")
-                    .scaledFont(14, weight: .bold, relativeTo: .subheadline)
+                    .scaledFont(17, weight: .bold, relativeTo: .body)
                     .foregroundStyle(.subInk)
                     .accessibilityAddTraits(.isHeader)
                     .padding(.horizontal, 4)
@@ -196,7 +196,7 @@ struct HomeView: View {
                     .scaledFont(18, weight: .bold, relativeTo: .headline)
                     .foregroundStyle(.ink)
                 Text("억울한 일이 생기면 아래에서 접수해요.")
-                    .scaledFont(15, relativeTo: .subheadline)
+                    .scaledFont(17, relativeTo: .body)
                     .foregroundStyle(.subInk)
                     .fixedSize(horizontal: false, vertical: true)
             }
@@ -210,7 +210,7 @@ struct HomeView: View {
     @ViewBuilder
     private var docketHeader: some View {
         let count = Text(store.vocab.summonsTileSub(store.openCases.count))
-            .scaledFont(14, weight: .heavy, relativeTo: .subheadline)
+            .scaledFont(17, weight: .heavy, relativeTo: .body)
             .foregroundStyle(Color.accentColor)
         if fold.isUnfolded {
             count
@@ -245,11 +245,11 @@ struct ActionTile: View {
             Text(emoji).scaledFont(28, relativeTo: .largeTitle)
                 .accessibilityHidden(true)
             Text(title)
-                .scaledFont(17, weight: .bold, relativeTo: .callout)
+                .scaledFont(17, weight: .bold, relativeTo: .body)
                 .foregroundStyle(.ink)
                 .fixedSize(horizontal: false, vertical: true)
             Text(subtitle)
-                .scaledFont(13, relativeTo: .caption)
+                .scaledFont(17, relativeTo: .body)
                 .foregroundStyle(.subInk)
                 .multilineTextAlignment(.leading)
                 .fixedSize(horizontal: false, vertical: true)
@@ -277,10 +277,10 @@ struct HomeRow: View {
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 2) {
                 Text(title)
-                    .scaledFont(16, weight: .bold, relativeTo: .callout)
+                    .scaledFont(17, weight: .bold, relativeTo: .body)
                     .foregroundStyle(.ink)
                 Text(subtitle)
-                    .scaledFont(13, relativeTo: .caption)
+                    .scaledFont(17, relativeTo: .body)
                     .foregroundStyle(.subInk)
                     .multilineTextAlignment(.leading)
             }
@@ -313,13 +313,13 @@ struct CaseRow: View {
             VStack(alignment: .leading, spacing: 2) {
                 HStack(spacing: 8) {
                     Text(courtCase.title)
-                        .scaledFont(16, weight: .semibold, relativeTo: .callout)
+                        .scaledFont(17, weight: .semibold, relativeTo: .body)
                         .lineLimit(1)
                     Spacer(minLength: 0)
                     StatusBadge(courtCase: courtCase)
                 }
                 Text(String(localized: "\(courtCase.caseNo) · \(store.memName(courtCase.roles.accuser)) vs \(store.memName(courtCase.roles.accused))", comment: "Case row: case number, plaintiff vs defendant"))
-                    .scaledFont(13, relativeTo: .footnote)
+                    .scaledFont(17, relativeTo: .body)
                     .foregroundStyle(.subInk)
                     .lineLimit(1)
             }
@@ -410,7 +410,7 @@ struct EmptyNotice: View {
             Text(emoji).scaledFont(38, relativeTo: .largeTitle)
                 .accessibilityHidden(true)
             Text(text)
-                .scaledFont(15, relativeTo: .subheadline)
+                .scaledFont(17, relativeTo: .body)
                 .foregroundStyle(.subInk)
                 .multilineTextAlignment(.center)
         }

@@ -89,13 +89,13 @@ struct TrialPrepView: View {
 
             Section("도와주는 역할 (없어도 돼요)") {
                 Picker("🛡️ " + store.vocab.lawyer, selection: $lawyer) {
-                    Text("— 없음 —").tag("")
+                    Text("(없음)").tag("")
                     ForEach(helperCandidates) { m in
                         Text(verbatim: "\(m.emoji) \(m.name)").tag(m.id)
                     }
                 }
                 Picker("✍️ " + store.vocab.clerk, selection: $clerk) {
-                    Text("— 없음 —").tag("")
+                    Text("(없음)").tag("")
                     ForEach(store.data.members.filter {
                         $0.id != courtCase.roles.accuser && $0.id != courtCase.roles.accused
                     }) { m in
@@ -289,7 +289,7 @@ struct TrialRunView: View {
             Label("멈추기", systemImage: "pause.fill")
         }
         .buttonStyle(ChipButtonStyle(wide: false))
-        .scaledFont(15, weight: .semibold, relativeTo: .subheadline)
+        .scaledFont(17, weight: .semibold, relativeTo: .body)
         .accessibilityLabel(Text("재판 잠시 멈추기"))
         .accessibilityInputLabels([Text("멈추기")])
     }
@@ -305,7 +305,7 @@ struct TrialRunView: View {
                 }
             }
             Text(verbatim: "\(stepIdx + 1)/\(steps.count) · \(step.title)")
-                .scaledFont(15, weight: .bold, relativeTo: .subheadline)
+                .scaledFont(17, weight: .bold, relativeTo: .body)
                 .foregroundStyle(.ink)
         }
         .padding(.horizontal, 16)
@@ -346,7 +346,7 @@ struct TrialRunView: View {
                     .buttonStyle(ChipButtonStyle(wide: false))
                     .accessibilityLabel("30초 더하기")
             }
-            .scaledFont(15, weight: .semibold, relativeTo: .subheadline)
+            .scaledFont(17, weight: .semibold, relativeTo: .body)
         }
     }
 
@@ -381,7 +381,7 @@ struct TrialRunView: View {
             .accessibilityHidden(true)
 
             Text("의사봉을 세 번 두드리면 다음으로 넘어가요")
-                .scaledFont(14, relativeTo: .footnote)
+                .scaledFont(17, relativeTo: .body)
                 .foregroundStyle(.subInk)
                 .multilineTextAlignment(.center)
                 .accessibilityHidden(true)
@@ -560,7 +560,7 @@ struct PenaltySuggestionsView: View {
             CourtList {
                 Section {
                     Text("좋은 벌칙은 잘못을 되돌리고 마음을 회복하는 거예요. 위에 있을수록 교육 효과가 커요. 골라서 우리 집에 맞게 고쳐 써도 좋아요!")
-                        .font(.footnote)
+                        .font(.body)
                         .foregroundStyle(.subInk)
                 }
                 ForEach(PenaltyCategory.all) { category in

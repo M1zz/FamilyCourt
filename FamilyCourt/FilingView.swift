@@ -30,7 +30,7 @@ struct FilingView: View {
                     Section {
                         Label("재판을 열려면 가족이 3명 이상 필요해요 (판사도 필요해요!). [가족] 탭에서 먼저 등록해 주세요.",
                               systemImage: "exclamationmark.triangle.fill")
-                            .font(.footnote)
+                            .font(.body)
                             .foregroundStyle(.ink)
                     }
                 }
