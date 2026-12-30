@@ -65,6 +65,8 @@ struct CaseDetailView: View {
             }
             #endif
             }
+            // 조명 변화: 약속까지 다 끝난 사건이면 화면에 따뜻한 빛이 든다
+            .leeoWarmth(progress(c) == 4)
             .navigationTitle(c.caseNo)
             .navigationBarTitleDisplayMode(.inline)
             .onAppear(perform: nudgeIfDue)

@@ -498,6 +498,8 @@ struct VerdictFormView: View {
                 .gavelRow()
             }
         }
+        // 피사계 심도: 추천 벌칙 시트가 뜬 동안 판결 양식이 뒤로 물러난다
+        .leeoDepth(showSuggestions)
         .navigationTitle(store.vocab.verdictFormTitle)
         .navigationBarTitleDisplayMode(.inline)
         .onAppear {

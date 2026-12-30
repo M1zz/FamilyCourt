@@ -52,6 +52,8 @@ struct LawsView: View {
                 }
             }
         }
+        // 피사계 심도: 법을 만들거나 고치는 시트가 뜬 동안 법전이 뒤로 물러난다
+        .leeoDepth(showAdd || editingLaw != nil)
         .navigationTitle("우리 집 법전")
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
@@ -260,6 +262,8 @@ struct SettingsView: View {
                         .scaledFont(17, weight: .semibold, relativeTo: .body)
                 }
                 .padding(.vertical, 2)
+                // 옆으로 돌리기: 난이도를 바꾸면 미리보기가 그 차례가 있는 쪽에서 들어온다
+                .leeoPan(VocabLevel.allCases.firstIndex(of: store.data.vocabLevel) ?? 0)
             }
 
             Section(header: Text("기록 보관소 (백업)"),
