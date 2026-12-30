@@ -239,16 +239,21 @@ private struct ProPaywallView: View {
                 .font(.largeTitle.bold())
                 .multilineTextAlignment(.center)
                 .accessibilityAddTraits(.isHeader)
+            // 왜 멈췄는지와 돈을 내지 않고 계속 쓰는 길은 한 칸에 묶는다.
+            // 가운데 정렬 글이 세 덩어리로 쌓이면 어디까지가 이유인지 알기 어렵다.
             if let message = reason.message {
-                Text(message)
-                    .font(.body.weight(.semibold))
-                    .multilineTextAlignment(.center)
-            }
-            // 돈을 내지 않고 계속 쓰는 길이 있으면 함께 말한다.
-            if let freeWay = reason.freeWay {
-                Text(freeWay)
-                    .font(.body)
-                    .multilineTextAlignment(.center)
+                VStack(alignment: .leading, spacing: 6) {
+                    Text(message)
+                        .font(.body.weight(.semibold))
+                    if let freeWay = reason.freeWay {
+                        Text(freeWay)
+                            .font(.body)
+                    }
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(16)
+                .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(Color.card))
+                .padding(.vertical, 6)
             }
             Text("재판은 언제나 무료예요. 식구가 많고 법이 많은 집을 위한 Pro를 연 구독이나 평생으로 고르세요.")
                 .foregroundStyle(.subInk)
