@@ -309,17 +309,20 @@ struct CaseRow: View {
         HStack(spacing: 12) {
             Text(courtCase.type.badgeEmoji).scaledFont(28, relativeTo: .largeTitle)
                 .accessibilityLabel(store.vocab.typeName(courtCase.type))
+            // 상태 배지는 제목 줄에만 선다. 아랫글까지 배지 옆에 가두면 "서준 vs…" 로 상대 이름이 잘린다.
             VStack(alignment: .leading, spacing: 2) {
-                Text(courtCase.title)
-                    .scaledFont(16, weight: .semibold, relativeTo: .callout)
-                    .lineLimit(1)
+                HStack(spacing: 8) {
+                    Text(courtCase.title)
+                        .scaledFont(16, weight: .semibold, relativeTo: .callout)
+                        .lineLimit(1)
+                    Spacer(minLength: 0)
+                    StatusBadge(courtCase: courtCase)
+                }
                 Text(String(localized: "\(courtCase.caseNo) · \(store.memName(courtCase.roles.accuser)) vs \(store.memName(courtCase.roles.accused))", comment: "Case row: case number, plaintiff vs defendant"))
                     .scaledFont(13, relativeTo: .footnote)
                     .foregroundStyle(.subInk)
                     .lineLimit(1)
             }
-            Spacer()
-            StatusBadge(courtCase: courtCase)
         }
         .padding(.vertical, 2)
         .accessibilityElement(children: .combine)
