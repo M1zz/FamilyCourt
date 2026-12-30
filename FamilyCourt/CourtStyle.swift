@@ -40,7 +40,7 @@ struct NamePlate: View {
 
     var body: some View {
         (Text(verbatim: plate.role).fontWeight(.heavy) + Text(verbatim: "  " + plate.name).fontWeight(.regular))
-            .scaledFont(14, relativeTo: .subheadline)
+            .scaledFont(17, relativeTo: .body)
             .foregroundStyle(.paper)
             .multilineTextAlignment(.leading)
             .padding(.horizontal, 10)
@@ -155,7 +155,7 @@ struct InkBadge: View {
 
     var body: some View {
         Text(text)
-            .scaledFont(12, weight: .semibold, relativeTo: .caption)
+            .scaledFont(17, weight: .semibold, relativeTo: .body)
             .foregroundStyle(.ink)
             .padding(.horizontal, 9)
             .padding(.vertical, 3)

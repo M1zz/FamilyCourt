@@ -116,7 +116,7 @@ struct CaseDetailView: View {
             VStack(alignment: .leading, spacing: 10) {
                 HStack(spacing: 6) {
                     Text(verbatim: c.createdAt)
-                        .font(.caption)
+                        .font(.body)
                         .foregroundStyle(.subInk)
                     TypeBadge(type: c.type)
                 }
@@ -124,7 +124,7 @@ struct CaseDetailView: View {
                     .font(.title3.bold())
                 StepTrack(current: progress(c))
                 Text(nextTodo(c))
-                    .font(.footnote.weight(.semibold))
+                    .font(.body.weight(.semibold))
                     .foregroundStyle(.ink)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(10)
@@ -160,7 +160,7 @@ struct CaseDetailView: View {
 
     private func rolesSection(_ c: CourtCase) -> some View {
         let v = store.vocab
-        return Section(header: Text("이 사건의 역할 — \(v.ga(v.accuser(c.type))) 정했어요")) {
+        return Section(header: Text("이 사건의 역할: \(v.ga(v.accuser(c.type))) 정했어요")) {
             if newDesign {
                 PlateRow(plates: store.plates(for: c))
                     .padding(.vertical, 4)
@@ -233,12 +233,12 @@ struct CaseDetailView: View {
             VStack(alignment: .leading, spacing: 8) {
                 HStack(spacing: 6) {
                     Text("판결일 \(v.decidedAt) · \(store.vocab.judge) \(store.memName(v.judge))")
-                        .font(.caption)
+                        .font(.body)
                         .foregroundStyle(.subInk)
                     VerdictBadge(courtCase: c)
                 }
                 Text(verbatim: "📜 \(v.text)")
-                    .scaledFont(15, relativeTo: .subheadline)
+                    .scaledFont(17, relativeTo: .body)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(10)
                     .background(.chip, in: RoundedRectangle(cornerRadius: 10))
@@ -252,13 +252,13 @@ struct CaseDetailView: View {
                 )) {
                     VStack(alignment: .leading, spacing: 2) {
                         Text(verbatim: "\(store.vocab.penaltyShort(c.type)): \(v.penalty)")
-                            .scaledFont(14, relativeTo: .subheadline)
+                            .scaledFont(17, relativeTo: .body)
                             .strikethrough(v.penaltyDone)
                             .foregroundStyle(v.penaltyDone ? .subInk : .ink)
                         // 약속한 날 (그때 알림이 간다)
                         if let at = v.promiseAt, !v.penaltyDone {
                             Label(at.formatted(Date.FormatStyle(date: .abbreviated, time: .shortened, locale: .app)), systemImage: "bell")
-                                .scaledFont(12, relativeTo: .caption)
+                                .scaledFont(17, relativeTo: .body)
                                 .foregroundStyle(.subInk)
                         }
                     }
@@ -337,7 +337,7 @@ struct InfoRow: View {
             Text(icon)
                 .accessibilityHidden(true)
             Text(text)
-                .scaledFont(14, relativeTo: .subheadline)
+                .scaledFont(17, relativeTo: .body)
                 .foregroundStyle(.subInk)
         }
     }
@@ -423,11 +423,11 @@ struct StepTrack: View {
                         .scaledFont(12, weight: .bold, relativeTo: .caption)
                         .foregroundStyle(.onGavel)
                 } else {
-                    Text(steps[i].emoji).scaledFont(13, relativeTo: .footnote)
+                    Text(steps[i].emoji).scaledFont(17, relativeTo: .body)
                 }
             }
             Text(steps[i].label)
-                .scaledFont(11, weight: i == current ? .bold : .medium, relativeTo: .caption2)
+                .scaledFont(17, weight: i == current ? .bold : .medium, relativeTo: .body)
                 .foregroundStyle(i == current ? .ink : .subInk)
                 .lineLimit(1)
                 .fixedSize()   // 긴 말(독일어 등)이 "…" 로 잘리지 않게 — 잇는 선이 대신 줄어든다

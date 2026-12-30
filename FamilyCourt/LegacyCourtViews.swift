@@ -76,12 +76,12 @@ struct LegacyActionTile: View {
                 .accessibilityHidden(true)
             Spacer(minLength: 4)
             Text(title)
-                .scaledFont(16, weight: .bold, relativeTo: .callout)
+                .scaledFont(17, weight: .bold, relativeTo: .body)
                 .foregroundStyle(gradient == nil ? Color.ink : .white)
                 .minimumScaleFactor(0.8)
                 .lineLimit(typeSize.isAccessibilitySize ? nil : 1)
             Text(subtitle)
-                .scaledFont(12, relativeTo: .caption)
+                .scaledFont(17, relativeTo: .body)
                 .foregroundStyle(gradient == nil ? Color.subInk : .white.opacity(0.88))
                 .multilineTextAlignment(.leading)
                 .minimumScaleFactor(0.8)
@@ -141,11 +141,11 @@ struct LegacyRoleRow: View {
             : AnyLayout(HStackLayout())
         layout {
             Text(role)
-                .scaledFont(13, weight: .bold, relativeTo: .footnote)
+                .scaledFont(17, weight: .bold, relativeTo: .body)
                 .foregroundStyle(.subInk)
                 .frame(width: typeSize.isAccessibilitySize ? nil : 96, alignment: .leading)
             Text(name)
-                .scaledFont(16, weight: .semibold, relativeTo: .callout)
+                .scaledFont(17, weight: .semibold, relativeTo: .body)
         }
         .accessibilityElement(children: .combine)
     }
@@ -189,7 +189,7 @@ struct LegacyTrialRunView: View {
 
             // 지금 말할 사람
             Text(verbatim: step.speakers.map { "\($0.role) · \($0.name)" }.joined(separator: " ↔ "))
-                .scaledFont(14, weight: .bold, relativeTo: .subheadline)
+                .scaledFont(17, weight: .bold, relativeTo: .body)
                 .foregroundStyle(.ink)
                 .multilineTextAlignment(.center)
                 .padding(.horizontal, 14)
@@ -203,7 +203,7 @@ struct LegacyTrialRunView: View {
 
             ScrollView {
                 Text(step.script)
-                    .scaledFont(16, relativeTo: .callout)
+                    .scaledFont(17, relativeTo: .body)
                     .lineSpacing(5)
                     .foregroundStyle(.ink)
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -250,7 +250,7 @@ struct LegacyTrialRunView: View {
                 onPause()
             } label: {
                 Text("재판 잠시 멈추기")
-                    .font(.footnote)
+                    .font(.body)
             }
             .padding(.bottom, 8)
         }
@@ -307,7 +307,7 @@ struct LegacyTrialRunView: View {
                     .buttonStyle(.bordered)
                     .accessibilityLabel("30초 더하기")
             }
-            .scaledFont(14, weight: .semibold, relativeTo: .subheadline)
+            .scaledFont(17, weight: .semibold, relativeTo: .body)
         }
         .padding(.top, 12)
     }
@@ -325,7 +325,7 @@ struct LegacyTrialRunView: View {
             }
             .accessibilityLabel("의사봉 두드리기")
             Text("의사봉을 눌러 보세요! (탕탕탕)")
-                .font(.caption)
+                .font(.body)
                 .foregroundStyle(.subInk)
         }
         .padding(.top, 12)

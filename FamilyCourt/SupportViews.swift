@@ -27,9 +27,9 @@ struct LawsView: View {
                 ForEach(Array(store.data.laws.enumerated()), id: \.element.id) { index, law in
                     VStack(alignment: .leading, spacing: 3) {
                         Text("제\(index + 1)조 (\(law.title))")
-                            .scaledFont(15, weight: .bold, relativeTo: .subheadline)
+                            .scaledFont(17, weight: .bold, relativeTo: .body)
                         Text(law.text)
-                            .scaledFont(15, relativeTo: .subheadline)
+                            .scaledFont(17, relativeTo: .body)
                             .foregroundStyle(.subInk)
                     }
                     .padding(.vertical, 2)
@@ -154,7 +154,7 @@ struct FamilyView: View {
                     HStack(spacing: 12) {
                         Text(m.emoji).scaledFont(28, relativeTo: .largeTitle)
                             .accessibilityHidden(true)
-                        Text(m.name).scaledFont(16, weight: .semibold, relativeTo: .callout)
+                        Text(m.name).scaledFont(17, weight: .semibold, relativeTo: .body)
                     }
                 }
                 .onDelete { offsets in
@@ -254,10 +254,10 @@ struct SettingsView: View {
                 .pickerStyle(.segmented)
                 VStack(alignment: .leading, spacing: 4) {
                     Text("미리보기")
-                        .font(.caption)
+                        .font(.body)
                         .foregroundStyle(.subInk)
                     Text(verbatim: "\(store.vocab.judge) · \(store.vocab.accuser(.civil)) · \(store.vocab.accused(.civil)) · \(store.vocab.accuser(.criminal)) · \(store.vocab.lawyer)")
-                        .scaledFont(15, weight: .semibold, relativeTo: .subheadline)
+                        .scaledFont(17, weight: .semibold, relativeTo: .body)
                 }
                 .padding(.vertical, 2)
             }
@@ -384,9 +384,9 @@ struct LearnView: View {
             Section("🎭 누가 무엇을 하나요?") {
                 ForEach(roles, id: \.0) { role, description in
                     VStack(alignment: .leading, spacing: 3) {
-                        Text(role).scaledFont(15, weight: .bold, relativeTo: .subheadline)
+                        Text(role).scaledFont(17, weight: .bold, relativeTo: .body)
                         Text(description)
-                            .scaledFont(14, relativeTo: .subheadline)
+                            .scaledFont(17, relativeTo: .body)
                             .foregroundStyle(.subInk)
                     }
                     .padding(.vertical, 2)
@@ -409,13 +409,13 @@ struct LearnView: View {
             ForEach(Array(steps.enumerated()), id: \.offset) { index, step in
                 HStack(alignment: .top, spacing: 10) {
                     Text(verbatim: "\(index + 1)")
-                        .scaledFont(13, weight: .bold, relativeTo: .footnote)
+                        .scaledFont(17, weight: .bold, relativeTo: .body)
                         .foregroundStyle(.paper)
                         .padding(4)
                         .frame(minWidth: 22, minHeight: 22)
                         .background(Color.ink)
                         .clipShape(Circle())
-                    Text(step).scaledFont(15, relativeTo: .subheadline)
+                    Text(step).scaledFont(17, relativeTo: .body)
                 }
                 .padding(.vertical, 1)
                 .accessibilityElement(children: .combine)

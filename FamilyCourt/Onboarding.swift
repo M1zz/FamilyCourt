@@ -36,7 +36,7 @@ struct FamilyCourtOnboardingView: View {
             HStack {
                 Spacer()
                 Button("건너뛰기") { finish(skipped: true) }
-                    .scaledFont(15, weight: .semibold, relativeTo: .subheadline)
+                    .scaledFont(17, weight: .semibold, relativeTo: .body)
                     .padding(.horizontal, 20)
                     .padding(.top, 16)
                     .opacity(page == pages.count - 1 ? 0 : 1)

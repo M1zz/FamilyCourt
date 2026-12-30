@@ -392,7 +392,7 @@
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ — μιλά για να βοηθήσει (%@)"
+            "value" : "%@: μιλά για να βοηθήσει (%@)"
           }
         },
         "fi" : {
@@ -492,7 +492,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ – vorlesen, was vorgeworfen wird (%@):\n\n„%@: %@. Folgende Hausregel wurde gebrochen.“\n\n📄 Was passiert ist: %@\n📜 Gebrochene Regel: %@"
+            "value" : "%@, vorlesen, was vorgeworfen wird (%@):\n\n„%@: %@. Folgende Hausregel wurde gebrochen.“\n\n📄 Was passiert ist: %@\n📜 Gebrochene Regel: %@"
           }
         },
         "fr" : {
@@ -534,13 +534,13 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ – læs op, hvad der var forkert (%2$@):\n\n»%4$@ (%3$@) har brudt vores husregler på denne måde.«\n\n📄 Det skete: %5$@\n📜 Brudt regel: %6$@"
+            "value" : "%1$@, læs op, hvad der var forkert (%2$@):\n\n»%4$@ (%3$@) har brudt vores husregler på denne måde.«\n\n📄 Det skete: %5$@\n📜 Brudt regel: %6$@"
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ (διαβάζει τι έκανε λάθος — %@):\n\n«Δικάζεται: %@, %@. Παραβίασε τον νόμο του σπιτιού μας ως εξής.»\n\n📄 Περιγραφή: %@\n📜 Νόμος που παραβιάστηκε: %@"
+            "value" : "%@ (διαβάζει τι έκανε λάθος: %@):\n\n«Δικάζεται: %@, %@. Παραβίασε τον νόμο του σπιτιού μας ως εξής.»\n\n📄 Περιγραφή: %@\n📜 Νόμος που παραβιάστηκε: %@"
           }
         },
         "fi" : {
@@ -564,13 +564,13 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ – lees voor wat er fout ging (%@):\n\n“%@: %@. Deze huisregel is overtreden.”\n\n📄 Wat er gebeurde: %@\n📜 Overtreden regel: %@"
+            "value" : "%@, lees voor wat er fout ging (%@):\n\n“%@: %@. Deze huisregel is overtreden.”\n\n📄 Wat er gebeurde: %@\n📜 Overtreden regel: %@"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ odczytuje, co zrobił %@:\n\n„Przed sądem staje %@ — %@. Nasze domowe prawo zostało złamane w taki sposób.”\n\n📄 Co się stało: %@\n📜 Złamane prawo: %@"
+            "value" : "%@ odczytuje, co zrobił %@:\n\n„Przed sądem staje %@, %@. Nasze domowe prawo zostało złamane w taki sposób.”\n\n📄 Co się stało: %@\n📜 Złamane prawo: %@"
           }
         },
         "sv" : {
@@ -640,7 +640,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ ↔ %@ – fragt euch gegenseitig:\n\n„Warum hast du das damals gemacht?“\n„Was wünschst du dir von mir?“\n\n⭐ Regel: einer nach dem anderen und ohne wütend zu werden!"
+            "value" : "%@ ↔ %@, fragt euch gegenseitig:\n\n„Warum hast du das damals gemacht?“\n„Was wünschst du dir von mir?“\n\n⭐ Regel: einer nach dem anderen und ohne wütend zu werden!"
           }
         },
         "fr" : {
@@ -682,7 +682,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ ↔ %@ – spørg hinanden:\n\n»Hvorfor gjorde du det dengang?«\n»Hvad vil du gerne have, at jeg gør?«\n\n⭐ Regel: En ad gangen, og uden at blive vred!"
+            "value" : "%@ ↔ %@, spørg hinanden:\n\n»Hvorfor gjorde du det dengang?«\n»Hvad vil du gerne have, at jeg gør?«\n\n⭐ Regel: En ad gangen, og uden at blive vred!"
           }
         },
         "el" : {
@@ -712,7 +712,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ ↔ %@ – stel elkaar vragen:\n\n“Waarom deed je dat toen?”\n“Wat wil je dat ik doe?”\n\n⭐ Regel: om de beurt en zonder boos te worden!"
+            "value" : "%@ ↔ %@, stel elkaar vragen:\n\n“Waarom deed je dat toen?”\n“Wat wil je dat ik doe?”\n\n⭐ Regel: om de beurt en zonder boos te worden!"
           }
         },
         "pl" : {
@@ -788,7 +788,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ ↔ %@ – jede Seite hat nacheinander das letzte Wort.\n\n%@: „Ich wünsche mir ○○.“\n%@: „Ich werde ○○.“\n\n30 Sekunden pro Person!"
+            "value" : "%@ ↔ %@, jede Seite hat nacheinander das letzte Wort.\n\n%@: „Ich wünsche mir ○○.“\n%@: „Ich werde ○○.“\n\n30 Sekunden pro Person!"
           }
         },
         "fr" : {
@@ -830,7 +830,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ ↔ %@ – på skift får I det sidste ord.\n\n%@: »Jeg ønsker ○○.«\n%@: »Jeg vil ○○.«\n\n30 sekunder hver!"
+            "value" : "%@ ↔ %@, på skift får I det sidste ord.\n\n%@: »Jeg ønsker ○○.«\n%@: »Jeg vil ○○.«\n\n30 sekunder hver!"
           }
         },
         "el" : {
@@ -860,7 +860,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ ↔ %@ – om de beurt het laatste woord.\n\n%@: “Ik wil graag ○○.”\n%@: “Ik zal ○○.”\n\n30 seconden per persoon!"
+            "value" : "%@ ↔ %@, om de beurt het laatste woord.\n\n%@: “Ik wil graag ○○.”\n%@: “Ik zal ○○.”\n\n30 seconden per persoon!"
           }
         },
         "pl" : {
@@ -936,7 +936,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ – Fragen stellen an: %@\n\n„Stimmt es, dass du ○○?“\n„Warum hast du das gemacht?“\n\n%@ – ehrlich antworten."
+            "value" : "%@, Fragen stellen an: %@\n\n„Stimmt es, dass du ○○?“\n„Warum hast du das gemacht?“\n\n%@, ehrlich antworten."
           }
         },
         "fr" : {
@@ -978,13 +978,13 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ – stil spørgsmål til: %@\n\n»Er det rigtigt, at du ○○?«\n»Hvorfor gjorde du det?«\n\n%@ – svar ærligt."
+            "value" : "%@, stil spørgsmål til: %@\n\n»Er det rigtigt, at du ○○?«\n»Hvorfor gjorde du det?«\n\n%@, svar ærligt."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ (ρωτά — απαντά: %@):\n\n«Είναι αλήθεια ότι ○○;»\n«Γιατί το έκανες;»\n\n%@: απαντά ειλικρινά."
+            "value" : "%@ (ρωτά, απαντά: %@):\n\n«Είναι αλήθεια ότι ○○;»\n«Γιατί το έκανες;»\n\n%@: απαντά ειλικρινά."
           }
         },
         "fi" : {
@@ -1008,7 +1008,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ – stel vragen aan: %@\n\n“Is het waar dat je ○○?”\n“Waarom deed je dat?”\n\n%@ – antwoord eerlijk."
+            "value" : "%@, stel vragen aan: %@\n\n“Is het waar dat je ○○?”\n“Waarom deed je dat?”\n\n%@, antwoord eerlijk."
           }
         },
         "pl" : {
@@ -1431,7 +1431,7 @@
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ · %@ – %@"
+            "value" : "%@ · %@ vs %@"
           }
         },
         "fi" : {
@@ -1473,7 +1473,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ · %@ – %@"
+            "value" : "%@ · %@ vs %@"
           }
         },
         "ar" : {
@@ -1679,7 +1679,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ – Augen zu und 10 Sekunden gut nachdenken. 🤔\n\n• Wer hat recht?\n• Was sagen unsere Hausregeln dazu?\n• Welches Versprechen hilft, damit ihr euch wieder vertragt?\n\nWenn du bereit bist, klopf dreimal mit dem Hammer!"
+            "value" : "%@, Augen zu und 10 Sekunden gut nachdenken. 🤔\n\n• Wer hat recht?\n• Was sagen unsere Hausregeln dazu?\n• Welches Versprechen hilft, damit ihr euch wieder vertragt?\n\nWenn du bereit bist, klopf dreimal mit dem Hammer!"
           }
         },
         "fr" : {
@@ -1721,7 +1721,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ – luk øjnene, og tænk dig godt om i 10 sekunder. 🤔\n\n• Hvem har ret?\n• Hvad siger vores husregler?\n• Hvilket løfte kan gøre jer til gode venner igen?\n\nNår du er klar, så slå tre gange med hammeren!"
+            "value" : "%@, luk øjnene, og tænk dig godt om i 10 sekunder. 🤔\n\n• Hvem har ret?\n• Hvad siger vores husregler?\n• Hvilket løfte kan gøre jer til gode venner igen?\n\nNår du er klar, så slå tre gange med hammeren!"
           }
         },
         "el" : {
@@ -1751,7 +1751,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ – ogen dicht en 10 seconden goed nadenken. 🤔\n\n• Wie heeft er gelijk?\n• Wat zeggen onze huisregels?\n• Met welke belofte worden jullie weer vrienden?\n\nKlaar? Sla dan drie keer met de hamer!"
+            "value" : "%@, ogen dicht en 10 seconden goed nadenken. 🤔\n\n• Wie heeft er gelijk?\n• Wat zeggen onze huisregels?\n• Met welke belofte worden jullie weer vrienden?\n\nKlaar? Sla dan drie keer met de hamer!"
           }
         },
         "pl" : {
@@ -1827,7 +1827,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ – Augen zu und 10 Sekunden gut nachdenken. 🤔\n\n• Wurde die Regel wirklich gebrochen?\n• Tut es ehrlich leid?\n• Welche Strafe hilft, damit es nicht wieder passiert? Oder lieber verzeihen?\n\nWenn du bereit bist, klopf dreimal mit dem Hammer!"
+            "value" : "%@, Augen zu und 10 Sekunden gut nachdenken. 🤔\n\n• Wurde die Regel wirklich gebrochen?\n• Tut es ehrlich leid?\n• Welche Strafe hilft, damit es nicht wieder passiert? Oder lieber verzeihen?\n\nWenn du bereit bist, klopf dreimal mit dem Hammer!"
           }
         },
         "fr" : {
@@ -1869,7 +1869,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ – luk øjnene, og tænk dig godt om i 10 sekunder. 🤔\n\n• Blev reglen virkelig brudt?\n• Har personen fortrudt det?\n• Hvilken straf hjælper, så det ikke sker igen? Eller skal det tilgives?\n\nNår du er klar, så slå tre gange med hammeren!"
+            "value" : "%@, luk øjnene, og tænk dig godt om i 10 sekunder. 🤔\n\n• Blev reglen virkelig brudt?\n• Har personen fortrudt det?\n• Hvilken straf hjælper, så det ikke sker igen? Eller skal det tilgives?\n\nNår du er klar, så slå tre gange med hammeren!"
           }
         },
         "el" : {
@@ -1899,7 +1899,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ – ogen dicht en 10 seconden goed nadenken. 🤔\n\n• Is de regel echt overtreden?\n• Is er echt spijt?\n• Welke straf helpt om het niet meer te doen? Of toch vergeven?\n\nKlaar? Sla dan drie keer met de hamer!"
+            "value" : "%@, ogen dicht en 10 seconden goed nadenken. 🤔\n\n• Is de regel echt overtreden?\n• Is er echt spijt?\n• Welke straf helpt om het niet meer te doen? Of toch vergeven?\n\nKlaar? Sla dan drie keer met de hamer!"
           }
         },
         "pl" : {
@@ -2123,7 +2123,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ – das letzte Wort:\n\n„Es tut mir leid, dass ich ○○.“\n„In Zukunft werde ich ○○.“\n\nSag es ehrlich und von Herzen."
+            "value" : "%@, das letzte Wort:\n\n„Es tut mir leid, dass ich ○○.“\n„In Zukunft werde ich ○○.“\n\nSag es ehrlich und von Herzen."
           }
         },
         "fr" : {
@@ -2165,7 +2165,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ – det sidste ord:\n\n»Undskyld, at jeg ○○.«\n»Fremover vil jeg ○○.«\n\nSig det ærligt og fra hjertet."
+            "value" : "%@, det sidste ord:\n\n»Undskyld, at jeg ○○.«\n»Fremover vil jeg ○○.«\n\nSig det ærligt og fra hjertet."
           }
         },
         "el" : {
@@ -2195,7 +2195,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ – het laatste woord:\n\n“Het spijt me dat ik ○○.”\n“Voortaan zal ik ○○.”\n\nZeg het eerlijk en uit je hart."
+            "value" : "%@, het laatste woord:\n\n“Het spijt me dat ik ○○.”\n“Voortaan zal ik ○○.”\n\nZeg het eerlijk en uit je hart."
           }
         },
         "pl" : {
@@ -2555,7 +2555,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ зачитывает дело:\n\n«В этом деле %@ %@ просит рассудить, что произошло. Другая сторона — %@ %@.»\n\n📄 Что случилось: %@\n📜 Нарушенное правило: %@"
+            "value" : "%@ зачитывает дело:\n\n«В этом деле %@ %@ просит рассудить, что произошло. Другая сторона: %@ %@.»\n\n📄 Что случилось: %@\n📜 Нарушенное правило: %@"
           }
         },
         "es" : {
@@ -2567,7 +2567,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ – den Fall vorlesen:\n\n„Eingereicht von: %@ %@\nEs geht um: %@ %@\nBitte entscheidet, was hier fair ist.“\n\n📄 Was passiert ist: %@\n📜 Gebrochene Regel: %@"
+            "value" : "%@, den Fall vorlesen:\n\n„Eingereicht von: %@ %@\nEs geht um: %@ %@\nBitte entscheidet, was hier fair ist.“\n\n📄 Was passiert ist: %@\n📜 Gebrochene Regel: %@"
           }
         },
         "fr" : {
@@ -2609,7 +2609,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ – læs sagen op:\n\n»%3$@ (%2$@) har bedt om\nen retssag om noget, der skete\nmed %5$@ (%4$@).«\n\n📄 Det skete: %6$@\n📜 Brudt regel: %7$@"
+            "value" : "%1$@, læs sagen op:\n\n»%3$@ (%2$@) har bedt om\nen retssag om noget, der skete\nmed %5$@ (%4$@).«\n\n📄 Det skete: %6$@\n📜 Brudt regel: %7$@"
           }
         },
         "el" : {
@@ -2639,7 +2639,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ – lees de zaak voor:\n\n“Ingediend door: %@ %@\nHet gaat over: %@ %@\nWe vragen om een eerlijke beslissing.”\n\n📄 Wat er gebeurde: %@\n📜 Overtreden regel: %@"
+            "value" : "%@, lees de zaak voor:\n\n“Ingediend door: %@ %@\nHet gaat over: %@ %@\nWe vragen om een eerlijke beslissing.”\n\n📄 Wat er gebeurde: %@\n📜 Overtreden regel: %@"
           }
         },
         "pl" : {
@@ -2999,7 +2999,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ предлагает наказание:\n\n«Прошу, чтобы %@ получил такое наказание:\n%@»\n\n⭐ Наказание — не слишком строгое и выполнимое!"
+            "value" : "%@ предлагает наказание:\n\n«Прошу, чтобы %@ получил такое наказание:\n%@»\n\n⭐ Наказание должно быть не слишком строгим и выполнимым!"
           }
         },
         "es" : {
@@ -3011,7 +3011,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ – sagen, welche Strafe passt:\n\n„Ich beantrage folgende Strafe (%@):\n%@“\n\n⭐ Nicht zu streng – nur etwas, das man auch schaffen kann!"
+            "value" : "%@, sagen, welche Strafe passt:\n\n„Ich beantrage folgende Strafe (%@):\n%@“\n\n⭐ Nicht zu streng, nur etwas, das man auch schaffen kann!"
           }
         },
         "fr" : {
@@ -3053,7 +3053,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ – sig, hvilken straf der passer:\n\n»Jeg beder om følgende straf (%@):\n%@«\n\n⭐ Ikke for hård – kun noget, man kan klare!"
+            "value" : "%@, sig, hvilken straf der passer:\n\n»Jeg beder om følgende straf (%@):\n%@«\n\n⭐ Ikke for hård, kun noget, man kan klare!"
           }
         },
         "el" : {
@@ -3083,7 +3083,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ – zeg welke straf past:\n\n“Ik vraag de volgende straf (%@):\n%@”\n\n⭐ Niet te zwaar – alleen iets wat echt lukt!"
+            "value" : "%@, zeg welke straf past:\n\n“Ik vraag de volgende straf (%@):\n%@”\n\n⭐ Niet te zwaar, alleen iets wat echt lukt!"
           }
         },
         "pl" : {
@@ -3307,7 +3307,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kein %@ da – für sich selbst spricht: %@"
+            "value" : "Kein %@ da, für sich selbst spricht: %@"
           }
         },
         "fr" : {
@@ -3325,7 +3325,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sem %@ — %@ fala em defesa própria"
+            "value" : "Sem %@, %@ fala em defesa própria"
           }
         },
         "th" : {
@@ -3349,13 +3349,13 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ingen %@ – taler sin egen sag: %@"
+            "value" : "Ingen %@, taler sin egen sag: %@"
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Δεν υπάρχει %@ — %@ (μιλά για τον εαυτό του)"
+            "value" : "Δεν υπάρχει %@: %@ (μιλά για τον εαυτό του)"
           }
         },
         "fi" : {
@@ -3379,7 +3379,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Geen %@ – dus spreekt voor zichzelf: %@"
+            "value" : "Geen %@, dus spreekt voor zichzelf: %@"
           }
         },
         "pl" : {
@@ -3455,7 +3455,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ – jetzt erzählen:\n\n• Wann, wo und was ist passiert?\n• Wie hast du dich dabei gefühlt?\n• Was wünschst du dir? %@\n\n⭐ Regel: nicht schreien, nur sagen, was wirklich war!"
+            "value" : "%@, jetzt erzählen:\n\n• Wann, wo und was ist passiert?\n• Wie hast du dich dabei gefühlt?\n• Was wünschst du dir? %@\n\n⭐ Regel: nicht schreien, nur sagen, was wirklich war!"
           }
         },
         "fr" : {
@@ -3497,7 +3497,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ – fortæl nu:\n\n• Hvornår, hvor og hvad skete der?\n• Hvordan havde du det?\n• Hvad ønsker du? %@\n\n⭐ Regel: Lad være med at råbe, og sig kun det, der skete!"
+            "value" : "%@, fortæl nu:\n\n• Hvornår, hvor og hvad skete der?\n• Hvordan havde du det?\n• Hvad ønsker du? %@\n\n⭐ Regel: Lad være med at råbe, og sig kun det, der skete!"
           }
         },
         "el" : {
@@ -3527,7 +3527,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ – vertel nu:\n\n• Wanneer, waar en wat is er gebeurd?\n• Hoe voelde je je?\n• Wat wil je graag? %@\n\n⭐ Regel: niet schreeuwen, alleen zeggen wat echt gebeurd is!"
+            "value" : "%@, vertel nu:\n\n• Wanneer, waar en wat is er gebeurd?\n• Hoe voelde je je?\n• Wat wil je graag? %@\n\n⭐ Regel: niet schreeuwen, alleen zeggen wat echt gebeurd is!"
           }
         },
         "pl" : {
@@ -3603,7 +3603,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ – jetzt erzählen:\n\n• Ist das wirklich so passiert? Stimmt es oder nicht?\n• Warum hast du das gemacht? Sag, was du denkst.\n\n⭐ Regel: ehrlich sein, nicht schreien!"
+            "value" : "%@, jetzt erzählen:\n\n• Ist das wirklich so passiert? Stimmt es oder nicht?\n• Warum hast du das gemacht? Sag, was du denkst.\n\n⭐ Regel: ehrlich sein, nicht schreien!"
           }
         },
         "fr" : {
@@ -3645,7 +3645,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ – fortæl nu:\n\n• Skete det virkelig? Passer det eller ej?\n• Hvorfor gjorde du det? Sig, hvad du tænker.\n\n⭐ Regel: Vær ærlig, og lad være med at råbe!"
+            "value" : "%@, fortæl nu:\n\n• Skete det virkelig? Passer det eller ej?\n• Hvorfor gjorde du det? Sig, hvad du tænker.\n\n⭐ Regel: Vær ærlig, og lad være med at råbe!"
           }
         },
         "el" : {
@@ -3675,7 +3675,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ – vertel nu:\n\n• Is het echt zo gebeurd? Klopt het of niet?\n• Waarom deed je het? Zeg wat jij ervan vindt.\n\n⭐ Regel: eerlijk zijn, niet schreeuwen!"
+            "value" : "%@, vertel nu:\n\n• Is het echt zo gebeurd? Klopt het of niet?\n• Waarom deed je het? Zeg wat jij ervan vindt.\n\n⭐ Regel: eerlijk zijn, niet schreeuwen!"
           }
         },
         "pl" : {
@@ -4189,25 +4189,25 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@: decide — %@ · %@ · %@"
+            "value" : "%@ decide: %@ · %@ · %@"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@: entscheidet – %@ · %@ · %@"
+            "value" : "%@ entscheidet: %@ · %@ · %@"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ : décide — %@ · %@ · %@"
+            "value" : "%@ décide : %@ · %@ · %@"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@: decide — %@ · %@ · %@"
+            "value" : "%@ decide: %@ · %@ · %@"
           }
         },
         "pt-BR" : {
@@ -4237,7 +4237,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@: afgør – %@ · %@ · %@"
+            "value" : "%@ afgør: %@ · %@ · %@"
           }
         },
         "el" : {
@@ -4267,7 +4267,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@: beslist – %@ · %@ · %@"
+            "value" : "%@ beslist: %@ · %@ · %@"
           }
         },
         "pl" : {
@@ -4479,7 +4479,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ громко объявляет:\n\n«Внимание! %@ начинает заседание. Вид дела: %@.\nРассматриваем: %@ — „%@“.\nПожалуйста, сядьте ровно!»"
+            "value" : "%@ громко объявляет:\n\n«Внимание! %@ начинает заседание. Вид дела: %@.\nРассматриваем: %@, „%@“.\nПожалуйста, сядьте ровно!»"
           }
         },
         "es" : {
@@ -4491,7 +4491,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ – laut sagen:\n\n„%@ tagt jetzt. Die Verhandlung beginnt: %@.\nAktenzeichen %@, Fall ‚%@‘.\nBitte setzt euch alle ordentlich hin!“"
+            "value" : "%@, laut sagen:\n\n„%@ tagt jetzt. Die Verhandlung beginnt: %@.\nAktenzeichen %@, Fall ‚%@‘.\nBitte setzt euch alle ordentlich hin!“"
           }
         },
         "fr" : {
@@ -4509,7 +4509,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@, diga em voz alta:\n\n\"Declaro aberta a sessão. %@ — julgamento: %@.\nProcesso nº %@, caso “%@”.\nTodos sentados direitinho, por favor!\""
+            "value" : "%@, diga em voz alta:\n\n\"Declaro aberta a sessão. %@, julgamento: %@.\nProcesso nº %@, caso “%@”.\nTodos sentados direitinho, por favor!\""
           }
         },
         "th" : {
@@ -4527,19 +4527,19 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ nahlas oznamuje:\n\n„Pozor! %@ zahajuje líčení. Druh případu: %@.\nPřípad č. %@ — ‚%@‘.\nPosaďte se, prosím, rovně!“"
+            "value" : "%@ nahlas oznamuje:\n\n„Pozor! %@ zahajuje líčení. Druh případu: %@.\nPřípad č. %@: ‚%@‘.\nPosaďte se, prosím, rovně!“"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ – sig højt:\n\n»%@ er nu sat. Vi begynder: %@.\nSagsnummer %@, sagen ’%@’.\nSæt jer alle sammen pænt ned!«"
+            "value" : "%@, sig højt:\n\n»%@ er nu sat. Vi begynder: %@.\nSagsnummer %@, sagen ’%@’.\nSæt jer alle sammen pænt ned!«"
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ (δυνατά):\n\n«%@ — η συνεδρίαση αρχίζει!\nΕίδος υπόθεσης: %@.\nΑριθμός υπόθεσης %@: “%@”.\nΚαθίστε όλοι σωστά, παρακαλώ!»"
+            "value" : "%@ (δυνατά):\n\n«%@: η συνεδρίαση αρχίζει!\nΕίδος υπόθεσης: %@.\nΑριθμός υπόθεσης %@: “%@”.\nΚαθίστε όλοι σωστά, παρακαλώ!»"
           }
         },
         "fi" : {
@@ -4563,7 +4563,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ – zeg hardop:\n\n“%@ is nu in zitting. We beginnen: %@.\nZaaknummer %@, de zaak ‘%@’.\nGa allemaal netjes zitten!”"
+            "value" : "%@, zeg hardop:\n\n“%@ is nu in zitting. We beginnen: %@.\nZaaknummer %@, de zaak ‘%@’.\nGa allemaal netjes zitten!”"
           }
         },
         "pl" : {
@@ -4627,7 +4627,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Затем — %@"
+            "value" : "Затем: %@"
           }
         },
         "es" : {
@@ -4775,7 +4775,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@:\n\n«%@ хочет объяснить, почему так вышло…»\n«%@ искренне жалеет о том, что случилось…»\n\n%@ нуждается в защите — найди добрые доводы!"
+            "value" : "%@:\n\n«%@ хочет объяснить, почему так вышло…»\n«%@ искренне жалеет о том, что случилось…»\n\n%@ нуждается в защите. Найди добрые доводы!"
           }
         },
         "es" : {
@@ -4787,7 +4787,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@:\n\n„Dafür gab es auch Gründe …“ (%@)\n„Das tut wirklich leid …“ (%@)\n\nSucht gute Gründe, die schützen – für: %@!"
+            "value" : "%@:\n\n„Dafür gab es auch Gründe …“ (%@)\n„Das tut wirklich leid …“ (%@)\n\nSucht gute Gründe, die schützen, für: %@!"
           }
         },
         "fr" : {
@@ -4859,7 +4859,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@:\n\n“Er was ook een reden voor …” (%@)\n“Het spijt echt …” (%@)\n\nZoek goede redenen die beschermen – voor: %@!"
+            "value" : "%@:\n\n“Er was ook een reden voor …” (%@)\n“Het spijt echt …” (%@)\n\nZoek goede redenen die beschermen, voor: %@!"
           }
         },
         "pl" : {
@@ -4929,7 +4929,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%2$@ — %1$@"
+            "value" : "%2$@: %1$@"
           }
         },
         "de" : {
@@ -4941,13 +4941,13 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%2$@ — %1$@"
+            "value" : "%2$@ : %1$@"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%2$@ — %1$@"
+            "value" : "%2$@: %1$@"
           }
         },
         "pt-BR" : {
@@ -5102,7 +5102,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ – %@: %@"
+            "value" : "%@ · %@: %@"
           }
         },
         "th" : {
@@ -5114,7 +5114,7 @@
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ – %@: %@"
+            "value" : "%@ · %@: %@"
           }
         },
         "cs" : {
@@ -5174,7 +5174,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ — %@: %@"
+            "value" : "%@ · %@: %@"
           }
         },
         "ar" : {
@@ -8727,7 +8727,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Во вкладке [Суд] обиду подают как гражданское дело,\nа нарушение домашнего правила — как уголовное.\nТы решаешь, кого позвать и кто будет судьёй."
+            "value" : "Во вкладке [Суд] обиду подают как гражданское дело,\nа нарушение домашнего правила как уголовное.\nТы решаешь, кого позвать и кто будет судьёй."
           }
         },
         "es" : {
@@ -8817,7 +8817,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "W karcie [Sąd] krzywdę zgłaszasz jako sprawę cywilną,\na złamanie domowego prawa — jako karną.\nTo ty wybierasz, kogo wezwać i kto będzie sędzią."
+            "value" : "W karcie [Sąd] krzywdę zgłaszasz jako sprawę cywilną,\na złamanie domowego prawa jako karną.\nTo ty wybierasz, kogo wezwać i kto będzie sędzią."
           }
         },
         "sv" : {
@@ -8840,150 +8840,150 @@
         }
       }
     },
-    "— 없음 —" : {
+    "(없음)" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "— None —"
+            "value" : "(None)"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "— None —"
+            "value" : "(None)"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "— なし —"
+            "value" : "（なし）"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "— 无 —"
+            "value" : "（无）"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "— 無 —"
+            "value" : "（無）"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "— нет —"
+            "value" : "(нет)"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "— Nadie —"
+            "value" : "(Nadie)"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "– Niemand –"
+            "value" : "(Niemand)"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "— Personne —"
+            "value" : "(Personne)"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "— Nessuno —"
+            "value" : "(Nessuno)"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "— Ninguém —"
+            "value" : "(Ninguém)"
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "— ไม่มี —"
+            "value" : "(ไม่มี)"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "— Không có —"
+            "value" : "(Không có)"
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "— nikdo —"
+            "value" : "(nikdo)"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "– Ingen –"
+            "value" : "(Ingen)"
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "— Κανένας —"
+            "value" : "(Κανένας)"
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "— Ei ketään —"
+            "value" : "(Ei ketään)"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "— Tidak ada —"
+            "value" : "(Tidak ada)"
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "— Ingen —"
+            "value" : "(Ingen)"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "– Niemand –"
+            "value" : "(Niemand)"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "— brak —"
+            "value" : "(brak)"
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "— Ingen —"
+            "value" : "(Ingen)"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "— Yok —"
+            "value" : "(Yok)"
           }
         },
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "— لا أحد —"
+            "value" : "(لا أحد)"
           }
         }
       }
@@ -16339,7 +16339,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Auch bei großer Schrift wird nichts abgeschnitten – alles ordnet sich passend neu an."
+            "value" : "Auch bei großer Schrift wird nichts abgeschnitten, alles ordnet sich passend neu an."
           }
         },
         "fr" : {
@@ -19599,7 +19599,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Я — прокурор,\nпередаю дело в суд (уголовное)"
+            "value" : "Я прокурор,\nпередаю дело в суд (уголовное)"
           }
         },
         "es" : {
@@ -19747,7 +19747,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Я — истец,\nподаю иск (гражданское)"
+            "value" : "Я истец,\nподаю иск (гражданское)"
           }
         },
         "es" : {
@@ -22272,7 +22272,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Если нужен ответ, пиши на почту, а если просто хочешь поболтать — в директ Instagram."
+            "value" : "Если нужен ответ, пиши на почту, а если просто хочешь поболтать, то в директ Instagram."
           }
         },
         "es" : {
@@ -25414,7 +25414,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ihr wart von Anfang an dabei – deshalb gehört Pro euch für immer."
+            "value" : "Ihr wart von Anfang an dabei, deshalb gehört Pro euch für immer."
           }
         },
         "fr" : {
@@ -27772,7 +27772,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ошибка понята — прощаем"
+            "value" : "Ошибка понята, прощаем"
           }
         },
         "es" : {
@@ -27920,7 +27920,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Наказание — короткое и выполнимое! Лучше всего выполняется то наказание, которое предлагает сам %@."
+            "value" : "Наказание должно быть коротким и выполнимым! Лучше всего выполняется то наказание, которое предлагает сам %@."
           }
         },
         "es" : {
@@ -29401,7 +29401,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Смахни правило влево — появятся [Изменить] и [Удалить]. Меняйте правила, только когда все согласны на семейном совете."
+            "value" : "Смахни правило влево, и появятся [Изменить] и [Удалить]. Меняйте правила, только когда все согласны на семейном совете."
           }
         },
         "es" : {
@@ -34740,7 +34740,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Выбери в настройках [Сложность слов] → «Простой», и вместо «судья» будет «рефери», а вместо «истец» — «обиженный»."
+            "value" : "Выбери в настройках [Сложность слов] → «Простой», и вместо «судья» будет «рефери», а вместо «истец» будет «обиженный»."
           }
         },
         "es" : {
@@ -34830,7 +34830,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wybierz w ustawieniach [Poziom słownictwa] → „Prosty”, a zamiast „sędzia” pojawi się „rozjemca”, a zamiast „powód” — „poszkodowany”."
+            "value" : "Wybierz w ustawieniach [Poziom słownictwa] → „Prosty”, a zamiast „sędzia” pojawi się „rozjemca”, a zamiast „powód” będzie „poszkodowany”."
           }
         },
         "sv" : {
@@ -52019,144 +52019,144 @@
         }
       }
     },
-    "이 사건의 역할 — %@ 정했어요" : {
+    "이 사건의 역할: %@ 정했어요" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Roles in this case — chosen by the %@"
+            "value" : "Roles in this case: chosen by the %@"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Roles in this case — chosen by the %@"
+            "value" : "Roles in this case: chosen by the %@"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "この事件の役わり — %@が決めました"
+            "value" : "この事件の役わり：%@が決めました"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "这个案件的角色 — 由%@决定"
+            "value" : "这个案件的角色：由%@决定"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "這個案件的角色 — 由%@決定"
+            "value" : "這個案件的角色：由%@決定"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Роли в этом деле — назначает %@"
+            "value" : "Роли в этом деле назначает %@"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Papeles de este caso — los eligió: %@"
+            "value" : "Papeles de este caso, los eligió: %@"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rollen in diesem Fall – festgelegt von: %@"
+            "value" : "Rollen in diesem Fall, festgelegt von: %@"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rôles de cette affaire — choisis par : %@"
+            "value" : "Rôles de cette affaire, choisis par : %@"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ruoli di questo caso — scelti da: %@"
+            "value" : "Ruoli di questo caso, scelti da: %@"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Papéis neste caso — escolhidos por: %@"
+            "value" : "Papéis neste caso, escolhidos por: %@"
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "บทบาทในคดีนี้ — %@เป็นคนเลือก"
+            "value" : "บทบาทในคดีนี้: %@เป็นคนเลือก"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vai trò trong vụ này — do %@ chọn"
+            "value" : "Vai trò trong vụ này: do %@ chọn"
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Role v tomto případu — určuje je %@"
+            "value" : "Role v tomto případu: určuje je %@"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Roller i denne sag – valgt af: %@"
+            "value" : "Roller i denne sag, valgt af: %@"
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Οι ρόλοι της υπόθεσης — τους όρισε: %@"
+            "value" : "Οι ρόλοι της υπόθεσης, τους όρισε: %@"
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tämän asian roolit – valinnat teki %@"
+            "value" : "Tämän asian roolit: valinnat teki %@"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Peran perkara ini — ditentukan oleh %@"
+            "value" : "Peran perkara ini: ditentukan oleh %@"
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Roller i saken – valgt av: %@"
+            "value" : "Roller i saken, valgt av: %@"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rollen in deze zaak – gekozen door: %@"
+            "value" : "Rollen in deze zaak, gekozen door: %@"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Role w tej sprawie — wyznacza je %@"
+            "value" : "Role w tej sprawie: wyznacza je %@"
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Roller i målet – valda av %@"
+            "value" : "Roller i målet: valda av %@"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bu davanın rolleri — seçen: %@"
+            "value" : "Bu davanın rolleri, seçen: %@"
           }
         },
         "ar" : {
@@ -56498,7 +56498,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Суды всегда бесплатны. Pro — для больших семей с множеством домашних правил. Выберите подписку на год или покупку навсегда."
+            "value" : "Суды всегда бесплатны. Pro нужен для больших семей с множеством домашних правил. Выберите подписку на год или покупку навсегда."
           }
         },
         "es" : {
@@ -58431,7 +58431,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Art. %lld – %@"
+            "value" : "Art. %lld: %@"
           }
         },
         "de" : {
@@ -58443,19 +58443,19 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Art. %lld – %@"
+            "value" : "Art. %lld : %@"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Art. %lld – %@"
+            "value" : "Art. %lld: %@"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Art. %lld – %@"
+            "value" : "Art. %lld: %@"
           }
         },
         "th" : {
@@ -68523,7 +68523,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Назови, сколько раз, — коротко и конкретно!"
+            "value" : "Назови, сколько раз: коротко и конкретно!"
           }
         },
         "es" : {
@@ -68535,7 +68535,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kurz und genau – mit fester Anzahl!"
+            "value" : "Kurz und genau, mit fester Anzahl!"
           }
         },
         "fr" : {
@@ -68571,13 +68571,13 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Urči, kolikrát — krátce a konkrétně!"
+            "value" : "Urči, kolikrát: krátce a konkrétně!"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kort og konkret – med et fast antal gange!"
+            "value" : "Kort og konkret, med et fast antal gange!"
           }
         },
         "el" : {
@@ -68589,7 +68589,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sovi, montako kertaa – lyhyesti ja selvästi!"
+            "value" : "Sovi, montako kertaa: lyhyesti ja selvästi!"
           }
         },
         "id" : {
@@ -68601,7 +68601,7 @@
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bestem hvor mange ganger – kort og tydelig!"
+            "value" : "Bestem hvor mange ganger: kort og tydelig!"
           }
         },
         "nl" : {
@@ -68613,13 +68613,13 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Określ, ile razy — krótko i konkretnie!"
+            "value" : "Określ, ile razy: krótko i konkretnie!"
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bestäm hur många gånger – kort och tydligt!"
+            "value" : "Bestäm hur många gånger: kort och tydligt!"
           }
         },
         "tr" : {
@@ -76388,7 +76388,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Siri findet deinen Fall und öffnet ihn sofort – auch ohne den App-Namen."
+            "value" : "Siri findet deinen Fall und öffnet ihn sofort, auch ohne den App-Namen."
           }
         },
         "el" : {
@@ -78181,7 +78181,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sagt dir, welche Fälle noch auf ein Urteil warten – ohne die App zu öffnen."
+            "value" : "Sagt dir, welche Fälle noch auf ein Urteil warten, ohne die App zu öffnen."
           }
         },
         "el" : {

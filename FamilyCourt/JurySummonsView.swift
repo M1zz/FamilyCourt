@@ -49,7 +49,7 @@ struct JurySummonsView: View {
     private var header: some View {
         VStack(alignment: .leading, spacing: 6) {
             Text(verbatim: "⚖️ " + [invite.court, invite.caseNo].filter { !$0.isEmpty }.joined(separator: " · "))
-                .font(.subheadline)
+                .font(.body)
                 .foregroundStyle(Color("SubInk"))
             Text("소환장").font(.largeTitle.bold())
             Text("배심원으로 불려 왔어요").foregroundStyle(Color("SubInk"))
@@ -69,7 +69,7 @@ struct JurySummonsView: View {
 
     private func plate(_ role: LocalizedStringKey, _ name: String) -> some View {
         VStack(spacing: 4) {
-            Text(role).font(.caption.bold()).foregroundStyle(Color("SubInk"))
+            Text(role).font(.body.bold()).foregroundStyle(Color("SubInk"))
             Text(name.isEmpty ? "-" : name).font(.headline).lineLimit(2).multilineTextAlignment(.center)
         }
         .frame(maxWidth: .infinity)
@@ -80,7 +80,7 @@ struct JurySummonsView: View {
 
     private func block(_ title: LocalizedStringKey, _ text: String) -> some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text(title).font(.caption.bold()).foregroundStyle(Color("SubInk"))
+            Text(title).font(.body.bold()).foregroundStyle(Color("SubInk"))
             Text(text).frame(maxWidth: .infinity, alignment: .leading)
         }
         .padding(14)
@@ -125,7 +125,7 @@ struct JurySummonsView: View {
                 .controlSize(.large)
             }
             Text("고르고 나서 보내면 부른 사람에게 판결이 돌아가요.")
-                .font(.footnote)
+                .font(.body)
                 .foregroundStyle(Color("SubInk"))
                 .frame(maxWidth: .infinity)
                 .multilineTextAlignment(.center)

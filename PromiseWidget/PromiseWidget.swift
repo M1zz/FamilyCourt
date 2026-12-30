@@ -46,38 +46,40 @@ struct RowsWidgetView: View {
             case .accessoryRectangular:
                 VStack(alignment: .leading, spacing: 0) {
                     Text(first.title).font(.headline).lineLimit(first.value.isEmpty ? 2 : 1).widgetAccentable()
-                    Text(first.value.isEmpty ? first.detail : first.value).font(.caption).lineLimit(1)
+                    Text(first.value.isEmpty ? first.detail : first.value).font(.body).lineLimit(1)
                 }
                 .privacySensitive()
                 .accessibilityElement(children: .combine)
             case .systemSmall:
                 VStack(alignment: .leading, spacing: 4) {
                     label
-                    Text(first.title).font(.headline).lineLimit(first.value.isEmpty ? 3 : 2).minimumScaleFactor(0.8)
+                    Text(first.title).font(.headline).lineLimit(first.value.isEmpty ? 3 : 2)
+                    // 글이 본문 크기라 작은 칸에는 셋까지만 들어간다. 값이 있으면 덧붙임 글을 뺀다.
                     if !first.value.isEmpty {
                         Text(first.value)
                             .font(.system(.title2, design: .rounded, weight: .bold))
-                            .monospacedDigit().lineLimit(1).minimumScaleFactor(0.5)
+                            .monospacedDigit().lineLimit(1)
+                    } else {
+                        Spacer(minLength: 0)
+                        Text(first.detail).font(.body).foregroundStyle(.secondary).lineLimit(1)
                     }
-                    Spacer(minLength: 0)
-                    Text(first.detail).font(.caption).foregroundStyle(.secondary).lineLimit(2)
                 }
                 .accessibilityElement(children: .combine)
             default:
                 VStack(alignment: .leading, spacing: 5) {
                     label
                     ForEach(rows.prefix(family == .systemLarge ? 7 : 3), id: \.id) { row in
+                        // 글이 본문 크기라 한 약속이 한 줄이다. 누가 · 언제는 줄 끝에 옅게 둔다.
                         HStack(alignment: .firstTextBaseline) {
-                            VStack(alignment: .leading, spacing: 0) {
-                                Text(row.title).font(.subheadline.weight(.semibold)).lineLimit(1)
-                                if !row.detail.isEmpty {
-                                    Text(row.detail).font(.caption).foregroundStyle(.secondary).lineLimit(1)
-                                }
-                            }
+                            Text(row.title).font(.body.weight(.semibold)).lineLimit(1)
                             Spacer(minLength: 8)
-                            Text(row.value)
-                                .font(.system(.body, design: .rounded, weight: .bold))
-                                .monospacedDigit().lineLimit(1).layoutPriority(1)
+                            if row.value.isEmpty {
+                                Text(row.detail).font(.body).foregroundStyle(.secondary).lineLimit(1).layoutPriority(1)
+                            } else {
+                                Text(row.value)
+                                    .font(.system(.body, design: .rounded, weight: .bold))
+                                    .monospacedDigit().lineLimit(1).layoutPriority(1)
+                            }
                         }
                         .accessibilityElement(children: .combine)
                     }
@@ -85,14 +87,14 @@ struct RowsWidgetView: View {
             }
         } else {
             Text("아직 지키지 않은 약속이 없어요.")
-                .font(family == .accessoryRectangular ? .caption : .subheadline)
+                .font(.body)
                 .foregroundStyle(.secondary)
         }
     }
 
     private var label: some View {
         Text("지킬 약속")
-            .font(.caption.weight(.semibold))
+            .font(.body.weight(.semibold))
             .foregroundStyle(tint)
             .lineLimit(1)
             .widgetAccentable()
