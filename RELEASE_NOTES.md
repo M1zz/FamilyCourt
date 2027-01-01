@@ -7,6 +7,8 @@ App Store 의 "이 버전의 새로운 기능" 에 그대로 올라가는 글이
 
 ### 앱스토어 (한국어)
 
+사건 목록에서 상대 이름이 잘리지 않아요
+법전이 다 차면 무료로 이어 가는 길을 알려 드려요
 작던 글자를 키워 더 읽기 편해졌어요
 
 ### App Store (Arabic)
@@ -15,11 +17,15 @@ App Store 의 "이 버전의 새로운 기능" 에 그대로 올라가는 글이
 
 ### App Store (en)
 
-Small text is now larger, easier to read
+Names no longer get cut off in your case list
+Law book full? See how to continue for free
+Small text is larger and easier to read
 
 ### App Store (en-GB)
 
-Small text is now larger, easier to read
+Names no longer get cut off in your case list
+Law book full? See how to continue for free
+Small text is larger and easier to read
 
 ### App Store (zh-Hans)
 
